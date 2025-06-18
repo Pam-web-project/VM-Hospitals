@@ -1,6 +1,5 @@
-import React from "react";
 import { createBrowserRouter } from "react-router-dom";
-import App from "../App";
+import App from "@src/App";
 
 const AppRoutes = createBrowserRouter([
   {
