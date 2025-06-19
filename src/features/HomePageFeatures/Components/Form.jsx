@@ -1,7 +1,8 @@
 import React from "react";
 import { useFormik } from "formik";
-import Search from "../../../assets/Search.png";
-import { form_page } from "../Constants/form";
+import Search from "@src/assets/Search.png";
+import { FORM_PAGE } from "@src/features/HomePageFeatures/Constants/constants";
+
 import * as Yup from "yup";
 
 const Form = () => {
@@ -28,7 +29,7 @@ const Form = () => {
       <div className="rounded-2xl flex flex-col mt-4 p-4 shadow-2xl lg:ml-6 pb-auto sm:px-6 px-4 w-full bg-white/70">
         <div className="px-2 sm:px-4 flex justify-start">
           <p className="text-md font-medium mb-2 text-gray-700">
-            {form_page.formTitle}
+            {FORM_PAGE.FORM_TITLE}
           </p>
         </div>
 
@@ -44,12 +45,8 @@ const Form = () => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               value={formik.values.name}
-              placeholder={form_page.namePlaceholder}
-              className="p-2 rounded-xl w-full"
-              style={{
-                background: "rgba(243, 243, 243, 1)",
-                color: "rgba(91, 91, 91, 0.89)",
-              }}
+              placeholder={FORM_PAGE.NAME_PLACE}
+              className="p-2 rounded-xl w-full bg-[#f3f3f3] text-[#5b5b5be3]"
             />
             <div className="text-red-500 text-sm mt-1">
               {formik.touched.name && formik.errors.name
@@ -66,12 +63,8 @@ const Form = () => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               value={formik.values.speciality}
-              placeholder={form_page.specialityPlaceholder}
-              className="p-2 rounded-xl w-full"
-              style={{
-                background: "rgba(243, 243, 243, 1)",
-                color: "rgba(91, 91, 91, 0.89)",
-              }}
+              placeholder={FORM_PAGE.SPECIALTY_PLACEHOLDER}
+              className="p-2 rounded-xl w-full bg-[#f3f3f3] text-[#5b5b5be3]"
             />
             <div className="text-red-500 text-sm mt-1">
               {formik.touched.speciality && formik.errors.speciality
@@ -83,7 +76,7 @@ const Form = () => {
           <div className="flex items-center justify-start w-full md:w-auto">
             <label className="flex items-center gap-2">
               <span className="text-sm text-gray-500">
-                {form_page.availabilityLabel}
+                {FORM_PAGE.AVAILABILITY_LABEL}
               </span>
               <input type="checkbox" className="sr-only peer" />
               <div
@@ -106,7 +99,7 @@ const Form = () => {
               className="bg-[#812DA4] py-2 px-4 text-white rounded-2xl w-full md:w-auto inline-flex justify-center items-center gap-2"
             >
               <img src={Search} className="w-4 h-4" alt="Search" />
-              <span>{form_page.searchButtonText}</span>
+              <span>{FORM_PAGE.SEARCH_TEXT}</span>
             </button>
           </div>
         </form>
