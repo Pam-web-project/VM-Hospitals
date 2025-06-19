@@ -1,3 +1,12 @@
+export const NAVBAR_CONSTANTS = {
+  HOME: "Home",
+  ABOUT: "About Us",
+  DEPARTENTS: "Departments",
+  SERVICES: "Services",
+  BRANCHES: "Branches",
+  CAREER: "Career",
+  CONTACT: "Contact Us",
+};
 export const FOOTER_CONSTANTS = {
     TITLE1: "Vadamalayan",
     TITLE2:'Hospitals',

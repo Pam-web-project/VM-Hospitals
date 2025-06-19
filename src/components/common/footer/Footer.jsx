@@ -1,15 +1,15 @@
 import React from "react";
-import Group from "../../../assets/Png/Group.png";
-import Scan1 from "../../../assets/Png/Scan1.png";
-import Plant from "../../../assets/Png/Plant.png";
-import Facebook from "../../../assets/Png/Facebook.png";
-import LinkedIn from "../../../assets/Png/LinkedIn.png";
-import Twitter from "../../../assets/Png/Twitter.png";
-import Instagram from "../../../assets/Png/Instagram.png";
-import globe from "../../../assets/Png/globe.png";
+import Group from "@src/assets/Png/Group.png";
+import Scan1 from "@src/assets/Png/Scan1.png";
+import Plant from "@src/assets/Png/Plant.png";
+import Facebook from "@src/assets/Png/Facebook.png";
+import LinkedIn from "@src/assets/Png/LinkedIn.png";
+import Twitter from "@src/assets/Png/Twitter.png";
+import Instagram from "@src/assets/Png/Instagram.png";
+import globe from "@src/assets/Png/globe.png";
 import { MdKeyboardArrowDown } from "react-icons/md";
-import Scan2 from "../../../assets/Png/Scan2.png";
-import { FOOTER_CONSTANTS } from "../../constants/constants";
+import Scan2 from "@src/assets/Png/Scan2.png";
+import { FOOTER_CONSTANTS } from "@src/components/constants/constants";
 
 function Footer() {
   return (

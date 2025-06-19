@@ -1,8 +1,12 @@
-import "./App.css";
-import Footer from "./components/common/footer/Footer";
+import "@src/App.css";
+import MainLayout from "@src/layout/MainLayout";
 function App() {
-  return <>
-  <Footer/></>;
+  return (
+    <>
+      <MainLayout />
+    
+</>
+  );
 }
 
 export default App;
