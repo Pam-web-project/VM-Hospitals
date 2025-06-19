@@ -22,3 +22,8 @@ export const FORM_PAGE = {
   AVAILABILITY_LABEL: "Availability",
   SEARCH_TEXT: "Search",
 };
+
+export const CONTENT = {
+  DEPARTMENTS : "Departments",
+  SOME_CONTENT : "Lorem Content"
+}
