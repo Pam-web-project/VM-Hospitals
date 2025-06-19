@@ -1,8 +1,8 @@
 import React from "react";
-import Image1 from "../../../assets/Image1.png";
-import Card from "./Card";
-import Card2 from "./Card2";
-import Card3 from "./Card3";
+import Image1 from "@src/assets/png/Doctor.png";
+import Card from "@src/features/HomePageFeatures/HeroSection/Components/Card";
+import Card2 from "@src/features/HomePageFeatures/HeroSection/Components/Card2";
+import Card3 from "@src/features/HomePageFeatures/HeroSection/Components/Card3";
 function ImageComponent() {
   return (
     <div className="relative">

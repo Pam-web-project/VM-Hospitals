@@ -11,8 +11,8 @@ const MainLayout = () => {
         <Navbar />
       </nav>
       <main>
-        <Outlet />
         <HomeFeatures />
+        <Outlet />
         <About />
       </main>
       <footer>

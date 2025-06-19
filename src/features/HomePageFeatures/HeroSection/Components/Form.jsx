@@ -1,6 +1,6 @@
 import React from "react";
 import { useFormik } from "formik";
-import Search from "@src/assets/Search.png";
+import Search from "@src/assets/png/Search.png";
 import { FORM_PAGE } from "@src/features/HomePageFeatures/Constants/constants";
 
 import * as Yup from "yup";
