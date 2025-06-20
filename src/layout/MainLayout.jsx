@@ -6,7 +6,7 @@ import About from "@src/features/HomePageFeatures/components/AboutPage/About";
 import OurServices from "@src/features/HomePageFeatures/components/ourservices/OurServices";
 import GetInTouch from "@src/features/HomePageFeatures/components/GetInTouch/GetInTouch";
 import NewsAndEvents from "@src/features/HomePageFeatures/components/NewsAndEvents/NewsAndEvents";
-import HeroSection from "@src/features/HomePageFeatures/HeroSection/HeroSection";
+import HeroSection from "@src/features/HomePageFeatures/components/HeroSection/HeroSection";
 import HorizontalAccordion from "@src/features/HomePageFeatures/components/Accordion/HorizontalAccordion";
 
 const MainLayout = () => {
