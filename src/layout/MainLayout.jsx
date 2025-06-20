@@ -2,7 +2,8 @@ import Navbar from "@src/components/common/Navbar/Navbar";
 import { Outlet } from "react-router-dom";
 import Footer from "@src/components/common/footer/Footer";
 import HomeFeatures from "@src/features/HomePageFeatures/HomeFeatures";
-import About from "../features/HomePageFeatures/components/AboutPage/About";
+import About from "@src/features/HomePageFeatures/components/AboutPage/About";
+import OurServices from "@src/features/HomePageFeatures/ourservices/OurServices";
 
 const MainLayout = () => {
   return (
@@ -14,6 +15,7 @@ const MainLayout = () => {
         <HomeFeatures />
         <Outlet />
         <About />
+        <OurServices />
       </main>
       <footer>
         <Footer />
