@@ -48,3 +48,10 @@ export const NEWSANDEVENTS = {
   HEADING: "News & Events",
   SUB_HEADING: "A template from Flowbase"
 }
+
+export const ERROR_PAGE = {
+  ERROR_CODE: "404",
+  ERROR: "Error",
+  PAGENOTFOUND: "Page Not Found",
+  OOPS: "Oops! It seems like the page you're looking for doesn't exist or has been moved.",
+}

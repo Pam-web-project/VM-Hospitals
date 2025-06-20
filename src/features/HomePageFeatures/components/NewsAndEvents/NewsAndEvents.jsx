@@ -26,37 +26,39 @@ const newsData = [
 
 const NewsAndEvents = () => {
   return (
-    <section className="w-[1440px] bg-white py-12 px-4 relative">
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 relative bg-[#FCF6FF] rounded-xl">
-        <div className="flex justify-between items-start m-8">
-          <div className="m-10 mt-15">
-            <h2 className="text-3xl font-semibold text-black mb-3">
+    <section className="w-full max-w-[1440px] mx-auto bg-white py-12 px-4 md:px-8 lg:px-16 relative">
+      <div className="bg-[#FCF6FF] rounded-xl">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 p-6 md:p-10">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-semibold text-black mb-2">
               {NEWSANDEVENTS.HEADING}
             </h2>
-            <p className="text-gray-600">{NEWSANDEVENTS.SUB_HEADING}</p>
+            <p className="text-gray-600 text-sm md:text-base">
+              {NEWSANDEVENTS.SUB_HEADING}
+            </p>
           </div>
-          <div className="p-5 border border-[#8938AA] rounded-full m-8 mt-15">
-            <ArrowUpRight className="text-[#8938AA]" size={25} />
+          <div className="p-3 border border-[#8938AA] rounded-full">
+            <ArrowUpRight className="text-[#8938AA]" size={24} />
           </div>
         </div>
-        <div className="rounded-xl bg-[#FCF6FF] p-5 lg:p-10">
-          <div className="flex flex-col lg:flex-row justify-between items-start gap-12">
-            <div className="flex-shrink-0">
-              <div className="rounded-[20px] bg-[#8938AA] p-12 shadow-4xl w-fit">
+        <div className="p-4 md:p-6 lg:p-10">
+          <div className="flex flex-col lg:flex-row justify-between items-start gap-10">
+            <div className="w-full lg:w-1/2">
+              <div className="rounded-[20px] bg-[#8938AA] p-6 md:p-10 shadow-xl">
                 <img
                   src={newsImg}
-                  alt="Medical Template"
-                  className="rounded-[12px] border border-white w-full max-w-[550px]"
+                  alt="Medical Event"
+                  className="rounded-[12px] border border-white w-full"
                 />
               </div>
             </div>
-            <div className="flex flex-col gap-6 w-full mt-5 lg:mt-5">
+            <div className="w-full lg:w-1/2 flex flex-col gap-6 mt-6 lg:mt-0">
               {newsData.map((item, index) => (
                 <div key={index}>
-                  <h4 className="text-[#8938AA] font-semibold text-base mb-1">
+                  <h4 className="text-[#8938AA] font-semibold text-sm md:text-base mb-1">
                     {item.date}
                   </h4>
-                  <p className="text-black text-sm leading-relaxed mb-2">
+                  <p className="text-black text-sm md:text-base leading-relaxed mb-2">
                     {item.title}
                   </p>
                   <div className="border-b border-[#8938AA]" />
