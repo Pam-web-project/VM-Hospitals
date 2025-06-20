@@ -7,6 +7,7 @@ import OurServices from "@src/features/HomePageFeatures/ourservices/OurServices"
 import GetInTouch from "@src/features/HomePageFeatures/components/GetInTouch/GetInTouch";
 import NewsAndEvents from "@src/features/HomePageFeatures/components/NewsAndEvents/NewsAndEvents";
 import HeroSection from "@src/features/HomePageFeatures/HeroSection/HeroSection";
+import HorizontalAccordion from "@src/features/HomePageFeatures/components/Accordion/HorizontalAccordion";
 
 const MainLayout = () => {
   return (
@@ -19,6 +20,7 @@ const MainLayout = () => {
         <Outlet />
         <HeroSection />
         <About />
+        <HorizontalAccordion />
         <OurServices />
         <GetInTouch />
         <NewsAndEvents />
