@@ -1,3 +1,11 @@
+export const SERVICE_TEXT = {
+  SECTION_SUBTITLE: "We Provide More",
+  SECTION_TITLE: "Our Services",
+  CARD_TITLE: "Card Heading",
+  CARD_DESCRIPTION: `The new concept of Telemedicine, bridge geographical distances and takes healthcare to the unreached.`,
+  BUTTON_TEXT: "Read More ",
+};
+
 export const HERO_PAGE = {
   INTRO_TEXT: "First Multi-specialty Hospital in Madurai to give",
   SUB_HEADING:
