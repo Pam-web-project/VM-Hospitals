@@ -23,12 +23,9 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 bg-white z-50 box-border px-7 py-4 font-poppins mt-0 w-full shadow-sm">
       <div className="flex items-center justify-between gap-4 max-w-[1440px] mx-auto">
-        {/* Logo */}
         <img src={Group} alt="Logo" className="h-[40px] md:h-[54px]" />
 
-        {/* Nav Container */}
         <div className="relative border border-[#9A9A9A] rounded-[6px] px-2 py-2 w-full max-w-[700px] h-[54px] flex items-center">
-          {/* Highlight Bars */}
           {activeItem && activeItem !== "Contact Us" && (
             <>
               <span
@@ -43,7 +40,6 @@ const Navbar = () => {
           )}
 
           <div className="flex items-center justify-between w-full h-full bg-[#fcf6ff] rounded-r-[4px] z-20">
-            {/* Left nav items */}
             <ul className="flex items-center gap-x-[12px] text-[14px] h-full">
               {NAVBAR_ITEMS.slice(0, -1).map(({ label, id }) => (
                 <li
@@ -68,7 +64,6 @@ const Navbar = () => {
               ))}
             </ul>
 
-            {/* Contact Us CTA */}
             <div
               ref={(el) => (itemRefs.current["Contact Us"] = el)}
               className="h-full flex items-center"
@@ -87,7 +82,6 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* Corner Frames (Only when no item is active) */}
           {!activeItem && (
             <>
               <img
