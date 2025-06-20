@@ -8,8 +8,13 @@ import GetInTouch from "@src/features/HomePageFeatures/components/GetInTouch/Get
 import NewsAndEvents from "@src/features/HomePageFeatures/components/NewsAndEvents/NewsAndEvents";
 import HeroSection from "@src/features/HomePageFeatures/HeroSection/HeroSection";
 import HorizontalAccordion from "@src/features/HomePageFeatures/components/Accordion/HorizontalAccordion";
+import { useEffect } from "react";
 
 const MainLayout = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <nav>
