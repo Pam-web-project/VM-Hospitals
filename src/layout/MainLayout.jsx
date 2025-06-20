@@ -4,6 +4,9 @@ import Footer from "@src/components/common/footer/Footer";
 import HomeFeatures from "@src/features/HomePageFeatures/HomeFeatures";
 import About from "@src/features/HomePageFeatures/components/AboutPage/About";
 import OurServices from "@src/features/HomePageFeatures/ourservices/OurServices";
+import GetInTouch from "@src/features/HomePageFeatures/components/GetInTouch/GetInTouch";
+import NewsAndEvents from "@src/features/HomePageFeatures/components/NewsAndEvents/NewsAndEvents";
+import HeroSection from "@src/features/HomePageFeatures/HeroSection/HeroSection";
 
 const MainLayout = () => {
   return (
@@ -14,8 +17,11 @@ const MainLayout = () => {
       <main>
         <HomeFeatures />
         <Outlet />
+        <HeroSection />
         <About />
         <OurServices />
+        <GetInTouch />
+        <NewsAndEvents />
       </main>
       <footer>
         <Footer />
