@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import DEPARTMENTS from "@src/features/HomePageFeatures/constants/departments";
-import CONTENT from "@src/features/HomePageFeatures/constants/constants";
+import { CONTENT } from "@src/features/HomePageFeatures/constants/constants";
 import Button from "@src/components/common/Button";
 
 export default function HorizontalAccordion() {
