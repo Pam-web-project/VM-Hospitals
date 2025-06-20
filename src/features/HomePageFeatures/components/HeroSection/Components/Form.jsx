@@ -96,7 +96,7 @@ const Form = () => {
           <div className="w-full md:w-auto md:ml-4">
             <button
               type="submit"
-              className="bg-[#812DA4] py-2 px-4 text-white rounded-2xl w-full md:w-auto inline-flex justify-center items-center gap-2"
+              className="bg-[#812DA4] py-2 px-4 text-white rounded-2xl w-full md:w-auto inline-flex cursor-pointer justify-center items-center gap-2"
             >
               <img src={Search} className="w-4 h-4" alt="Search" />
               <span>{FORM_PAGE.SEARCH_TEXT}</span>
