@@ -32,6 +32,19 @@ export const FORM_PAGE = {
 };
 
 export const CONTENT = {
-  DEPARTMENTS : "Departments",
-  SOME_CONTENT : "Lorem Content"
+  DEPARTMENTS: "Departments",
+  SOME_CONTENT: "Lorem Content"
+}
+
+
+export const GIT = {
+  GET_IN_TOUCH: "Get In Touch",
+  TAG1: "Best Medical & Health Care Near Your City",
+  TAG2: "We Have 65 Years Of Experience In Medical Services",
+  CONTACT_US: "Contact Us",
+};
+
+export const NEWSANDEVENTS = {
+  HEADING: "News & Events",
+  SUB_HEADING: "A template from Flowbase"
 }
