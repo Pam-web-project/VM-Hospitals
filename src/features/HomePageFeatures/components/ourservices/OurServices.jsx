@@ -11,6 +11,7 @@ import arrow from "@src/assets/svg/arrow.svg";
 import vector from "@src/assets/svg/Vector.svg";
 
 import { SERVICE_TEXT } from "@src/features/HomePageFeatures/constants/constants.js";
+import { Element } from "react-scroll";
 
 const services = [
   { id: 1, img: slide1, head: "Physiotherapy" },
@@ -65,16 +66,17 @@ const OurServices = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-white px-4 mb-12">
-      <div className="w-full max-w-[1350px] flex flex-col items-center">
-        <div className="text-center w-[385px] h-[150px]">
-          <p className="text-lg sm:text-xl md:text-3xl font-[poppins] font-semibold text-[#222222] tracking-[8%] p-3 h-[50%]">
-            {SERVICE_TEXT.SECTION_SUBTITLE}
-          </p>
-          <p className="text-xl sm:text-2xl md:text-3xl font-[poppins] font-bold text-[#8E44AD] text-center tracking-[5%] w-[100%] p-0 h-[50%] flex justify-center">
-            {SERVICE_TEXT.SECTION_TITLE}
-          </p>
-        </div>
+    <Element name="services">
+      <div className="flex  justify-center items-center min-h-screen bg-white px-4 mb-12">
+        <div className="w-full max-w-[1350px] flex flex-col items-center ">
+          <div className="text-center  w-[385px] h-[150px] ">
+            <p className=" text-lg sm:text-xl md:text-3xl  font-[poppins] font-semibold text-[#222222]  tracking-[8%] p-3  h-[50%]">
+              {SERVICE_TEXT.SECTION_SUBTITLE}
+            </p>
+            <p className="text-xl sm:text-2xl md:text-3xl font-[poppins] font-bold text-[#8E44AD] text-center tracking-[5%] w-[100%] p-0 h-[50%] flex justify-center  ">
+              {SERVICE_TEXT.SECTION_TITLE}
+            </p>
+          </div>
 
         <div className="relative w-full border-0">
           <Slider {...settings} ref={sliderRef}>
@@ -133,6 +135,7 @@ const OurServices = () => {
         </div>
       </div>
     </div>
+    </Element>
   );
 };
 
