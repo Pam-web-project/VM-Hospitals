@@ -130,3 +130,17 @@ export const ERROR_MESSAGES = {
     INVALID: "Enter a valid phone number",
   },
 };
+
+export const DOCTOR_CARD = {
+  REVIEW: "Reviews",
+};
+
+export const DOCTOR_PROFILE = {
+  REVIEW: "Reviews",
+  VIEWPROFILE: "View Profile",
+  DEGREE: " Degree",
+  DEGDETAILS: " DDS, DMD",
+  SPECIALITY: "Speciality",
+  CHAMBER: " Chamber",
+  VADAMALAYAN_HOSPITAL: "Vadamalayan Hospital, Chennai",
+};
