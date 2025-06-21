@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "@src/App";
 import BookAppointment from "@src/features/BookAppointmentFeatures/BookAppointment";
+import BookingSummary from "@src/features/BookingSummaryFeatures/BookingSummary";
 
 const AppRoutes = createBrowserRouter([
   {
@@ -13,6 +14,10 @@ const AppRoutes = createBrowserRouter([
   {
     path: "/bookappointment",
     element: <BookAppointment />,
+  },
+  {
+    path: "/bookingsummary",
+    element: <BookingSummary />,
   },
 ]);
 

@@ -1,0 +1,7 @@
+@media (max-width: 900px) {
+  .flex-col-at-900 {
+    flex-direction: column ;
+    align-items: center ;
+  }
+}
+
