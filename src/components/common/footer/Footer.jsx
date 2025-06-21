@@ -12,7 +12,7 @@ import { FOOTER_CONSTANTS } from "@src/components/constants/constants";
 
 function Footer() {
   return (
-    <div className="relative md:h-100 h-350 fixed w-full mx-auto bg-white overflow-hidden px-4 sm:px-8 lg:px-16">
+    <div className=" relative md:h-100 h-350 fixed w-full mx-auto bg-white overflow-hidden px-4 sm:px-8 lg:px-16">
       <div
         className="hidden sm:block absolute 
         -left-[600px] -top-[150px] w-[1100px] h-[750px] 

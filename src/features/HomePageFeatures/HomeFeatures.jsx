@@ -1,7 +1,9 @@
-import React from "react";
+import React from 'react'
 
 function HomeFeatures() {
-  return <div></div>;
+  return (
+    <div></div>
+  )
 }
 
-export default HomeFeatures;
+export default HomeFeatures
