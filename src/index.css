@@ -4,13 +4,16 @@
   --font-poppins: Poppins, sans-serif;
   --color-primary-purple: #812DA4;
   --color-secondary-purple: #8E44AD;
+  --color-button-hover: #734686;
   --color-light-purple: #F3D6FF;
   --color-gray: #404040;
   --color-light-gray: #808080;
   --color-white: #FFFFFF;
   --color-black: #000000;
+  --color-departments-main-text: #222222;
+  --color-departments-sub-text: #878787;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth;     
 }
