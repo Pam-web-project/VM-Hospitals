@@ -4,21 +4,21 @@ import { ABOUTUS } from '@src/features/HomePageFeatures/constants/AboutConstant'
 function MedicalCare() {
   return (
     <>
-      <div className='w-[300px] h-[140px] bg-[#8E44AD] rounded-3xl  shadow-lg transition-transform duration-300 hover:scale-105'>
+      <div className='w-[300px] h-[140px] bg-[var(--color-primary-purple)] rounded-3xl  shadow-lg transition-transform duration-300 hover:scale-105'>
         <div className='flex gap-3 items-center p-2 bg-white rounded-t-3xl '>
           <div className='w-11 h-11 flex items-center justify-center rounded-full bg-[#252557]'>
             <img src={clipboardIcon} alt="icons" className=' w-5 h-8 rounded-full ' />
           </div>
           <div className='flex flex-col'>
-            <h3 className='text-md font-medium text-gray-700 '>{ABOUTUS.COMPONENT2_HEADING}</h3>
-            <h5 className='text-xs text-gray-400'>{ABOUTUS.COMPONENT2_SUB_HEADING}</h5>
+            <h3 className='text-xs font-medium text-[#222222] '>{ABOUTUS.COMPONENT2_HEADING}</h3>
+            <h5 className='text-xs text-[#878787]'>{ABOUTUS.COMPONENT2_SUB_HEADING}</h5>
           </div>
         </div>
-        <div className='text-white px-2 py-2'>
+        <div className='text-[var(--color-white)] px-2 py-2'>
           <h2 className='text-md font-normal tracking-widest p-2'>{ABOUTUS.COMPONENT2_TEXT}</h2>
         </div>
       </div>
-      <button className="flex items-center gap-2 ml-10 mt-5 px-7 py-2 bg-[#8E44AD] text-white rounded-full  transition-all duration-300 mt-2 text-md transition-transform duration-300 hover:scale-105">
+      <button className="flex items-center gap-2 ml-10 mt-5 px-7 py-2 bg-[var(--color-primary-purple)] text-[var(--color-white)]  rounded-full  transition-all duration-300 mt-2 text-md transition-transform duration-300 hover:scale-105">
         {ABOUTUS.COMPONENT2_TOUR}
         <svg
           xmlns="http://www.w3.org/2000/svg"
