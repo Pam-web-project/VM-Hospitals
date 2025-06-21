@@ -1,6 +1,8 @@
 import { useFormik } from "formik";
 import { FaSearch } from "react-icons/fa";
 import { MdKeyboardArrowDown, MdKeyboardArrowUp } from "react-icons/md";
+import DoctorProfile from "@src/features/BookAppointmentFeatures/components/DoctorProfile";
+import DoctorList from "@src/features/BookAppointmentFeatures/components/DoctorList";
 
 import {
   SEARCH_DOCTOR_TEXT,
@@ -12,8 +14,11 @@ import {
   SEARCH_DOCTOR_FIELDS,
 } from "@src/features/BookAppointmentFeatures/constants/constants";
 import { searchDoctorSchema } from "@src/features/BookAppointmentFeatures/schema/searchDoctorSchema";
+import { useState } from "react";
 
 const SearchDoctor = () => {
+  const [selectedDoctor, setSelectedDoctor] = useState(null);
+
   const formik = useFormik({
     initialValues: INITIAL_SEARCH_FORM_VALUES,
     validationSchema: searchDoctorSchema,
@@ -254,7 +259,20 @@ const SearchDoctor = () => {
       </form>
 
       <section className="w-full md:w-[72%]  border-t border-gray-200">
-        
+        <div className="min-h-screen bg-gray-100 flex flex-col items-center px-0 pt-4">
+          <div className="max-w-[900px] w-full mx-auto">
+            {selectedDoctor && (
+              <div className="mb-6">
+                <DoctorProfile
+                  doctor={selectedDoctor}
+                  onClose={() => setSelectedDoctor(null)}
+                />
+              </div>
+            )}
+
+            <DoctorList onSelectDoctor={setSelectedDoctor} />
+          </div>
+        </div>
       </section>
     </main>
   );
