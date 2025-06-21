@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import App from "@src/App";
+import BookAppointment from "@src/features/BookAppointmentFeatures/BookAppointment";
 
 const AppRoutes = createBrowserRouter([
   {
@@ -8,6 +9,10 @@ const AppRoutes = createBrowserRouter([
     errorElement: (
       <div>Oops! Something went wrong. Please try again later.</div>
     ),
+  },
+  {
+    path: "/bookappointment",
+    element: <BookAppointment />,
   },
 ]);
 
