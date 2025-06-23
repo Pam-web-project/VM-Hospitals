@@ -4,29 +4,29 @@ const DoctorCard = ({ doctor, onClick }) => {
   return (
     <div
       onClick={onClick}
-      className="relative cursor-pointer border border-gray-300 bg-white shadow-md hover:shadow-lg transition-all w-full h-[300px] px-6 py-6 flex flex-col items-center"
+      className="relative cursor-pointer border border-light-border-gray bg-white shadow-md hover:shadow-lg transition-all w-full h-[300px] px-6 py-6 flex flex-col items-center"
     >
       <div className="relative w-full flex flex-col items-center gap-0">
-        <div className="absolute top-0 right-0 w-[60px] h-[24px] bg-[#8E44AD] rounded-sm border-b border-black/10 flex items-center justify-center text-white font-semibold text-xs font-poppins">
+        <div className="absolute top-0 right-0 w-[60px] h-[24px] bg-secondary-purple rounded-sm border-b border-black/10 flex items-center justify-center text-white font-semibold text-xs font-poppins">
           ★ {doctor.rating.toFixed(1)}
         </div>
 
         <img
           src={doctor.image}
           alt={doctor.name}
-          className="w-[130px] h-[130px] rounded-full object-cover mt-4"
+          className="w-[130px] h-[130px] rounded-full object-cover mt-4 object-top"
         />
 
-        <h3 className="text-center font-poppins text-[18px] font-semibold leading-none w-full">
+        <h3 className="text-center font-poppins text-[18px] font-semibold leading-none w-full mt-2">
           {doctor.name}
         </h3>
 
-        <p className="text-center text-gray-500 font-poppins text-[14px] font-normal leading-none w-full mt-3">
+        <p className="text-center text-medium-gray font-poppins text-[14px] font-normal leading-none w-full mt-3">
           {doctor.title}
         </p>
       </div>
 
-      <p className="text-center text-gray-400 font-poppins text-[13px] font-semibold leading-none w-full mt-6">
+      <p className="text-center text-lightest-grey font-poppins text-[13px] font-semibold leading-none w-full mt-6">
         {doctor.reviews} {DOCTOR_CARD.REVIEW}
       </p>
     </div>

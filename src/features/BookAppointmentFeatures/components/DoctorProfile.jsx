@@ -1,51 +1,57 @@
 import { BiCalendarCheck } from "react-icons/bi";
 import { FaUser, FaFacebookMessenger } from "react-icons/fa";
 import { DOCTOR_PROFILE } from "@src/features/BookAppointmentFeatures/constants/constants";
+import { useNavigate } from "react-router-dom";
 
 const DoctorProfile = ({ doctor }) => {
+  const navigate = useNavigate();
   if (!doctor) return null;
 
   return (
-    <div className="bg-[#8E44AD] w-[870px] h-[330px] flex justify-center items-center pt-6 rounded-md">
-      <div className="w-full max-w-[820px] h-full flex justify-between items-start">
-        <div className="w-[200px] flex flex-col gap-4 text-white text-center">
+    <div className="bg-secondary-purple w-full flex justify-center items-center pt-6 px-4 pb-6 rounded-md">
+      <div className="w-full max-w-[950px] flex flex-wrap justify-between items-start gap-4">
+        <div className="w-full sm:w-[32%] flex flex-col items-center text-white text-center gap-4">
           <img
             src={doctor.image}
             alt={doctor.name}
-            className="w-[110px] h-[110px] rounded-full object-cover mx-auto"
+            className="w-[40%] sm:w-[50%] aspect-square rounded-full object-cover object-top"
           />
+
           <div>
             <h2 className="text-[18px] font-semibold font-poppins leading-none">
               {doctor.name}
             </h2>
-            <p className="mt-1 text-[15px] font-normal font-poppins text-[#F0CBFFC9]">
+            <p className="mt-1 text-[15px] font-normal font-poppins text-transparent-purple">
               {doctor.title}
             </p>
 
-            <div className="mt-4 flex justify-center items-center gap-4">
-              <BiCalendarCheck size={24} color="#FFFFFF" />
-              <FaUser size={18} color="#FFFFFF" />
-              <FaFacebookMessenger size={18} color="#FFFFFF" />
+            <div className="mt-4 flex justify-center items-center gap-4 text-white">
+              <BiCalendarCheck size={24} />
+              <FaUser size={18} />
+              <FaFacebookMessenger size={18} />
             </div>
 
-            <p className="mt-3 text-[15px] font-normal font-poppins text-[#F0CBFFC9]">
+            <p className="mt-3 text-[15px] font-semibold font-poppins text-white">
               {doctor.reviews} {DOCTOR_PROFILE.REVIEW}
             </p>
           </div>
         </div>
 
-        <div className="flex gap-4 items-start h-[260px]">
-          <div className="w-[1px] h-full bg-white/40" />
+        <div className="flex gap-4 items-start w-full sm:w-[40%] relative">
+          <div className="w-[1px] h-[260px] bg-white/40 hidden sm:block" />
 
-          <div className="w-[370px] h-full flex flex-col gap-4 relative text-white">
-            <button className="absolute top-0 right-0 w-[120px] h-[40px] rounded border border-white bg-[#8E44AD] text-white font-semibold text-[15px] font-poppins flex items-center justify-center gap-2">
+          <div className="w-full flex flex-col gap-4 text-white relative">
+            <button
+              onClick={() => navigate("/bookingsummary")}
+              className="absolute top-0 right-0 w-[120px] h-[40px] rounded border border-white bg-secondary-purple text-white font-semibold text-[15px] font-poppins flex items-center justify-center gap-2"
+            >
               {DOCTOR_PROFILE.VIEWPROFILE}
             </button>
 
             <div className="h-[40px]" />
 
-            <div className="w-[120px] flex flex-col gap-1">
-              <p className="text-[13px] font-semibold text-[#F0CBFF73] font-poppins">
+            <div className="w-full flex flex-col gap-1">
+              <p className="text-[13px] font-semibold text-lightest-purple font-poppins">
                 {DOCTOR_PROFILE.DEGREE}
               </p>
               <p className="text-[15px] font-semibold text-white font-poppins">
@@ -53,8 +59,8 @@ const DoctorProfile = ({ doctor }) => {
               </p>
             </div>
 
-            <div className="w-[180px] flex flex-col gap-1">
-              <p className="text-[13px] font-semibold text-[#F0CBFF73] font-poppins">
+            <div className="w-full flex flex-col gap-1">
+              <p className="text-[13px] font-semibold text-lightest-purple font-poppins">
                 {DOCTOR_PROFILE.SPECIALITY}
               </p>
               <p className="text-[15px] font-semibold text-white font-poppins">
@@ -62,8 +68,8 @@ const DoctorProfile = ({ doctor }) => {
               </p>
             </div>
 
-            <div className="w-[340px] flex flex-col gap-1">
-              <p className="text-[13px] font-semibold text-[#F0CBFF73] font-poppins">
+            <div className="w-full flex flex-col gap-1">
+              <p className="text-[13px] font-semibold text-lightest-purple font-poppins">
                 {DOCTOR_PROFILE.CHAMBER}
               </p>
               <p className="text-[15px] font-semibold text-white font-poppins">

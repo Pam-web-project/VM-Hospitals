@@ -136,7 +136,7 @@ const DoctorList = () => {
       )}
 
       <div className="w-full">
-        <div className="grid grid-cols-3 gap-0 ">
+        <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1  gap-0 ">
           {doctors.map((doc) => (
             <div key={doc.id} className="w-full">
               <DoctorCard doctor={doc} onClick={() => setSelectedDoctor(doc)} />

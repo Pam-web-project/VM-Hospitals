@@ -8,10 +8,22 @@
   --color-primary-purple: #812da4;
   --color-secondary-purple: #8e44ad;
   --color-light-purple: #f3d6ff;
+  --color-primary-purple: #812da4;
+  --color-secondary-purple: #8e44ad;
+  --color-light-purple: #f3d6ff;
   --color-gray: #404040;
   --color-light-gray: #808080;
+  --color-medium-gray: #6b7280;
+  --color-lightest-grey: #9ca3af;
+  --color-light-border-gray: #d1d5db;
   --color-white: #ffffff;
+
   --color-black: #000000;
+  --color-light-black: #333333;
+  --color-transparent-purple: #f0cbffc9;
+  --color-lightest-purple: #f0cbff73;
+  --color-primary-gray: #f3f4f6;
+  --color-secondary-gray: #e5e7eb;
   --color-lavender: #fdf7ff;
   --color-medium-gray: #979797;
   --color-dark-gary: #6b6b6b;
