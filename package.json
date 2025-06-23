@@ -10,8 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^7.1.2",
+    "@mui/material": "^7.1.2",
     "@tailwindcss/vite": "^4.1.10",
     "clsx": "^2.1.1",
+    "countries-list": "^3.1.1",
+    "flowbite": "^3.1.2",
     "formik": "^2.4.6",
     "framer-motion": "^12.18.1",
     "lucide-react": "^0.517.0",
