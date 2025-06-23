@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "flowbite/src/themes/default";
+
 @theme {
   --font-poppins: Poppins, sans-serif;
   --color-primary-purple: #812da4;
@@ -48,4 +49,8 @@ html {
 
 .section-offset {
   scroll-margin-top: 100px;
+}
+
+.source-sans {
+  font-family: "Source Sans Pro", sans-serif;
 }
