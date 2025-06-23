@@ -3,8 +3,8 @@ import { CONSTANT_BOOKINGSUMMARY_ABOUT } from "@src/features/BookingSummaryFeatu
 import "@src/features/BookingSummaryFeatures/styles/styles.css";
 const AboutDoctor = () => {
   return (
-    <div className="flex flex-col md:flex-row w-full bg-white  gap-6 p-4 items-start md:items-center flex-col-at-900 m-8">
-      <div className="w-full md:w-[30%]  rounded shadow-lg p-4 bg-lavender width-img-at-900">
+    <div className="flex flex-col md:flex-row w-full bg-white  gap-18 py-10 items-start md:items-start mx-20">
+      <div className="w-full md:w-[33%]  rounded shadow-lg p-5 bg-[rgba(253,247,255,1)]">
         <div className="flex flex-col gap-4">
           <div className="flex justify-between items-center">
             <span className="text-xl font-semibold font-Source_Sans_Pro text-black">
