@@ -11,7 +11,7 @@ import { Element } from "react-scroll";
 function About() {
   return (
     <>
-     <Element name="about">
+     <div id="about" className="section-offset">
        <motion.section
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -76,7 +76,7 @@ function About() {
           </div>
         </div>
       </motion.section>
-     </Element>
+     </div>
     </>
   );
 }
