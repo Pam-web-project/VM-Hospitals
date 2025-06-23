@@ -1,4 +1,4 @@
-import * as Yup from "yup";
+import * as Yup from "yup"
 import { ERROR_MESSAGES } from "@src/features/BookAppointmentFeatures/constants/constants";
 
 export const searchDoctorSchema = Yup.object().shape({

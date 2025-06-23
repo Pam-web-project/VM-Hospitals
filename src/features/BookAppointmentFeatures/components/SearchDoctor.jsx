@@ -18,6 +18,9 @@ import { useState } from "react";
 
 const SearchDoctor = () => {
   const [selectedDoctor, setSelectedDoctor] = useState(null);
+  const [isSpecialitiesOpen, setIsSpecialitiesOpen] = useState(false);
+
+  const toggleSpecialities = () => setIsSpecialitiesOpen(!isSpecialitiesOpen);
 
   const formik = useFormik({
     initialValues: INITIAL_SEARCH_FORM_VALUES,
@@ -31,16 +34,17 @@ const SearchDoctor = () => {
     <main className="flex flex-col md:flex-row max-w-7xl mx-auto  px-4 py-8 ">
       <form
         onSubmit={formik.handleSubmit}
-        className="w-full md:w-[28%] space-y-6 text-[#8E44AD] border border-gray-300 border-b-0 border-l-0 bg-white "
+        className="w-full md:w-[28%] space-y-6 text-secondary-purple border -
+         border-border-gray border-b-0 border-l-0 bg-white "
       >
-        <div className="border-b border-gray-300 py-6">
+        <div className="border-b border-border-gray py-6 ">
           <label
             htmlFor={SEARCH_DOCTOR_FIELDS.SEARCH}
             className="block text-lg font-semibold text-black mb-2"
           >
             {SEARCH_DOCTOR_TEXT.SEARCH_LABEL}
           </label>
-          <div className="flex items-center bg-[#FDF7FF] h-10 w-64 rounded">
+          <div className="flex items-center border-border-gray h-10  lg:w-64 md:w-44 rounded">
             <input
               id={SEARCH_DOCTOR_FIELDS.SEARCH}
               name={SEARCH_DOCTOR_FIELDS.SEARCH}
@@ -48,26 +52,28 @@ const SearchDoctor = () => {
               placeholder={SEARCH_DOCTOR_TEXT.SEARCH_PLACEHOLDER}
               className={`p-2 h-full w-full text-sm px-6 rounded-l border ${
                 formik.touched.SEARCH && formik.errors.SEARCH
-                  ? "border-red-500"
-                  : "border-[#8E44AD]"
-              } bg-[#FDF7FF] placeholder-gray-400 focus:outline-[#8E44AD]`}
+                  ? "border-danger"
+                  : "border-secondary-purple"
+              } bg-input-bgColor placeholder-light-gray
+               focus:outline-secondary-purple`}
               value={formik.values.SEARCH}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
             />
             <button
               type="submit"
-              className="bg-[#8E44AD] text-white px-3 h-full flex items-center justify-center"
+              className="bg-secondary-purple
+               text-white px-3 h-full flex items-center justify-center"
             >
               <FaSearch />
             </button>
           </div>
           {formik.touched.SEARCH && formik.errors.SEARCH && (
-            <p className="text-red-500 text-xs mt-1">{formik.errors.SEARCH}</p>
+            <p className="text-danger text-xs mt-1">{formik.errors.SEARCH}</p>
           )}
         </div>
 
-        <div className="space-y-6 w-64">
+        <div className="space-y-6 lg:w-64 md:w-44">
           {[
             {
               label: SEARCH_DOCTOR_TEXT.HOSPITAL_LABEL,
@@ -101,9 +107,10 @@ const SearchDoctor = () => {
                   onBlur={formik.handleBlur}
                   className={`p-2 h-10 w-full appearance-none px-6 pr-10 rounded border ${
                     formik.touched[id] && formik.errors[id]
-                      ? "border-red-500"
-                      : "border-[#8E44AD]"
-                  } bg-[#FDF7FF] text-sm text-gray-400 focus:outline-[#8E44AD]`}
+                      ? "border-danger"
+                      : "border-secondary-purple"
+                  } bg-input-bgColor text-sm text-gray
+                   focus:outline-secondary-purple`}
                 >
                   <option value="">{label}</option>
                   {options.map((opt) => (
@@ -112,18 +119,18 @@ const SearchDoctor = () => {
                     </option>
                   ))}
                 </select>
-                <div className="pointer-events-none absolute right-3 top-1/2 transform -translate-y-1/2 text-[#8E44AD]">
+                <div className="pointer-events-none absolute right-3 top-1/2 transform -translate-y-1/2 text-secondary-purple">
                   <MdKeyboardArrowDown />
                 </div>
               </div>
               {formik.touched[id] && formik.errors[id] && (
-                <p className="text-red-500 text-xs mt-1">{formik.errors[id]}</p>
+                <p className="text-danger text-xs mt-1">{formik.errors[id]}</p>
               )}
             </div>
           ))}
         </div>
 
-        <div>
+        <div className=" lg:w-64 md:w-44">
           <div className="flex justify-between items-center mb-2">
             <label className="text-md font-semibold text-black">
               {SEARCH_DOCTOR_TEXT.FILTERS_LABEL} ({INITIAL_FILTERS.length})
@@ -139,11 +146,12 @@ const SearchDoctor = () => {
             {INITIAL_FILTERS.map((item) => (
               <span
                 key={item}
-                className="bg-[#FDF7FF] border border-[#8E44AD] text-[#8E44AD] px-4 py-2 rounded text-sm flex items-center gap-2"
+                className="bg-input-bgColor border border-secondary-purple
+                 text-secondary-purple px-4 py-2 rounded text-sm flex items-center gap-2"
               >
                 <span className="font-semibold">{item}</span>
                 <button
-                  className="text-[#8E44AD] font-bold text-lg leading-none"
+                  className="text-secondary-purple font-bold text-lg leading-none"
                   type="button"
                 >
                   &times;
@@ -153,7 +161,7 @@ const SearchDoctor = () => {
           </div>
         </div>
 
-        <div>
+        <div className="lg:w-64 md:w-44">
           <span className="block text-md font-semibold text-black mb-2">
             {SEARCH_DOCTOR_TEXT.GENDER_LABEL}
           </span>
@@ -171,11 +179,13 @@ const SearchDoctor = () => {
                     value={gender}
                     checked={isChecked}
                     onChange={formik.handleChange}
-                    className="w-3 h-3 border border-[#8E44AD] rounded-full appearance-none accent-[#8E44AD] checked:appearance-auto checked:bg-[#8E44AD] checked:border-[#8E44AD]"
+                    className="w-3 h-3 border border-secondary-purple rounded-full appearance-none accent-secondary-purple checked:appearance-auto checked:bg-secondary-purple checked:border-secondary-purple"
                   />
                   <span
                     className={`text-sm font-semibold ${
-                      isChecked ? "text-[#8E44AD] font-medium" : "text-gray-700"
+                      isChecked
+                        ? "text-secondary-purple font-medium"
+                        : "text-gray"
                     }`}
                   >
                     {gender}
@@ -185,47 +195,74 @@ const SearchDoctor = () => {
             })}
           </div>
           {formik.touched.GENDERS && formik.errors.GENDERS && (
-            <p className="text-red-500 text-xs mt-1">{formik.errors.GENDERS}</p>
+            <p className="text-danger text-xs mt-1">{formik.errors.GENDERS}</p>
           )}
         </div>
 
-        <div className="w-64">
+        <div className="lg:w-64 md:w-44">
           <label className="block text-sm font-semibold text-black mb-2">
             {SEARCH_DOCTOR_TEXT.SPECIALITIES_LABEL}
           </label>
+
           <div className="relative">
             <input
               type="text"
               placeholder={SEARCH_DOCTOR_TEXT.SPECIALITIES_LABEL}
-              className="w-full px-3 py-2 text-sm border border-[#B980F6] rounded-md mb-4 bg-[#FDF7FF] placeholder-gray-400 text-gray-700 pr-10"
+              className="w-full px-3 py-2 text-sm border border-secondary-purple rounded-md mb-4 bg-input-bgColor placeholder-light-gray text-gray pr-10"
+              readOnly
+              onClick={toggleSpecialities}
             />
-            <MdKeyboardArrowUp className="absolute right-3 top-2.5 text-[#8E44AD] text-xl pointer-events-none" />
+            {isSpecialitiesOpen ? (
+              <MdKeyboardArrowUp
+                className="absolute right-3 top-2.5 text-secondary-purple text-xl cursor-pointer"
+                onClick={toggleSpecialities}
+              />
+            ) : (
+              <MdKeyboardArrowDown
+                className="absolute right-3 top-2.5 text-secondary-purple text-xl cursor-pointer"
+                onClick={toggleSpecialities}
+              />
+            )}
           </div>
 
-          <div className="bg-[#FDF7FF] border relative border-[#B980F6] rounded-md p-5 space-y-3">
-            {SPECIALITIES.map((speciality, idx) => (
-              <div
-                key={idx}
-                className="flex items-center justify-between text-sm text-gray-500"
-              >
-                <label className="flex items-center space-x-3">
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 appearance-none border border-[#8E44AD] checked:bg-[#8E44AD] checked:border-[#8E44AD] rounded-sm"
-                  />
-                  <span className="flex items-center gap-1">{speciality}</span>
-                </label>
+          {isSpecialitiesOpen && (
+            <div className="bg-input-bgColor border relative border-secondary-purple rounded-md p-5 space-y-3 max-h-64 overflow-y-auto">
+              {SPECIALITIES.map((speciality, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-center justify-between text-sm text-gray-500"
+                >
+                  <label className="flex items-center space-x-3">
+                    <input
+                      type="checkbox"
+                      name="SPECIALITIES"
+                      value={speciality}
+                      checked={formik.values.SPECIALITIES.includes(speciality)}
+                      onChange={formik.handleChange}
+                      className="w-4 h-4 accent-secondary-purple border border-secondary-purple rounded-sm"
+                    />
+
+                    <span>{speciality}</span>
+                  </label>
+                </div>
+              ))}
+
+              <div className="text-end absolute right-5 w-28 bottom-4">
+                <span className="text-secondary-purple underline font-semibold text-md cursor-pointer">
+                  {SEARCH_DOCTOR_TEXT.LOAD_MORE}
+                </span>
               </div>
-            ))}
-            <div className="text-end absolute right-10  w-20 bottom-7">
-              <span className="text-[#8E44AD] underline font-semibold text-md  cursor-pointer">
-                {SEARCH_DOCTOR_TEXT.LOAD_MORE}
-              </span>
             </div>
-          </div>
+          )}
+
+          {formik.touched.SPECIALITIES && formik.errors.SPECIALITIES && (
+            <p className="text-danger text-xs mt-1">
+              {formik.errors.SPECIALITIES}
+            </p>
+          )}
         </div>
 
-        <div className="w-64">
+        <div className="lg:w-64 md:w-44">
           <label
             htmlFor={SEARCH_DOCTOR_FIELDS.EXPERIENCE}
             className="block mb-1 font-semibold text-sm"
@@ -240,7 +277,7 @@ const SearchDoctor = () => {
             id={SEARCH_DOCTOR_FIELDS.EXPERIENCE}
             name={SEARCH_DOCTOR_FIELDS.EXPERIENCE}
             type="range"
-            className="accent-[#8E44AD] w-full"
+            className="accent-secondary-purple w-full"
             min="0"
             max="30"
             value={formik.values.EXPERIENCE}
@@ -251,7 +288,7 @@ const SearchDoctor = () => {
         <div className="flex justify-center items-end">
           <button
             type="submit"
-            className="w-40 p-3 bg-[#8E44AD] text-white text-sm font-semibold rounded hover:bg-[#732d91]"
+            className="w-40 p-3 bg-secondary-purple text-white text-sm font-semibold rounded hover:bg-[var(color-primary-purple)]"
           >
             {SEARCH_DOCTOR_TEXT.SHOW_DOCTORS_BUTTON}
           </button>
