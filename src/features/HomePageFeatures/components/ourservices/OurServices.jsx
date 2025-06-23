@@ -11,7 +11,6 @@ import arrow from "@src/assets/svg/arrow.svg";
 import vector from "@src/assets/svg/Vector.svg";
 
 import { SERVICE_TEXT } from "@src/features/HomePageFeatures/constants/constants.js";
-import { Element } from "react-scroll";
 
 const services = [
   { id: 1, img: slide1, head: "Physiotherapy" },
@@ -66,8 +65,8 @@ const OurServices = () => {
   };
 
   return (
-    <Element name="services">
-      <div className="flex  justify-center items-center min-h-screen bg-white px-4 mb-12">
+    <div id="services" className="section-offset">
+      <div className="section-offset flex justify-center items-center min-h-screen bg-white px-4 mb-12">
         <div className="w-full max-w-[1350px] flex flex-col items-center ">
           <div className="text-center  w-[385px] h-[150px] ">
             <p className=" text-lg sm:text-xl md:text-3xl  font-[poppins] font-semibold text-[#222222]  tracking-[8%] p-3  h-[50%]">
@@ -78,64 +77,64 @@ const OurServices = () => {
             </p>
           </div>
 
-        <div className="relative w-full border-0">
-          <Slider {...settings} ref={sliderRef}>
-            {services.map((service) => (
-              <div key={service.id}>
-                <div className="w-[80%] mx-auto bg-[#F2E8F7] rounded-lg shadow rounded-b-2xl">
-                  <img
-                    src={service.img}
-                    alt={service.head}
-                    className="w-full h-[380px] object-cover bg-[#812DA4] pt-2"
-                  />
-                  <div className="p-5 group hover:bg-gray-100">
-                    <h1 className="text-lg font-semibold mb-2 pl-5 pr-5">
-                      {service.head}
-                    </h1>
-                    <p className="text-sm text-[#404040] mb-3 h-[100px] font-[poppins] font-normal pl-5 pr-5">
-                      {SERVICE_TEXT.CARD_DESCRIPTION}
-                    </p>
-                    <button className="p-2 text-[#404040] rounded transition group-hover:text-[#812DA4] font-[poppins] font-extrabold pl-5 pr-5">
-                      <h4 className="flex items-center gap-2">
-                        {SERVICE_TEXT.BUTTON_TEXT}
-                        <img
-                          src={arrow}
-                          alt="arrow"
-                          className="w-[20px] h-[40px] group-hover:fill-[#812DA4]: rounded-full transition"
-                        />
-                      </h4>
-                    </button>
+          <div className="relative w-full border-0">
+            <Slider {...settings} ref={sliderRef}>
+              {services.map((service) => (
+                <div key={service.id}>
+                  <div className="w-[80%] mx-auto bg-[#F2E8F7] rounded-lg shadow rounded-b-2xl">
+                    <img
+                      src={service.img}
+                      alt={service.head}
+                      className="w-full h-[380px] object-cover bg-[#812DA4] pt-2"
+                    />
+                    <div className="p-5 group hover:bg-gray-100">
+                      <h1 className="text-lg font-semibold mb-2 pl-5 pr-5">
+                        {service.head}
+                      </h1>
+                      <p className="text-sm text-[#404040] mb-3 h-[100px] font-[poppins] font-normal pl-5 pr-5">
+                        {SERVICE_TEXT.CARD_DESCRIPTION}
+                      </p>
+                      <button className="p-2 text-[#404040] rounded transition group-hover:text-[#812DA4] font-[poppins] font-extrabold pl-5 pr-5">
+                        <h4 className="flex items-center gap-2">
+                          {SERVICE_TEXT.BUTTON_TEXT}
+                          <img
+                            src={arrow}
+                            alt="arrow"
+                            className="w-[20px] h-[40px] group-hover:fill-[#812DA4]: rounded-full transition"
+                          />
+                        </h4>
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </Slider>
+              ))}
+            </Slider>
 
-          {currentSlide < totalSlides - 4 && (
-            <button
-              onClick={() => sliderRef.current.slickNext()}
-              className="absolute top-1/2 right-4 transform -translate-y-1/2 z-10 text-[#8E44AD] w-[40px] h-[40px] rounded-full transition"
-            >
-              <img src={vector} alt="next" className="w-full h-full" />
-            </button>
-          )}
+            {currentSlide < totalSlides - 4 && (
+              <button
+                onClick={() => sliderRef.current.slickNext()}
+                className="absolute top-1/2 right-4 transform -translate-y-1/2 z-10 text-[#8E44AD] w-[40px] h-[40px] rounded-full transition"
+              >
+                <img src={vector} alt="next" className="w-full h-full" />
+              </button>
+            )}
 
-          {currentSlide > 0 && (
-            <button
-              onClick={() => sliderRef.current.slickPrev()}
-              className="absolute top-1/2 left-4 transform -translate-y-1/2 z-10 text-[#8E44AD] w-[40px] h-[40px] rounded-full transition"
-            >
-              <img
-                src={vector}
-                alt="prev"
-                className="w-full h-full rotate-180"
-              />
-            </button>
-          )}
+            {currentSlide > 0 && (
+              <button
+                onClick={() => sliderRef.current.slickPrev()}
+                className="absolute top-1/2 left-4 transform -translate-y-1/2 z-10 text-[#8E44AD] w-[40px] h-[40px] rounded-full transition"
+              >
+                <img
+                  src={vector}
+                  alt="prev"
+                  className="w-full h-full rotate-180"
+                />
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
-    </Element>
   );
 };
 

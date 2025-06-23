@@ -1,7 +1,11 @@
-import React from "react";
+import BookAppointment from "@src/features/BookAppointmentFeatures/BookAppointment";
 
 function AppointmentPage() {
-  return <div>AppointmentPage</div>;
+  return (
+    <>
+      <BookAppointment />
+    </>
+  );
 }
 
 export default AppointmentPage;

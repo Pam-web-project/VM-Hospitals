@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-scroll";
+import { useLocation, useNavigate } from "react-router-dom";
+import clsx from "clsx";
+
 import Group from "@src/assets/svg/Group.svg";
 import FrameTop from "@src/assets/svg/Frame423.svg";
 import FrameBottom from "@src/assets/svg/Frame425.svg";
@@ -9,16 +11,36 @@ const Navbar = () => {
   const [activeItem, setActiveItem] = useState(null);
   const [highlightLeft, setHighlightLeft] = useState(0);
   const itemRefs = useRef({});
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const el = itemRefs.current[activeItem];
     if (el && activeItem !== "Contact Us") {
-      const { offsetLeft, offsetWidth } = el;
-      setHighlightLeft(offsetLeft + offsetWidth / 2 - 20);
+      requestAnimationFrame(() => {
+        const { offsetLeft, offsetWidth } = el;
+        setHighlightLeft(offsetLeft + offsetWidth / 2 - 20);
+      });
     } else {
       setHighlightLeft(0);
     }
   }, [activeItem]);
+
+  const handleNavClick = (id, label) => {
+    if (location.pathname !== "/") {
+      navigate("/", { replace: false });
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 200);
+    } else {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    setActiveItem(label);
+    window.history.replaceState(null, "", `#${id}`);
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 bg-white z-50 box-border px-7 py-4 font-poppins mt-0 w-full shadow-sm">
@@ -29,37 +51,32 @@ const Navbar = () => {
           {activeItem && activeItem !== "Contact Us" && (
             <>
               <span
-                className="absolute h-[2.5px] w-10 rounded-full bg-[#8E44AD] transition-all duration-500 ease-in-out"
+                className="absolute h-[2.5px] w-10 rounded-full bg-secondary-purple transition-all duration-500 ease-in-out"
                 style={{ left: `${highlightLeft}px`, top: "-1.5px" }}
               />
               <span
-                className="absolute h-[2.5px] w-10 rounded-full bg-[#8E44AD] transition-all duration-500 ease-in-out"
+                className="absolute h-[2.5px] w-10 rounded-full bg-secondary-purple transition-all duration-500 ease-in-out"
                 style={{ left: `${highlightLeft}px`, bottom: "-1.5px" }}
               />
             </>
           )}
 
-          <div className="flex items-center justify-between w-full h-full bg-[#fcf6ff] rounded-r-[4px] z-20">
+          <div className="flex items-center justify-between w-full h-full bg-navitem-purple rounded-r-[4px] z-20">
             <ul className="flex items-center gap-x-[12px] text-[14px] h-full">
               {NAVBAR_ITEMS.slice(0, -1).map(({ label, id }) => (
                 <li
                   key={label}
                   ref={(el) => (itemRefs.current[label] = el)}
                   className="h-full flex items-center"
+                  onClick={() => handleNavClick(id, label)}
                 >
-                  <Link
-                    to={id}
-                    spy={true}
-                    smooth={true}
-                    offset={-100}
-                    duration={100}
-                    onSetActive={() => setActiveItem(label)}
-                    className={`cursor-pointer text-black font-semibold px-2 py-1 whitespace-nowrap ${
-                      activeItem === label ? "text-[#8E44AD]" : ""
-                    }`}
+                  <span
+                    className={clsx(
+                      "cursor-pointer text-black font-poppins px-2 py-1 whitespace-nowrap"
+                    )}
                   >
                     {label}
-                  </Link>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -67,18 +84,11 @@ const Navbar = () => {
             <div
               ref={(el) => (itemRefs.current["Contact Us"] = el)}
               className="h-full flex items-center"
+              onClick={() => handleNavClick("contact", "Contact Us")}
             >
-              <Link
-                to="contact"
-                spy={true}
-                smooth={true}
-                offset={-100}
-                duration={500}
-                onSetActive={() => setActiveItem("Contact Us")}
-                className="bg-[#8E44AD] text-white px-4 py-[6px] rounded-r-[4px] cursor-pointer font-semibold h-full flex items-center whitespace-nowrap"
-              >
+              <span className="bg-secondary-purple text-white px-4 py-[6px] rounded-r-[4px] cursor-pointer font-poppins h-full flex items-center whitespace-nowrap">
                 Contact Us
-              </Link>
+              </span>
             </div>
           </div>
 
