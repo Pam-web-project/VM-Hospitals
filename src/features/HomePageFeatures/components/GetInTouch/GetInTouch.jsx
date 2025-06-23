@@ -2,12 +2,11 @@ import React from "react";
 import Hospital_video from "@src/assets/videos/0_Medical_Hospital_1920x1080.mp4";
 import NewButton from "@src/components/common/NewButton.jsx";
 import { GIT } from "@src/features/HomePageFeatures/Constants/constants.js";
-import { Element } from "react-scroll";
 
 const GetInTouch = () => {
   return (
-    <Element name="contact">
-      <section className="relative flex justify-center items-center w-full min-h-screen px-4 md:px-12 lg:px-24 py-20 text-center overflow-hidden">
+    <section id="contact" className="section-offset">
+      <div className=" relative flex justify-center items-center w-full min-h-screen px-4 md:px-12 lg:px-24 py-20 text-center overflow-hidden">
         <video
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
           autoPlay
@@ -30,8 +29,8 @@ const GetInTouch = () => {
           </header>
           <NewButton className="mt-6">{GIT.CONTACT_US}</NewButton>
         </div>
-      </section>
-    </Element>
+      </div>
+    </section>
   );
 };
 

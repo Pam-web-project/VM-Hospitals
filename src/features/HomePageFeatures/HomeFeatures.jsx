@@ -1,9 +1,21 @@
-import React from 'react'
+import About from "@src/features/HomePageFeatures/components/AboutPage/About";
+import HorizontalAccordion from "@src/features/HomePageFeatures/components/Accordion/HorizontalAccordion";
+import GetInTouch from "@src/features/HomePageFeatures/components/GetInTouch/GetInTouch";
+import HeroSection from "@src/features/HomePageFeatures/components/HeroSection/HeroSection";
+import NewsAndEvents from "@src/features/HomePageFeatures/components/NewsAndEvents/NewsAndEvents";
+import OurServices from "@src/features/HomePageFeatures/components/ourservices/OurServices";
 
 function HomeFeatures() {
   return (
-    <div></div>
-  )
+    <>
+      <HeroSection />
+      <About />
+      <HorizontalAccordion />
+      <OurServices />
+      <GetInTouch />
+      <NewsAndEvents />
+    </>
+  );
 }
 
 export default HomeFeatures

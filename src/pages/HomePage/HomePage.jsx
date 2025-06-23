@@ -1,7 +1,11 @@
-import React from "react";
+import HomeFeatures from "@src/features/HomePageFeatures/HomeFeatures";
 
 function HomePage() {
-  return <div>HomePage</div>;
+  return (
+    <>
+      <HomeFeatures />
+    </>
+  );
 }
 
 export default HomePage;
