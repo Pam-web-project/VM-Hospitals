@@ -12,7 +12,7 @@ import { FOOTER_CONSTANTS } from "@src/components/constants/constants";
 
 function Footer() {
   return (
-    <div className=" relative md:h-100 h-350 fixed w-full mx-auto bg-white overflow-hidden px-4 sm:px-8 lg:px-16">
+    <div className="relative max-[w-1440px] md:h-100 h-350 fixed w-full mx-auto bg-white overflow-hidden px-4 sm:px-8 lg:px-16">
       <div
         className="hidden sm:block absolute 
         -left-[600px] -top-[150px] w-[1100px] h-[750px] 
@@ -44,8 +44,8 @@ function Footer() {
             y2="1083.46"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="var(--color-primary-purple)" />
-            <stop offset="1" stop-color="var(--color-light-purple)" />
+            <stop stopColor="var(--color-primary-purple)" />
+            <stop offset="1" stopColor="var(--color-light-purple)" />
           </linearGradient>
         </defs>
       </svg>
