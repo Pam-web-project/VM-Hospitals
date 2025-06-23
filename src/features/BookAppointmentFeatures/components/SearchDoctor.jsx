@@ -28,7 +28,7 @@ const SearchDoctor = () => {
   });
 
   return (
-    <main className="flex flex-col md:flex-row max-w-7xl mx-auto  px-4 py-8">
+    <main className="flex flex-col md:flex-row max-w-7xl mx-auto  px-4 py-8 ">
       <form
         onSubmit={formik.handleSubmit}
         className="w-full md:w-[28%] space-y-6 text-[#8E44AD] border border-gray-300 border-b-0 border-l-0 bg-white "
@@ -258,8 +258,8 @@ const SearchDoctor = () => {
         </div>
       </form>
 
-      <section className="w-full md:w-[72%]  border-t border-gray-200">
-        <div className="min-h-screen bg-gray-100 flex flex-col items-center px-0 pt-4">
+      <section className="w-full md:w-[72%]  border-t  border-secondary-gray">
+        <div className="min-h-screen bg-white flex flex-col items-center px-0 pt-4 ">
           <div className="max-w-[900px] w-full mx-auto">
             {selectedDoctor && (
               <div className="mb-6">
