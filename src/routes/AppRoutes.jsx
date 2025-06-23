@@ -1,23 +1,20 @@
 import { createBrowserRouter } from "react-router-dom";
-import App from "@src/App";
-import BookAppointment from "@src/features/BookAppointmentFeatures/BookAppointment";
-import BookingSummary from "@src/features/BookingSummaryFeatures/BookingSummary";
+import MainLayout from "@src/layout/MainLayout";
+import ErrorPage from "@src/pages/ErrorPage/ErrorPage";
+import BookingSummaryPage from "@src/pages/BookingSummaryPage/BookingSummaryPage";
+import AppointmentPage from "@src/pages/AppointmentPage/AppointmentPage";
+import HomePage from "@src/pages/HomePage/HomePage";
 
 const AppRoutes = createBrowserRouter([
   {
     path: "/",
-    element: <App />,
-    errorElement: (
-      <div>Oops! Something went wrong. Please try again later.</div>
-    ),
-  },
-  {
-    path: "/bookappointment",
-    element: <BookAppointment />,
-  },
-  {
-    path: "/bookingsummary",
-    element: <BookingSummary />,
+    element: <MainLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: "bookingappointment", element: <AppointmentPage /> },
+      { path: "bookingsummary", element: <BookingSummaryPage /> },
+    ],
   },
 ]);
 

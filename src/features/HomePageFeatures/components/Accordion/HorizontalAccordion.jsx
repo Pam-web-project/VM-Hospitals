@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import DEPARTMENTS from "@src/features/HomePageFeatures/constants/departments";
 import { CONTENT } from "@src/features/HomePageFeatures/constants/constants";
 import Button from "@src/components/common/Button";
-import { Element } from "react-scroll";
 
 export default function HorizontalAccordion() {
     const [activeId, setActiveId] = useState(1);
@@ -13,9 +12,13 @@ export default function HorizontalAccordion() {
     };
 
     return (
-        <Element name="departments">
-            <div className="flex w-full justify-center px-4 my-4 font-poppins">
-                <div className="flex flex-col items-center gap-6 justify-center min-h-screen w-full lg:w-[85vw] max-w-[1440px]">
+        <div id="departments" className="section-offset">
+            <div
+                id="departments"
+                data-aos="fade-up"
+                className="flex w-full justify-center px-4 my-4 font-poppins"
+            >
+                <div className="flex flex-col items-center gap-6 justify-center min-h-screen w-full lg:w-[85vw]">
                     <div className="flex flex-col gap-7 self-start px-2">
                         <div className="text-[#87878789] h-[1px] w-28 border"></div>
                         <p className="text-xl sm:text-2xl lg:text-3xl text-[var(--color-departments-main-text)] font-semibold">
@@ -96,6 +99,6 @@ export default function HorizontalAccordion() {
                     </div>
                 </div>
             </div>
-        </Element>
+        </div>
     );
 }
