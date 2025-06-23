@@ -10,11 +10,11 @@ function HeroSection() {
   const navigate = useNavigate();
   return (
     <div id="home" className="section-offset">
-      <div className=" w-full flex justify-center mb-2">
-        <div className=" max-w-[1440px] w-[85vw]">
-          <div className="flex flex-col lg:flex-row w-full">
-            <div className="w-full lg:w-[60%] pt-8 flex flex-col">
-              <div className="sm:px-2 md:px-2 lg:px-12">
+      <div className=" w-full flex justify-center">
+        <div className=" max-w-[1440px] w-[85vw] mb-25">
+          <div className="flex flex-col gap-5 lg:flex-row w-full">
+            <div className="w-full lg:w-[60%]  flex flex-col">
+              <div className="sm:px-2 md:px-2">
                 <p className="lg:text-5xl sm:text-4xl font-normal leading-snug text-[#404040]">
                   {HERO_PAGE.INTRO_TEXT}{" "}
                   <span className="text-[#812DA4]">
@@ -22,7 +22,7 @@ function HeroSection() {
                   </span>
                 </p>
 
-                <p className="lg:text-lg  font-medium my-6 text-justify text-[#969696]">
+                <p className="lg:text-lg lg:pr-20 font-medium my-6 text-justify text-[#969696]">
                   {HERO_PAGE.SUB_HEADING}
                 </p>
 
@@ -69,7 +69,7 @@ function HeroSection() {
               <Form />
             </div>
 
-            <div className="hidden lg:flex w-full lg:w-[40%] justify-center items-center py-8">
+            <div className="hidden lg:flex w-full lg:w-[40%] justify-center items-center">
               <ImageComponent
                 alt="Hospital"
                 className="w-full max-w-full h-auto object-contain"
