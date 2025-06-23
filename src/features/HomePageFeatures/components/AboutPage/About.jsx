@@ -10,8 +10,8 @@ import { ABOUTUS } from "@src/features/HomePageFeatures/constants/AboutConstant"
 function About() {
   return (
     <>
-     <div id="about" className="section-offset">
-       <motion.section
+    <div id="about" className="section-offset">
+      <motion.section
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 3, ease: 'easeOut' }}

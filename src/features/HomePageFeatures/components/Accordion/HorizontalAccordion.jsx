@@ -29,8 +29,8 @@ export default function HorizontalAccordion() {
                         </p>
                     </div>
 
-                    <div className="flex overflow-x-auto lg:overflow-visible w-full px-1">
-                        <div className="flex flex-col lg:flex-row w-full h-auto lg:h-[580px] overflow-hidden rounded-xl border border-[#d3d3d3] bg-white shadow-lg">
+                    <div className="flex overflow-x-auto lg:overflow-visible w-full px-1 mb-12">
+                        <div className="flex flex-col lg:flex-row w-full h-auto lg:h-[580px] overflow-hidden rounded-xl border border-[#d3d3d3] bg-white">
                             {DEPARTMENTS.map((dept) => {
                                 const isActive = dept.id === activeId;
                                 return (
@@ -97,7 +97,7 @@ export default function HorizontalAccordion() {
                             })}
                         </div>
                     </div>
-                </div>
+                </div>  
             </div>
         </div>
     );
