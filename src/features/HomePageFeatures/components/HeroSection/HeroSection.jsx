@@ -50,7 +50,10 @@ function HeroSection() {
                   <p className="text-md font-md text-gray-800">
                     {HERO_PAGE.SUB_HEADING3}
                   </p>
-                  <p className="text-md font-md text-[#812DA4] cursor-pointer">
+                  <p
+                    className="text-md font-md text-[#812DA4] cursor-pointer"
+                    onClick={() => navigate("/signup")}
+                  >
                     {HERO_PAGE.SIGN_UP}
                   </p>
                 </div>

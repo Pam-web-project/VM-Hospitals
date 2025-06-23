@@ -1,7 +1,10 @@
 @import "tailwindcss";
-
+@import "flowbite/src/themes/default";
 @theme {
   --font-poppins: Poppins, sans-serif;
+  --color-primary-purple: #812da4;
+  --color-secondary-purple: #8e44ad;
+  --color-light-purple: #f3d6ff;
   --color-primary-purple: #812da4;
   --color-secondary-purple: #8e44ad;
   --color-light-purple: #f3d6ff;
@@ -9,10 +12,18 @@
   --color-light-gray: #808080;
   --color-white: #ffffff;
   --color-black: #000000;
+  --color-lavender: #fdf7ff;
+  --color-medium-gray: #979797;
+  --color-dark-gary: #6b6b6b;
+  --color-light-lavender-purple: #d7bde2;
+  --color-dark-purple: #4a235a;
+  --color-medium-purple: #a569bd;
+  --color-medium-light-purple: #c39bd3;
+  --color-royal-purple: #732d91;
 }
 
 html {
-  scroll-behavior: smooth;     
+  scroll-behavior: smooth;
 }
 
 .section-offset {
