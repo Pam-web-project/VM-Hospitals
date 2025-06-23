@@ -11,7 +11,7 @@ function HeroSection() {
   return (
     <div id="home" className="section-offset">
       <div className=" w-full flex justify-center mb-2">
-        <div className=" max-w-[1400px] w-[85vw]">
+        <div className=" max-w-[1440px] w-[85vw]">
           <div className="flex flex-col lg:flex-row w-full">
             <div className="w-full lg:w-[60%] pt-8 flex flex-col">
               <div className="sm:px-2 md:px-2 lg:px-12">
