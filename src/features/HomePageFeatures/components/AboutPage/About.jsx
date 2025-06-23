@@ -6,7 +6,6 @@ import PersonalizedCare from "@src/features/HomePageFeatures/components/AboutPag
 import { motion } from "framer-motion";
 import arrowIcon from "@src/assets/svg/arrowIcon.svg";
 import { ABOUTUS } from "@src/features/HomePageFeatures/constants/AboutConstant";
-import { Element } from "react-scroll";
 
 function About() {
   return (

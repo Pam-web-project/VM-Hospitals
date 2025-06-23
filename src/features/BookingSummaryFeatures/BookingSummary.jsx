@@ -5,7 +5,7 @@ function BookingSummary() {
   return (
     <div>
       <BookingSummaryDetails />
-      <AboutDoctor />
+      <AboutDoctor/>
     </div>
   );
 }

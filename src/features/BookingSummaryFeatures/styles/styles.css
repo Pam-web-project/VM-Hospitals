@@ -3,5 +3,8 @@
     flex-direction: column ;
     align-items: center ;
   }
+  .width-img-at-900{
+    width: 70%;
+  }
 }
 
