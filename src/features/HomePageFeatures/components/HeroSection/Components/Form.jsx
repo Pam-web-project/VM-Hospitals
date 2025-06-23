@@ -26,7 +26,7 @@ const Form = () => {
 
   return (
     <>
-      <div className="rounded-2xl flex flex-col mt-4 p-4 shadow-2xl lg:ml-6 pb-auto sm:px-6 px-4 w-full bg-white/70">
+      <div className="rounded-2xl flex flex-col z-2 mt-4 p-4 shadow-2xl  pb-auto sm:px-6  w-full bg-white/70">
         <div className="px-2 sm:px-4 flex justify-start">
           <p className="text-md font-medium mb-2 text-gray-700">
             {FORM_PAGE.FORM_TITLE}
@@ -35,7 +35,7 @@ const Form = () => {
 
         <form
           onSubmit={formik.handleSubmit}
-          className="flex flex-col gap-4 w-full md:flex-row md:items-start md:justify-center lg:items-start md:gap-4 lg:gap-6"
+          className="flex flex-col gap-4 w-full md:flex-row md:items-start md:justify-center lg:items-start md:gap-4 lg:gap-4"
         >
           <div className="flex flex-col w-full md:w-1/4">
             <input
@@ -73,7 +73,7 @@ const Form = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-start w-full md:w-auto">
+          <div className="flex items-center lg:self-center w-full md:w-auto">
             <label className="flex items-center gap-2">
               <span className="text-sm text-gray-500">
                 {FORM_PAGE.AVAILABILITY_LABEL}
