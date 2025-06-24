@@ -21,6 +21,7 @@ export const BOOKING_SUMMARY_CONSTANTS = {
     Qualification: "Qualification",
     LICENCES: "Licences",
     LICENCES_DETAILS: "of implant and cosmetic dentistry",
+    Experience: "Experience",
     EXP: "15 years of Experience",
   },
 };

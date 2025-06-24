@@ -155,8 +155,8 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-2xl text-black font-semibold pb-2">
-              Experience
+            <h3 className="text-3xl text-black font-semibold pb-2">
+              {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.Experience}
             </h3>
             <p className="text-xl text-medium-gray mt-2 font-semibold ">
               <span className=" font-semibold text-black">
