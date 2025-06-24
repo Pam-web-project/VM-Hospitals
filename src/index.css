@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+   themes: light --default;
+ }
 @import "flowbite/src/themes/default";
 @theme {
   --font-poppins: Poppins, sans-serif;
@@ -40,3 +43,5 @@ html {
 .section-offset {
   scroll-margin-top: 100px;
 }
+
+

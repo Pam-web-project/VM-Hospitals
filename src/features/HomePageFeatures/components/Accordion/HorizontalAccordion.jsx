@@ -3,9 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import DEPARTMENTS from "@src/features/HomePageFeatures/constants/departments";
 import { CONTENT } from "@src/features/HomePageFeatures/constants/constants";
 import Button from "@src/components/common/Button";
+import { useNavigate } from "react-router-dom";
 
 export default function HorizontalAccordion() {
     const [activeId, setActiveId] = useState(1);
+    const navigate = useNavigate();
 
     const handleClick = (id) => {
         setActiveId(id);
@@ -30,7 +32,7 @@ export default function HorizontalAccordion() {
                     </div>
 
                     <div className="flex overflow-x-auto lg:overflow-visible w-full px-1 mb-12">
-                        <div className="flex flex-col lg:flex-row w-full h-auto lg:h-[580px] overflow-hidden rounded-xl border border-[#d3d3d3] bg-white">
+                        <div className="flex flex-col lg:flex-row w-full h-170 lg:h-[580px] overflow-hidden rounded-xl border border-[#d3d3d3] bg-white">
                             {DEPARTMENTS.map((dept) => {
                                 const isActive = dept.id === activeId;
                                 return (
@@ -80,6 +82,7 @@ export default function HorizontalAccordion() {
                                                             <Button
                                                                 title="View Departments"
                                                                 className="w-50 rounded-full hover:bg-[#734686] hover:shadow-lg transition duration-300"
+                                                                onClick = {() => navigate('/departments')}
                                                             />
                                                         </div>
                                                     </div>
