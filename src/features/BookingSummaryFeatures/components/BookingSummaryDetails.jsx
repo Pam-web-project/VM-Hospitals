@@ -46,15 +46,15 @@ const BookingSummaryDetails = () => {
             </div>
 
             <div>
-              <h2 className="font-poppins sm:text-[28px] md:text-[32px] lg:text-[33px] font-medium text-black">
+              <h2 className="font-poppins font-semibold text-[33px]  text-black">
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.PRICE}
               </h2>
-              <p className="text-light-gray font-semibold mt-2 text-lg text-center">
+              <p className="text-light-gray font-semibold mt-4 text-lg text-center">
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.STATUS}
               </p>
             </div>
 
-            <button className="bg-secondary-purple w-full h-10 text-white  text-[18px] font-semibold rounded-sm">
+            <button className="bg-secondary-purple  w-full h-12 text-white  text-[18px] font-medium rounded-sm">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.APPOINMENT}
             </button>
 
