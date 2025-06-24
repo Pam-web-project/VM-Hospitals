@@ -10,7 +10,7 @@ function DepartmentSection() {
     <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-15 w-[85vw] max-w-[1440px]'>
         {DEPARTMENTS.map((dept) => {
             return (
-                <div key={dept.id} className="card bg-base-100 w-full mx-auto border-2 border-[#e4e4e499]">
+                <div key={dept.id} className="card bg-base-100 w-full mx-auto border border-[var(--color-departments-card-hover)]">
                     <figure className="px-6 pt-8">
                         <img
                             src={dept.icons}
