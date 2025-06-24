@@ -20,8 +20,8 @@ const BookingSummaryDetails = () => {
         </p>
       </div>
 
-      <div className="flex flex-col md:flex-row justify-between items-start max-w-[1440px] mx-auto w-[90%] mt-10 gap-14">
-        <div className="bg-light-light-purple shadow-[0_0_20px_rgba(142,68,173,0.48)] rounded-md w-full md:w-[40%] flex justify-center ">
+      <div className="flex flex-col md:flex-row justify-between items-start max-w-[1440px] mx-auto w-[90%] mt-10 gap-16 pl-7">
+        <div className="bg-light-light-purple shadow-[0_0_10px_rgba(142,68,173,0.45)] rounded-md w-full md:w-[42%] flex justify-center source-sansn p-2 ">
           <div className="flex flex-col gap-10 w-[60%] h-auto my-10">
             <div className="flex flex-col  items-center gap-4">
               <img
@@ -46,7 +46,7 @@ const BookingSummaryDetails = () => {
             </div>
 
             <div>
-              <h2 className="sm:text-[28px] md:text-[32px] lg:text-[33px] font-medium text-black">
+              <h2 className="font-poppins sm:text-[28px] md:text-[32px] lg:text-[33px] font-medium text-black">
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.PRICE}
               </h2>
               <p className="text-light-gray font-semibold mt-2 text-lg text-center">
@@ -54,22 +54,22 @@ const BookingSummaryDetails = () => {
               </p>
             </div>
 
-            <button className="bg-secondary-purple w-full h-10 text-white source-sans text-[18px] font-semibold rounded-sm">
+            <button className="bg-secondary-purple w-full h-10 text-white  text-[18px] font-semibold rounded-sm">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.APPOINMENT}
             </button>
 
-            <div className="flex flex-wrap gap-2 justify-around">
-              <div className="flex items-center gap-3 source-sans border border-purple px-5 py-2 rounded-md text-sm text-secondary-purple">
+            <div className="flex flex-wrap gap-2 justify-around font-semibold">
+              <div className="flex items-center gap-2.5  border border-purple px-3 py-2.5 rounded-md text-sm text-secondary-purple">
                 <img src={SmileIcon} alt="tag" className="w-5 h-5" />
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.FREINDLY}
               </div>
 
-              <div className="flex items-center gap-3 source-sans border border-purple px-5 py-2 rounded-md text-sm text-secondary-purple">
+              <div className="flex items-center gap-2.5  border border-purple px-5 py-2.5 rounded-md text-sm text-secondary-purple">
                 <img src={ListenerIcon} alt="tag" className="w-5 h-5" />
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.GOOD_LISTNER}
               </div>
 
-              <div className="flex items-center gap-2 source-sans border border-purple px-3 py-2 rounded-md text-sm text-secondary-purple">
+              <div className="flex items-center gap-2.5  border border-purple px-3 py-2.5 mt-3.5 rounded-md text-sm text-secondary-purple">
                 <img src={SmileIcon} alt="tag" className="w-5 h-5" />
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.PATIENT}
               </div>
@@ -77,42 +77,43 @@ const BookingSummaryDetails = () => {
           </div>
         </div>
 
-        <div className="w-[60%] h-auto flex flex-col gap-6">
+        <div className="w-[60%] h-auto flex flex-col gap-6 source-sans px-2 ">
           <div>
-            <h2 className="source-sans font-semibold text-[54px] text-black mt-1">
+            <h2 className="font-semibold text-[54px] text-black">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.DOCOTOR_NAME}
             </h2>
-            <p className="text-medium-gray text-[30px] source-sans font-semibold">
+            <p className="text-medium-gray text-[28px] font-semibold">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.DETAILS}
             </p>
           </div>
 
-          <div className="flex gap-1 items-start">
-            <img src={LocationIcon} className="w-6 h-6 mt-1" alt="location" />
-            <div>
-              <p className="text-black text-[28px] source-sans font-semibold">
+          <div className="">
+            <div className="flex justify-start gap-2">
+              <img src={LocationIcon} className="w-8 h-8 mt-2" alt="location" />
+
+              <p className="text-black text-[32px] font-semibold">
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.HOSPITAL_NAME}
               </p>
-              <div className="w-[60%] h-auto">
-                <p className="text-medium-gray text-base sm:text-lg mt-1">
-                  {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.HOSPITAL_DETAILS}
-                </p>
-              </div>
+            </div>
+            <div className="w-[60%] h-auto">
+              <p className="text-medium-gray text-[21px] mt-1 p-3 leading-tight">
+                {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.HOSPITAL_DETAILS}
+              </p>
             </div>
           </div>
 
           <div>
-            <h3 className="text-2xl text-black font-semibold">
+            <h3 className="text-3xl text-black font-semibold">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.SPECIALIST}
             </h3>
-            <div className="flex flex-wrap gap-10 mt-3">
+            <div className="flex flex-wrap gap-4 mt-4">
               {["Oral Radiology", "Implantology", "Cosmetic Dentistry"].map(
                 (item) => (
                   <div
                     key={item}
-                    className="bg-light-light-purple border border-secondary-purple px-10 py-2 rounded-md"
+                    className="bg-light-light-purple border border-secondary-purple px-7 py-2.5 rounded-md"
                   >
-                    <p className="text-secondary-purple source-sans font-semibold text-sm sm:text-base">
+                    <p className="text-secondary-purple  font-semibold text-xl ">
                       {item}
                     </p>
                   </div>
@@ -122,17 +123,17 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-2xl text-black font-semibold">
+            <h3 className="text-3xl text-black font-semibold">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.ISSUES}
             </h3>
-            <div className="flex flex-wrap gap-10 mt-3">
+            <div className="flex flex-wrap gap-4 mt-4">
               {["Oral Radiology", "Implantology", "Cosmetic Dentistry"].map(
                 (item) => (
                   <div
                     key={item}
-                    className="bg-light-light-purple border border-secondary-purple px-10 py-2 rounded-md"
+                    className="bg-light-light-purple border border-secondary-purple px-7 py-2.5 rounded-md"
                   >
-                    <p className="text-secondary-purple source-sans font-semibold text-sm sm:text-base">
+                    <p className="text-secondary-purple  font-semibold text-xl">
                       {item}
                     </p>
                   </div>
@@ -142,11 +143,11 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-2xl text-black source-sans font-semibold">
+            <h3 className="text-3xl text-black  font-semibold pb-2">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.Qualification}
             </h3>
-            <p className="text-sm sm:text-base text-medium-gray source-sans font-semibold mt-1">
-              <span className="source-sans font-semibold text-black">
+            <p className="text-xl text-medium-gray font-semibold mt-2">
+              <span className=" font-semibold text-black">
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.LICENCES}:
               </span>{" "}
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.LICENCES_DETAILS}
@@ -154,15 +155,15 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-2xl text-black source-sans font-semibold">
+            <h3 className="text-2xl text-black font-semibold pb-2">
               Experience
             </h3>
-            <p className="text-sm sm:text-base text-medium-gray mt-1 font-semibold source-sans">
-              <span className=" source-sans font-semibold text-black">
+            <p className="text-xl text-medium-gray mt-2 font-semibold ">
+              <span className=" font-semibold text-black">
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.LICENCES}:
               </span>{" "}
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.LICENCES_DETAILS}
-              <span className="text-secondary-purple font-semibold source-sans">
+              <span className="text-secondary-purple font-semibold ">
                 {" "}
                 ({BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.EXP})
               </span>
