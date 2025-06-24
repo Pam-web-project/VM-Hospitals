@@ -11,12 +11,12 @@ function About() {
   return (
     <div id="about" className="section-offset overflow-x-hidden">
       <motion.section
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 3, ease: "easeOut" }}
-        className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col items-center"
+        className="w-full max-w-[1440px] mx-auto px-4  sm:px-6 lg:px-10 flex flex-col items-center"
       >
-        <div className="max-w-[1440px]  flex flex-col   items-center mt-20 lg:flex-row gap-10  p-5">
+        <div className="max-w-[1440px]  flex flex-col  px-4 items-center mt-20 lg:flex-row gap-10  p-5">
           <div className="w-full lg:w-3/5 flex  flex-col gap-5 z-10 ">
             <div className="flex flex-col sm:flex-row items-center ml-2 justify-between w-full gap-4 sm:gap-8 z-50">
               <CompassionateApproach />
