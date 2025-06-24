@@ -3,21 +3,33 @@
    themes: light --default;
  }
 @import "flowbite/src/themes/default";
+
 @theme {
   --font-poppins: Poppins, sans-serif;
   --color-primary-purple: #812da4;
   --color-secondary-purple: #8e44ad;
   --color-light-purple: #f3d6ff;
-  --color-primary-purple: #812DA4;
-  --color-secondary-purple: #8E44AD;
-  --color-button-hover: #734686;
+  --color-primary-purple: #812da4;
+  --color-secondary-purple: #8e44ad;
+  --color-purple: #8e44ad7a;
+  --color-light-purple: #f3d6ff;
+  --color-primary-purple: #812da4;
+  --color-secondary-purple: #8e44ad;
+  --color-purple: #8e44ad7a;
+  --color-light-purple: #f3d6ff;
+  --color-light-light-purple: #fdf7ff;
+  --color-light-dark-purple: #f2e8f7;
+  --color-light-light-purple: #fdf7ff;
+  --color-light-dark-purple: #f2e8f7;
+  --color-input-bgColor: #fdf7ff;
+  --color-border-gray: #bbbbbb;
   --color-gray: #404040;
   --color-light-gray: #808080;
+  --color-danger: #ef4444;
   --color-medium-gray: #6b7280;
   --color-lightest-grey: #9ca3af;
   --color-light-border-gray: #d1d5db;
   --color-white: #ffffff;
-
   --color-black: #000000;
   --color-light-black: #333333;
   --color-transparent-purple: #f0cbffc9;
@@ -44,4 +56,6 @@ html {
   scroll-margin-top: 100px;
 }
 
-
+.source-sans {
+  font-family: "Source Sans Pro", sans-serif;
+}
