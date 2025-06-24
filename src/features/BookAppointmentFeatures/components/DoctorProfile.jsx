@@ -2,10 +2,15 @@ import { BiCalendarCheck } from "react-icons/bi";
 import { FaUser, FaFacebookMessenger } from "react-icons/fa";
 import { DOCTOR_PROFILE } from "@src/features/BookAppointmentFeatures/constants/constants";
 import { useNavigate } from "react-router-dom";
+import { useDoctorList } from "@src/context/DoctorListContext";
 
-const DoctorProfile = ({ doctor }) => {
+const DoctorProfile = () => {
   const navigate = useNavigate();
-  if (!doctor) return null;
+  const { selectedDoctor } = useDoctorList();
+
+  if (!selectedDoctor) return null;
+
+  const doctor = selectedDoctor;
 
   return (
     <div className="bg-secondary-purple w-full flex justify-center items-center pt-6 px-4 pb-6 rounded-md">
@@ -42,8 +47,14 @@ const DoctorProfile = ({ doctor }) => {
 
           <div className="w-full flex flex-col gap-4 text-white relative">
             <button
-              onClick={() => navigate("/bookingsummary")}
-              className="absolute top-0 right-0 w-[120px] h-[40px] rounded border border-white bg-secondary-purple text-white font-semibold text-[15px] font-poppins flex items-center justify-center gap-2"
+              onClick={() => navigate(`/bookingsummary/${doctor.id}`)}
+              className="w-[120px] h-[40px] rounded border border-white bg-secondary-purple text-white font-semibold text-[15px] font-poppins flex items-center justify-center gap-2 cursor-pointer 
+                transition-all duration-400
+                sm:absolute sm:top-0 sm:right-0
+                mt-4 sm:mt-0
+                mx-auto sm:mx-0
+                hover:scale-105
+              "
             >
               {DOCTOR_PROFILE.VIEWPROFILE}
             </button>
