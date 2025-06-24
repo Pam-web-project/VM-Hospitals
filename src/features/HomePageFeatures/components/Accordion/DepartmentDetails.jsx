@@ -1,5 +1,5 @@
 import React from 'react'
-import DEPARTMENTS from '../../constants/departments'
+import DEPARTMENTS from '@src/features/HomePageFeatures/constants/departments'
 import { useParams } from 'react-router-dom'
 
 function DepartmentDetails() {

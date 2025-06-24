@@ -1,6 +1,6 @@
 import React from 'react'
-import DEPARTMENTS from '../../constants/departments'
-import Button from '../../../../components/common/Button'
+import DEPARTMENTS from '@src/features/HomePageFeatures/constants/departments'
+import Button from '@src/components/common/Button'
 import { useNavigate } from 'react-router-dom'
 
 function DepartmentSection() {
