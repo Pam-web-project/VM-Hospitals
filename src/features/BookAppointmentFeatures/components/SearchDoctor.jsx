@@ -18,7 +18,7 @@ import { useState } from "react";
 
 const SearchDoctor = () => {
   const [selectedDoctor, setSelectedDoctor] = useState(null);
-  const [isSpecialitiesOpen, setIsSpecialitiesOpen] = useState(false);
+  const [isSpecialitiesOpen, setIsSpecialitiesOpen] = useState(true);
 
   const toggleSpecialities = () => setIsSpecialitiesOpen(!isSpecialitiesOpen);
 
@@ -208,7 +208,7 @@ const SearchDoctor = () => {
             <input
               type="text"
               placeholder={SEARCH_DOCTOR_TEXT.SPECIALITIES_LABEL}
-              className="w-full px-3 py-2 text-sm border border-secondary-purple rounded-md mb-4 bg-input-bgColor placeholder-light-gray text-gray pr-10"
+              className="w-full px-3 py-2 text-sm border border-secondary-purple focus:outline-secondary-purple rounded-md mb-4 bg-input-bgColor placeholder-light-gray text-gray pr-10"
               readOnly
               onClick={toggleSpecialities}
             />
