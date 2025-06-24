@@ -20,7 +20,7 @@ const BookingSummaryDetails = () => {
         </p>
       </div>
 
-      <div className="flex flex-col md:flex-row justify-between items-start max-w-[1440px] mx-auto w-[90%] mt-10 gap-16 pl-7">
+      <div className="flex flex-col md:flex-row justify-between items-start max-w-[1440px] mx-auto w-[90%] mt-16 gap-16 pl-7">
         <div className="bg-light-light-purple shadow-[0_0_10px_rgba(142,68,173,0.45)] rounded-md w-full md:w-[42%] flex justify-center source-sansn p-2 ">
           <div className="flex flex-col gap-10 w-[60%] h-auto my-10">
             <div className="flex flex-col  items-center gap-4">
