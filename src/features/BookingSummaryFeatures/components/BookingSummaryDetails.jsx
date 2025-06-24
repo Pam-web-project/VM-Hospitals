@@ -10,7 +10,7 @@ import { BOOKING_SUMMARY_CONSTANTS } from "@src/features/BookingSummaryFeatures/
 
 const BookingSummaryDetails = () => {
   return (
-    <div className="overflow-hidden">
+    <div>
       <div className="text-center px-4">
         <h2 className="font-poppins font-semibold text-3xl sm:text-4xl">
           {BOOKING_SUMMARY_CONSTANTS.HEADING_TITLE}
@@ -29,7 +29,7 @@ const BookingSummaryDetails = () => {
                 alt="Doctor"
                 className="rounded-full w-[180px] h-[180px] object-cover"
               />
-              <span className="bg-secondary-purple text-white text-sm px-4 py-1 mt-4 rounded">
+              <span className="bg-secondary-purple text-white text-sm px-3 py-0.5 mt-4 rounded-sm">
                 ★ 5.0
               </span>
             </div>
@@ -54,7 +54,7 @@ const BookingSummaryDetails = () => {
               </p>
             </div>
 
-            <button className="bg-secondary-purple  w-full h-12 text-white  text-[18px] font-medium rounded-sm">
+            <button className="bg-secondary-purple hover:shadow-[0_4px_12px_#6C4AB6] w-full h-12 text-white text-[18px] font-medium rounded-sm transition duration-300 ease-in-out transform hover:scale-105 cursor-pointer">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.APPOINMENT}
             </button>
 

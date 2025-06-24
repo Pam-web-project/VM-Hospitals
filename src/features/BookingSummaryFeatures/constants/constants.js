@@ -6,8 +6,8 @@ export const BOOKING_SUMMARY_CONSTANTS = {
     PRICE: "Rs. 700 - Rs. 1000",
     STATUS: "Online / Offline",
     APPOINMENT: "Book Appointment",
-    FREINDLY: "Freindly",
-    GOOD_LISTNER: "Good Listner",
+    FREINDLY: "Friendly",
+    GOOD_LISTNER: "Good Listener",
     PATIENT: "Patient",
   },
   DOCTOR_DETAILS: {
