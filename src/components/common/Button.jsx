@@ -1,13 +1,15 @@
-import React from 'react'
+import { forwardRef } from "react";
 
-function Button({ onClick, title, className = "" }) {
-    return (
-        <div>
-            <button onClick={onClick} className = {`text-white text-xs lg:text-sm py-2 px-4 ${className}`}>
-                {title}
-            </button>
-        </div>
-    )
-}
+const Button = forwardRef(({ title, onClick, className = "" }, ref) => {
+  return (
+    <button
+      ref={ref}
+      onClick={onClick}
+      className={` text-white text-xs lg:text-sm py-2 px-4  cursor-pointer  ${className}`}
+    >
+      {title}
+    </button>
+  );
+});
 
-export default Button
+export default Button;

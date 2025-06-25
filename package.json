@@ -15,7 +15,6 @@
     "@mui/icons-material": "^7.1.2",
     "@mui/material": "^7.1.2",
     "@tailwindcss/vite": "^4.1.10",
-    "clsx": "^2.1.1",
     "countries-list": "^3.1.1",
     "flowbite": "^3.1.2",
     "formik": "^2.4.6",
