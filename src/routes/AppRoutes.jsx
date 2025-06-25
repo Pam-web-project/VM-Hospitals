@@ -17,7 +17,7 @@ const AppRoutes = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: "bookingappointment", element: <AppointmentPage /> },
-      { path: "bookingsummary/:name", element: <BookingSummaryPage /> },
+      { path: "bookingsummary/:id", element: <BookingSummaryPage /> },
       { path: "departments", element: <DepartmentSection /> },
       { path: "departments/:title", element: <DepartmentDetails /> },
     ],
