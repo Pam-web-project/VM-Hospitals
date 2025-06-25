@@ -19,7 +19,7 @@ const AppRoutes = createBrowserRouter([
       { path: "bookingappointment", element: <AppointmentPage /> },
       { path: "bookingsummary/:id", element: <BookingSummaryPage /> },
       { path: 'departments', element: <DepartmentSection /> },
-      { path: 'departments/:id', element: <DepartmentDetails /> }
+      { path: 'departments/:title', element: <DepartmentDetails /> }
     ],
   },
   {
