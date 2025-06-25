@@ -17,7 +17,6 @@ const BookingSummaryDetails = () => {
   console.log(doctors);
   const selectedDoctor = doctors.find((doc) => doc.id.toString() === id);
   console.log(selectedDoctor);
-  //const subtitle = selectedDoctor.sub_title.split(" ").slice(2).join(" ");
   const subtitle =
     "of " + selectedDoctor.sub_title.split(" ").slice(2).join(" ");
   console.log(subtitle);
