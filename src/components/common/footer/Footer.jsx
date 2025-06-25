@@ -160,7 +160,7 @@ function Footer() {
           </div>
         </div>
       </div>
-      <div className="absolute top-[400px] left-0 w-full h-[200px] bg-white"/>
+      <div className="absolute top-[400px] left-0 w-full h-[200px] bg-white" />
     </div>
   );
 }

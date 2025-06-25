@@ -67,7 +67,7 @@ const OurServices = () => {
   return (
     <div id="services" className="section-offset">
       <div className="section-offset flex justify-center items-center min-h-screen bg-white px-4 mb-12">
-        <div className="w-full max-w-[1350px] flex flex-col items-center ">
+        <div className="w-full max-w-[1300px] flex flex-col items-center ">
           <div className="text-center  w-[385px] h-[150px] ">
             <p className=" text-lg sm:text-xl md:text-3xl  font-[poppins] font-semibold text-[#222222]  tracking-[8%] p-3  h-[50%]">
               {SERVICE_TEXT.SECTION_SUBTITLE}
