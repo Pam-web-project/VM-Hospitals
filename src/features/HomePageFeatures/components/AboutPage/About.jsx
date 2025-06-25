@@ -23,7 +23,7 @@ function About() {
             <div className="hidden sm:flex flex-col gap-4 absolute right-0 top-1/2 transform -translate-y-1/2 z-40">
               <MedicalCare />
             </div> 
-            <div className="w-full sm:w-[90%] md:w-[80%] abolute border z-0 rounded-[30px] overflow-hidden bg-[var(--color-pastel-purple)] mt-4 mx-auto ">
+            <div className="w-full sm:w-[90%] md:w-[80%] abolute z-0 rounded-[30px] overflow-hidden bg-[var(--color-pastel-purple)] mt-4 mx-auto ">
               <img
                 src={Image1}
                 alt="hospitals"
