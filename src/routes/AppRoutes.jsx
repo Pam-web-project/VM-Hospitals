@@ -6,6 +6,8 @@ import AppointmentPage from "@src/pages/AppointmentPage/AppointmentPage";
 import HomePage from "@src/pages/HomePage/HomePage";
 import SignupForm from "@src/features/AuthFeatures/SignUp-Form/SignupForm";
 import Loginform from "@src/features/AuthFeatures/LoginForm/Loginform";
+import DepartmentSection from "../features/HomePageFeatures/components/Accordion/DepartmentSection";
+import DepartmentDetails from "../features/HomePageFeatures/components/Accordion/DepartmentDetails";
 
 const AppRoutes = createBrowserRouter([
   {
@@ -16,6 +18,8 @@ const AppRoutes = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: "bookingappointment", element: <AppointmentPage /> },
       { path: "bookingsummary/:id", element: <BookingSummaryPage /> },
+      { path: 'departments', element: <DepartmentSection /> },
+      { path: 'departments/:title', element: <DepartmentDetails /> }
     ],
   },
   {
@@ -26,6 +30,7 @@ const AppRoutes = createBrowserRouter([
     path: "/login",
     element: <Loginform />,
   },
+
 ]);
 
 export default AppRoutes;

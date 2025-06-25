@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
 @import "flowbite/src/themes/default";
 
 @theme {
@@ -6,16 +9,11 @@
   --color-primary-purple: #812da4;
   --color-secondary-purple: #8e44ad;
   --color-light-purple: #f3d6ff;
-  --color-primary-purple: #812da4;
-  --color-secondary-purple: #8e44ad;
   --color-purple: #8e44ad7a;
-  --color-light-purple: #f3d6ff;
-  --color-primary-purple: #812da4;
-  --color-secondary-purple: #8e44ad;
-  --color-purple: #8e44ad7a;
-  --color-light-purple: #f3d6ff;
-  --color-light-light-purple: #fdf7ff;
-  --color-light-dark-purple: #f2e8f7;
+  --color-accordion-border: #d3d3d3;
+  --color-accordion-tab-border: #dcdcdc;
+  --color-accordion-tab-hover: #d56bff42;
+  --color-button-hover: #734686;
   --color-light-light-purple: #fdf7ff;
   --color-light-dark-purple: #f2e8f7;
   --color-input-bgColor: #fdf7ff;
@@ -28,6 +26,7 @@
   --color-light-border-gray: #d1d5db;
   --color-white: #ffffff;
   --color-black: #000000;
+  --color-departments-card-hover: #bbbbbba2;
   --color-light-black: #333333;
   --color-transparent-purple: #f0cbffc9;
   --color-lightest-purple: #f0cbff73;
@@ -41,6 +40,9 @@
   --color-medium-purple: #a569bd;
   --color-medium-light-purple: #c39bd3;
   --color-royal-purple: #732d91;
+  --color-departments-main-text: #222222;
+  --color-departments-sub-text: #878787;
+  --color-top-line: #87878789;
   --color-pastel-purple:#F2E8F7;
   --color-medium-gray:#878787;
   --color-dark-gray:#403E3E;
