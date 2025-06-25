@@ -13,21 +13,7 @@ export const FOOTER_CONSTANTS = {
     TITLE2:'Hospitals',
     COMPANY_HEADING: "COMPANY",
     COMPANY_DETAILS:'Lorem Content',
-    COMPANY_LINKS: [
-      "About Us",
-      "Careers",
-      "Press",
-      "Blog"
-    ],
-  
     SERVICES_HEADING: "SERVICES",
-    SERVICES_LINKS: [
-      "Emergency Care",
-      "Outpatient",
-      "Inpatient",
-      "Diagnostics"
-    ],
-  
     LOCATIONS: {
       MADURAI: {
         title: "Madurai",

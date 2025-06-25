@@ -1,10 +1,11 @@
 import Navbar from "@src/components/common/Navbar/Navbar";
 import Footer from "@src/components/common/footer/Footer";
 import { Outlet } from "react-router-dom";
-
+import GoogleTranslate from '../GoogleTranslate'
 const MainLayout = () => {
   return (
     <>
+    <GoogleTranslate/>
       <nav>
         <Navbar />
       </nav>
