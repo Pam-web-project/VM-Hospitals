@@ -52,9 +52,7 @@ const DoctorProfile = () => {
               <FaUser
                 size={18}
                 className="cursor-pointer hover:text-lightest-purple"
-                onClick={() =>
-                  navigate(`/bookingsummary/${doctor.name.split(" ").join("")}`)
-                }
+                onClick={() => navigate(`/bookingsummary/${doctor.id}`)}
               />
               <FaFacebookMessenger
                 size={18}
@@ -100,9 +98,7 @@ const DoctorProfile = () => {
 
           <div className="w-full flex flex-col gap-4 text-white relative">
             <button
-              onClick={() =>
-                navigate(`/bookingsummary/${doctor.name.split(" ").join("")}`)
-              }
+              onClick={() => navigate(`/bookingsummary/${doctor.id}`)}
               className="w-[120px] h-[40px] rounded border border-white bg-secondary-purple text-white font-semibold text-[15px] font-poppins flex items-center justify-center gap-2 cursor-pointer 
                 transition-all duration-400
                 sm:absolute sm:top-0 sm:right-0

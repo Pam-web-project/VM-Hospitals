@@ -6,8 +6,8 @@ export const BOOKING_SUMMARY_CONSTANTS = {
     PRICE: "Rs. 700 - Rs. 1000",
     STATUS: "Online / Offline",
     APPOINMENT: "Book Appointment",
-    FREINDLY: "Friendly",
-    GOOD_LISTNER: "Good Listener",
+    FRIENDLY: "Friendly",
+    GOOD_LISTENER: "Good Listener",
     PATIENT: "Patient",
   },
   DOCTOR_DETAILS: {
@@ -18,10 +18,10 @@ export const BOOKING_SUMMARY_CONSTANTS = {
       "Kwame Nkrumah Circle, Accra Ghana lorem ipsum dolor sit amet,constnene afipesing elie, sed ddeelkj",
     SPECIALIST: "Specialities",
     ISSUES: "Issues",
-    Qualification: "Qualification",
+    QUALIFICATION: "Qualification",
     LICENCES: "Licences",
     LICENCES_DETAILS: "of implant and cosmetic dentistry",
-    Experience: "Experience",
+    EXPERIENCE: "Experience",
     EXP: "15 years of Experience",
   },
 };
