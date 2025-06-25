@@ -21,7 +21,7 @@ function DepartmentDetails() {
                         {department.title.charAt(0).toUpperCase() + title.slice(1)}
                     </p>
                     <p className='text-[var(--color-departments-sub-text)] text-sm md:text-base'>
-                        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Earum possimus vero, non accusamus amet, itaque veritatis unde reiciendis minus ipsa quis numquam. Id laborum facilis, soluta odit libero, quis incidunt voluptate nulla sit eligendi quae impedit eum similique veritatis doloribus. Quam inventore nihil commodi sequi, fugiat ducimus omnis, repudiandae id consequatur itaque odit, distinctio porro aspernatur esse. Sed commodi nobis sunt molestiae laboriosam cumque voluptate earum magnam, reprehenderit blanditiis? Sit ullam ducimus nulla facere itaque in officia saepe iste molestiae inventore animi quod maiores, nesciunt velit necessitatibus maxime sapiente consequuntur numquam iure totam dolores accusantium optio! Ipsum facere expedita perspiciatis.
+                        {department.description}
                     </p>
                 </div>
             </div>
