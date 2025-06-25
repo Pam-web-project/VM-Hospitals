@@ -1,10 +1,26 @@
 import { DOCTOR_CARD } from "@src/features/BookAppointmentFeatures/constants/constants";
+import { useDoctorList } from "@src/context/DoctorListContext";
 
 const DoctorCard = ({ doctor, onClick }) => {
+  const { selectedDoctor, setSelectedDoctor } = useDoctorList();
+
+  const isSelected = selectedDoctor?.id === doctor.id;
+
+  const handleClick = () => {
+    setSelectedDoctor(doctor);
+    if (onClick) onClick();
+  };
+
   return (
     <div
-      onClick={onClick}
-      className="relative cursor-pointer border border-light-border-gray bg-white shadow-md hover:shadow-lg transition-all w-full h-[300px] px-6 py-6 flex flex-col items-center"
+      onClick={handleClick}
+      className={`relative cursor-pointer border shadow-md transition-all w-full h-[300px] px-6 py-6 flex flex-col items-center
+        ${
+          isSelected
+            ? "border-secondary-purple bg-lightest-purple"
+            : "border-light-border-gray bg-white hover:shadow-lg"
+        }
+      `}
     >
       <div className="relative w-full flex flex-col items-center gap-0">
         <div className="absolute top-0 right-0 w-[60px] h-[24px] bg-secondary-purple rounded-sm border-b border-black/10 flex items-center justify-center text-white font-semibold text-xs font-poppins">
