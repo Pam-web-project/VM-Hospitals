@@ -41,6 +41,17 @@
   --color-medium-purple: #a569bd;
   --color-medium-light-purple: #c39bd3;
   --color-royal-purple: #732d91;
+  --color-pastel-purple:#F2E8F7;
+  --color-medium-gray:#878787;
+  --color-dark-gray:#403E3E;
+  --color-medium-dark-gray:#525252;
+  --color-cool-toned-lavender-gray:#F0F0F8;
+  --color-very-dark-gray:#222222;
+  --color-light-gray:#DEDEDE;
+  --color-dark-indigo:#252557;
+
+
+
 }
 
 html {
