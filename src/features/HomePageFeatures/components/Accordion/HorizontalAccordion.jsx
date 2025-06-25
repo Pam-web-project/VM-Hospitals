@@ -81,7 +81,7 @@ export default function HorizontalAccordion() {
                                                             </div>
                                                             <Button
                                                                 title="View Departments"
-                                                                className="w-50 rounded-full hover:bg-[var(--color-button-hover)] hover:shadow-lg transition duration-300"
+                                                                className="w-50 rounded-full bg-[var(--color-secondary-purple)] hover:bg-[var(--color-button-hover)] hover:shadow-lg transition duration-300"
                                                                 onClick = {() => navigate('/departments')}
                                                             />
                                                         </div>
