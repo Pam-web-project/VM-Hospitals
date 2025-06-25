@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { BiCalendarCheck } from "react-icons/bi";
 import { FaUser, FaFacebookMessenger } from "react-icons/fa";
 import { DOCTOR_PROFILE } from "@src/features/BookAppointmentFeatures/constants/constants";
@@ -8,9 +9,25 @@ const DoctorProfile = () => {
   const navigate = useNavigate();
   const { selectedDoctor } = useDoctorList();
 
+  const [showMessageBox, setShowMessageBox] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
   if (!selectedDoctor) return null;
 
   const doctor = selectedDoctor;
+
+  const handleSendMessage = () => {
+    if (!message.trim()) {
+      setError("Message cannot be empty.");
+      return;
+    }
+
+    alert("Message sent");
+    setMessage("");
+    setShowMessageBox(false);
+    setError("");
+  };
 
   return (
     <div className="bg-secondary-purple w-full flex justify-center items-center pt-6 px-4 pb-6 rounded-md">
@@ -32,9 +49,45 @@ const DoctorProfile = () => {
 
             <div className="mt-4 flex justify-center items-center gap-4 text-white">
               <BiCalendarCheck size={24} />
-              <FaUser size={18} />
-              <FaFacebookMessenger size={18} />
+              <FaUser
+                size={18}
+                className="cursor-pointer hover:text-lightest-purple"
+                onClick={() =>
+                  navigate(`/bookingsummary/${doctor.name.split(" ").join("")}`)
+                }
+              />
+              <FaFacebookMessenger
+                size={18}
+                className="cursor-pointer hover:text-lightest-purple"
+                onClick={() => {
+                  setShowMessageBox((prev) => !prev);
+                  setError("");
+                }}
+              />
             </div>
+
+            {showMessageBox && (
+              <div className="mt-2 p-3 bg-white text-black rounded shadow-md w-[240px]">
+                <textarea
+                  className="w-full h-[60px] p-2 border rounded text-sm resize-none"
+                  placeholder="Type your message..."
+                  value={message}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (e.target.value.trim()) setError("");
+                  }}
+                />
+                {error && <p className="text-red-600 text-xs mt-1">{error}</p>}
+                <div className="flex justify-end mt-2">
+                  <button
+                    className="px-3 py-1 bg-secondary-purple text-white rounded text-sm hover:bg-purple-700"
+                    onClick={handleSendMessage}
+                  >
+                    Send
+                  </button>
+                </div>
+              </div>
+            )}
 
             <p className="mt-3 text-[15px] font-semibold font-poppins text-white">
               {doctor.reviews} {DOCTOR_PROFILE.REVIEW}
@@ -47,13 +100,15 @@ const DoctorProfile = () => {
 
           <div className="w-full flex flex-col gap-4 text-white relative">
             <button
-              onClick={() => navigate(`/bookingsummary/${doctor.id}`)}
+              onClick={() =>
+                navigate(`/bookingsummary/${doctor.name.split(" ").join("")}`)
+              }
               className="w-[120px] h-[40px] rounded border border-white bg-secondary-purple text-white font-semibold text-[15px] font-poppins flex items-center justify-center gap-2 cursor-pointer 
                 transition-all duration-400
                 sm:absolute sm:top-0 sm:right-0
                 mt-4 sm:mt-0
                 mx-auto sm:mx-0
-                hover:scale-105
+                hover:scale-103
               "
             >
               {DOCTOR_PROFILE.VIEWPROFILE}
@@ -66,7 +121,7 @@ const DoctorProfile = () => {
                 {DOCTOR_PROFILE.DEGREE}
               </p>
               <p className="text-[15px] font-semibold text-white font-poppins">
-                {DOCTOR_PROFILE.DEGDETAILS}
+                {doctor.qualification}
               </p>
             </div>
 
