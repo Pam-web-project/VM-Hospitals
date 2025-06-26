@@ -1,11 +1,11 @@
-import LanguageIcon from "@mui/icons-material/Language";
 import { countries } from "countries-list";
 import { CONSTANT_SIGNUP } from "@src/components/constants/constants";
-import validationSchema from "@src/features/AuthFeatures/SignUp-Form/validationSchema";
+import validationSchema from "@src/components/common/validationSchema";
 import { useFormik } from "formik";
 import FormInput from "@src/features/AuthFeatures/SignUp-Form/Inputfield";
-import FormSelect from "@src/features/AuthFeatures/SignUp-Form/Selectfield";
+import FormSelect from "@src/components/common/Selectfield";
 import FormDateInput from "@src/features/AuthFeatures/SignUp-Form/DateField";
+import PhoneInputWithCountryDropdown from "../../../components/common/PhoneInputWithCountryCode";
 import { useNavigate } from "react-router";
 const SignupForm = () => {
   const navigate = useNavigate();
@@ -13,6 +13,10 @@ const SignupForm = () => {
   const nationalityOptions = countryList.map(([_, country]) => ({
     label: country.name,
     value: country.name,
+  }));
+  const countryPhoneOptions = countryList.map(([_, country]) => ({
+    label: `${country.name} (+${country.phone})`,
+    value: country.phone,
   }));
   const formik = useFormik({
     initialValues: {
@@ -24,6 +28,7 @@ const SignupForm = () => {
       firstName: "",
       middleName: "",
       lastName: "",
+      countryCode: "",
       mobileNumber: "",
       email: "",
       dateOfBirth: "",
@@ -39,30 +44,18 @@ const SignupForm = () => {
   });
   return (
     <form
-      className="w-full max-w-screen-xl mx-auto h-screen p-4"
+      className="w-full max-w-screen-xl mx-auto  p-4 my-4"
       onSubmit={formik.handleSubmit}
     >
-      <div className="mx-3 my-8 flex">
-        <div className="flex items-center justify-center w-56 border px-4 py-2 rounded border-secondary-purple bg-lavender">
-          <LanguageIcon className="text-secondary-purple" />
-          <select className=" text-medium-gray focus:outline-none font-[Poppins] text-center">
-            <option defaultValue={CONSTANT_SIGNUP.ENGLISH}>
-              {CONSTANT_SIGNUP.ENGLISH}
-            </option>
-            <option>{CONSTANT_SIGNUP.TAMIL}</option>
-            <option>{CONSTANT_SIGNUP.KANNADA}</option>
-            <option>{CONSTANT_SIGNUP.TELUGU}</option>
-            <option>{CONSTANT_SIGNUP.MALAYALAM}</option>
-            <option>{CONSTANT_SIGNUP.HINDI}</option>
-          </select>
-        </div>
-        <div className="w-[60%]  flex justify-center">
-          <p className="text-black font-[Poppins] font-extrabold text-[30px] ">
+      <div className="w-full max-w-[1440px] px-4">
+        <div className="w-full flex justify-center items-center">
+          <h1 className="text-secondary-purple font-[Poppins] font-extrabold text-[30px] text-center mb-5">
             {CONSTANT_SIGNUP.SIGNUP}
-          </p>
+          </h1>
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-4">
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-6 p-4 font-[Poppins]">
         <FormSelect
           label={CONSTANT_SIGNUP.HOSPITAL_LOCATION}
           name="hospitalLocation"
@@ -167,16 +160,19 @@ const SignupForm = () => {
           touched={formik.touched.lastName}
           error={formik.errors.lastName}
         />
-        <FormInput
+        <PhoneInputWithCountryDropdown
           label={CONSTANT_SIGNUP.MOBILE_NUMBER}
-          name="mobileNumber"
+          countryCodeName="countryCode"
+          countryCodeValue={formik.values.countryCode}
+          phoneName="mobileNumber"
+          phoneValue={formik.values.mobileNumber}
           placeholder={CONSTANT_SIGNUP.ENTER_MOBILE_NUMBER}
-          value={formik.values.mobileNumber}
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
-          touched={formik.touched.mobileNumber}
-          error={formik.errors.mobileNumber}
+          touched={formik.touched}
+          errors={formik.errors}
         />
+
         <FormInput
           label={CONSTANT_SIGNUP.EMAIL}
           name="email"
@@ -260,15 +256,17 @@ const SignupForm = () => {
           touched={formik.touched.pincode}
           error={formik.errors.pincode}
         />
-        <FormInput
+        <PhoneInputWithCountryDropdown
           label={CONSTANT_SIGNUP.EMERGENCY_CONTACT_NUMBER}
-          name="emergencyContact"
+          countryCodeName="emergencyContactCountryCode"
+          countryCodeValue={formik.values.emergencyContactCountryCode}
+          phoneName="emergencyContact"
+          phoneValue={formik.values.emergencyContact}
           placeholder={CONSTANT_SIGNUP.ENTER_EMERGENCY_CONTACT_NUMBER}
-          value={formik.values.emergencyContact}
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
-          touched={formik.touched.emergencyContact}
-          error={formik.errors.emergencyContact}
+          touched={formik.touched}
+          errors={formik.errors}
         />
       </div>
       <div className="mt-6 ml-4 flex items-center gap-2">

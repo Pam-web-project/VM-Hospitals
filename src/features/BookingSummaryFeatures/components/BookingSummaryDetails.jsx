@@ -23,7 +23,7 @@ const BookingSummaryDetails = () => {
 
   return (
     <div>
-      <div className="flex justify-center items-center min-h-[30vh] px-6 sm:px-6 md:px-10 lg:px-20 xl:px-24">
+      <div className="flex justify-center items-center min-h-[30vh] px-6 sm:px-6 md:px-10 lg:px-20 xl:px-24 ">
         <div className="text-center max-w-[1440px] mx-auto w-full">
           <h2 className="font-poppins font-semibold text-[22px] sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[42px]">
             {BOOKING_SUMMARY_CONSTANTS.HEADING_TITLE}
