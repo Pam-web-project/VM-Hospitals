@@ -12,15 +12,10 @@ import { useDoctorList } from "@src/context/DoctorListContext";
 
 const BookingSummaryDetails = () => {
   const { id } = useParams();
-  console.log(id);
   const { doctors } = useDoctorList();
-  console.log(doctors);
   const selectedDoctor = doctors.find((doc) => doc.id.toString() === id);
-  console.log(selectedDoctor);
   const subtitle =
     "of " + selectedDoctor.sub_title.split(" ").slice(2).join(" ");
-  console.log(subtitle);
-
   return (
     <div>
       <div className="flex justify-center items-center min-h-[30vh] px-6 sm:px-6 md:px-10 lg:px-20 xl:px-24 ">
@@ -34,10 +29,10 @@ const BookingSummaryDetails = () => {
         </div>
       </div>
 
-      <div className=" flex flex-col sm:flex-row gap-10 md:flex-row justify-between items-start  w-[100%] ml-10 mt-10 md:mt-16 md:gap-16 md:px-8 md:mx-12 px-4 sm:px-6 ">
-        <div className="bg-light-light-purple shadow-[0_0_10px_rgba(142,68,173,0.45)] rounded-md w-[70%] sm:w-[55%] md:w-[60%]  lg:w-[60%] xl:w-[56%] flex justify-center p-3 sm:p-4 lg:p-4 xl:p-8 source-sans h-auto lg:h-auto xl:h-auto">
-          <div className="flex flex-col gap-8 h-auto w-[70%] lg:gap-6 sm:gap-10 xl:gap-8  sm:w-[70%] md:w-[90%] md:gap-8 md:p-6 md:h-auto lg:w-[75%]">
-            <div className="flex flex-col items-center gap-3 md:gap-7 xl:gap-6 sm:gap-4">
+      <div className=" flex flex-col sm:flex-row gap-10 md:flex-row justify-center w-[100%]  md:gap-12 lg:gap-16 xl:gap-18 px-4 sm:px-6  max-[640px]:items-center ">
+        <div className="bg-light-light-purple shadow-[0_0_10px_rgba(142,68,173,0.45)] rounded-md w-[70%] sm:w-[45%] md:w-[40%]  lg:w-[35%] xl:w-[35%] flex justify-center p-3 sm:p-4 lg:p-4 xl:p-8 source-sans h-auto lg:h-auto xl:h-auto">
+          <div className="flex flex-col gap-8 h-auto w-[60%] sm:my-4 sm:w-[70%] md:w-[75%]  md:h-auto lg:w-[70%]">
+            <div className="flex flex-col items-center gap-3 md:gap-7 xl:gap-6 sm:gap-5">
               <img
                 src={selectedDoctor.image || Doc}
                 alt="Doctor"
@@ -48,11 +43,11 @@ const BookingSummaryDetails = () => {
               </span>
             </div>
 
-            <div className="flex gap-7 xl:gap-8 lg:gap-6 md:gap-3 sm:gap-3">
+            <div className="flex justify-between gap-4">
               {[CalenderIcon, PhnIcon, ChatIcon].map((icon, i) => (
                 <div
                   key={i}
-                  className="bg-light-dark-purple flex justify-center items-center rounded-md w-12 h-12 sm:w-12 sm:h-10 xl:w-20 xl:h-18 md:w-16 md:h-11"
+                  className="bg-light-dark-purple flex justify-center items-center rounded-md w-12 h-12 sm:w-12 sm:h-10 xl:w-20 xl:h-16 md:w-16 md:h-11"
                 >
                   <img
                     src={icon}
@@ -64,7 +59,7 @@ const BookingSummaryDetails = () => {
             </div>
 
             <div className="text-center">
-              <h2 className="font-poppins font-semibold text-[18px] sm:text-[17px] md:text-[20px] lg:text-[22px] xl:text-[31px] text-black ">
+              <h2 className="font-poppins font-semibold text-sm sm:text-[17px] md:text-[20px] lg:text-2xl xl:text-[32px] text-black ">
                 {selectedDoctor.bookingPrice}
               </h2>
               <p className="text-medium-gray font-semibold mt-2 text-sm sm:text-[12px] md:text-[12px] lg:text-[16px] xl:text-[20px] font-poppins">
@@ -72,18 +67,18 @@ const BookingSummaryDetails = () => {
               </p>
             </div>
 
-            <button className="bg-secondary-purple hover:shadow-[0_4px_12px_#6C4AB6] w-full h-9 sm:h-10 text-white text-sm sm:text-[14px] md:text-[13px] lg:text-[17px] font-medium rounded-sm transition duration-300 transform hover:scale-105 cursor-pointer">
+            <button className="bg-secondary-purple hover:shadow-[0_4px_12px_#6C4AB6] w-full h-9 sm:h-10  text-white text-xs sm:text-[14px] md:text-[13px] lg:text-[17px] xl:text-[18px] font-medium rounded-sm transition duration-300 transform hover:scale-105 cursor-pointer">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.APPOINMENT}
             </button>
 
-            <div className="flex flex-wrap justify-center gap-4 sm:gap-5 md:gap-4  md:w-full">
-              <div className="flex justify-center gap-1 sm:gap-1 md:gap-3 md:w-full lg:gap-5 xl:gap-8">
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-5 md:gap-5 lg:gap-5">
+              <div className="flex justify-around gap-1 sm:gap-3 md:gap-3 lg:gap-4 xl:gap-5">
                 <div
                   className="flex items-center gap-1 sm:gap-1 md:gap-1 border border-purple px-4 py-2 rounded-md 
                text-[6px] sm:text-[9px] text-secondary-purple font-semibold 
-               min-w-[30px]  sm:w-[60px] md:w-[70px] md:text-[10px]
-               lg:w-[83px] lg:gap-1.5 lg:text-[12px]
-               xl:w-[120px] xl:py-3 xl:text-[15px] xl:gap-3  justify-center"
+               min-w-[30px]  sm:w-[37%] sm:px-2 md:w-[40%] md:text-sm
+               lg:w-[40%] lg:gap-1.5 lg:text-sm
+               xl:w-[43%]  xl:text-base xl:gap-2  justify-center"
                 >
                   <img
                     src={SmileIcon}
@@ -97,9 +92,9 @@ const BookingSummaryDetails = () => {
                   className="flex items-center gap-1 sm:gap-1 md:gap-1 border border-purple px-4 py-2 rounded-md 
                     text-[6px] sm:text-[9px] text-secondary-purple font-semibold 
                     min-w-[40px] 
-                    sm:w-[80px] md:w-[90px] md:text-[10px]
-                    lg:w-[105px] lg:gap-1.5 lg:text-[12px]
-                    xl:w-[160px] xl:py-3 xl:text-[15px] xl:gap-3 justify-center whitespace-nowrap"
+                    sm:w-[53%] md:w-[60%] md:text-sm
+                    lg:w-[60%] lg:gap-1.5 lg:text-sm
+                    xl:w-[57%] xl:py-3 xl:text-base xl:gap-3 justify-center whitespace-nowrap"
                 >
                   <img
                     src={ListenerIcon}
@@ -117,11 +112,11 @@ const BookingSummaryDetails = () => {
                  text-[6px] sm:text-[9px] 
                  sm:w-[80px] 
                  min-w-[50px] 
-                 md:text-[10px]
+                 md:text-sm
                  text-secondary-purple font-semibold 
                   justify-center
-                 lg:w-[90px] lg:gap-1.5 lg:text-[12px]
-                 xl:w-[120px] xl:py-3 xl:text-[15px] xl:gap-3"
+                 lg:w-[90px] lg:gap-1.5 lg:text-sm
+                 xl:w-[120px] xl:py-3 xl:text-base xl:gap-3"
                 >
                   <img
                     src={SmileIcon}
@@ -135,7 +130,7 @@ const BookingSummaryDetails = () => {
           </div>
         </div>
 
-        <div className="w-[70%] md:w-[85%] md:mt-1 lg:[80%] lg:mt-4 h-auto flex flex-col gap-4 source-sans px-1 md:gap-4 lg:gap-3 xl:gap-8">
+        <div className="w-[70%] sm:w-[42%] md:w-[45%] xl:w-[50%] h-auto flex flex-col gap-4 source-sans md:gap-4 lg:gap-3 xl:gap-8">
           <div>
             <h2 className="font-semibold text-[24px] sm:text-[26px] md:text-[28px] lg:text-[36px] xl:text-[50px] text-black">
               {selectedDoctor.name}
@@ -149,7 +144,7 @@ const BookingSummaryDetails = () => {
             <div className="flex justify-start gap-1">
               <img
                 src={LocationIcon}
-                className=" sm:w-5 sm:mt-1 md:w-6 sm:h-5 md:h-6 lg:w-8 lg:h-7 lg:mt-1 xl:w-10 xl:h-9 xl:mt-1"
+                className=" w-5 h-5 mt-2 sm:w-5 sm:mt-1 md:w-6 sm:h-5 md:h-6 lg:w-8 lg:h-7 lg:mt-1 xl:w-10 xl:h-9 xl:mt-1"
                 alt="location"
               />
               <span className="text-black text-lg sm:text-[16px] md:text-[18px] lg:text-[24px] xl:text-[30px] font-semibold">
@@ -164,17 +159,17 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-lg sm:text-[17px] md:text-[18px] lg:text-[25px] xl:text-3xl text-black font-semibold md:pb-1">
+            <h3 className="text-lg sm:text-base md:text-lg lg:text-2xl xl:text-3xl text-black font-semibold md:pb-2 ">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.SPECIALIST}
             </h3>
 
-            <div className="flex flex-wrap gap-2 sm:gap-3 md:gap-2 md:mt-2 lg:gap-5 xl:gap-6 2xl:gap-6 mt-4">
+            <div className="flex justify-between gap-2 md:mt-2 mt-2">
               {selectedDoctor.specialities?.map((item) => (
                 <div
                   key={item}
-                  className="bg-light-light-purple border border-secondary-purple px-4 sm:px-2.5 md:px-4 md:py-2.5 lg:px-5 lg:py-2.5  py-2 xl:px-10 xl:py-2.5 rounded-md"
+                  className="bg-light-light-purple border border-secondary-purple px-4 py-2.5 md:px-2 lg:px-4 xl:px-10 rounded-md"
                 >
-                  <p className="text-secondary-purple font-semibold text-sm sm:text-[10px] md:text-[12px] lg:text-[16px]">
+                  <p className="text-secondary-purple font-semibold text-sm sm:text-[10px] md:text-[11px] lg:text-sm xl:text-base">
                     {item}
                   </p>
                 </div>
@@ -183,16 +178,16 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-lg sm:text-[17px] md:text-[18px] lg:text-[25px] xl:text-3xl text-black font-semibold md:pb-1">
+            <h3 className="text-lg sm:text-base md:text-lg lg:text-2xl xl:text-3xl text-black font-semibold md:pb-2">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.ISSUES}
             </h3>
-            <div className="flex flex-wrap gap-2 sm:gap-3 md:gap-2 md:mt-2 lg:gap-5 xl:gap-6 2xl:gap-6 mt-4">
+            <div className="flex justify-between gap-2 md:mt-2 mt-2">
               {selectedDoctor.issues?.map((item) => (
                 <div
                   key={item}
-                  className="bg-light-light-purple border border-secondary-purple px-4 sm:px-2.5 md:px-4 md:py-2.5 lg:px-5 lg:py-2.5 py-2 xl:px-10 xl:py-2.5 rounded-md"
+                  className="bg-light-light-purple border border-secondary-purple px-4 py-2.5 md:px-2 lg:px-4 xl:px-10 rounded-md"
                 >
-                  <p className="text-secondary-purple font-semibold text-sm sm:text-[10px] md:text-[12px] lg:text-[16px]">
+                  <p className="text-secondary-purple font-semibold text-sm sm:text-[10px] md:text-[11px] lg:text-sm xl:text-base">
                     {item}
                   </p>
                 </div>
