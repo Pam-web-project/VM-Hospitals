@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 function DepartmentSection() {
     const navigate = useNavigate()
     return (
-        <div className='flex justify-center w-full px-4'>
+        <div className='flex justify-center w-full px-4 mt-10'>
             <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-15 w-[85vw] max-w-[1440px]'>
                 {DEPARTMENTS.map((dept) => {
                     return (

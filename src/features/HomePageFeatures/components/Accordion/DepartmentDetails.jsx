@@ -7,7 +7,7 @@ function DepartmentDetails() {
     const department = DEPARTMENTS.find(dept => dept.title === String(title));
 
     return (
-        <div className='flex justify-center px-2'>
+        <div className='flex justify-center px-2 mt-10'>
             <div className='grid grid-cols-1 lg:grid-cols-[1fr_3fr] gap-6 mb-15 px-5 py-8 md:py-10 items-center w-full max-w-[1440px] border border-[var(--color-departments-card-hover)] rounded-2xl'>
                 <div className='flex justify-center'>
                     <img
