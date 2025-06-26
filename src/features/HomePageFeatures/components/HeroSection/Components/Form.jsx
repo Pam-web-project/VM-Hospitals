@@ -75,7 +75,7 @@ const Form = () => {
 
       if (match) {
         setSelectedDoctor(match);
-        navigate(`/doctor/${match.id}`);
+        navigate('/bookingappointment', { state: { id: match.id } });
       } else {
         if (modalRef.current) {
           modalRef.current.showModal();
