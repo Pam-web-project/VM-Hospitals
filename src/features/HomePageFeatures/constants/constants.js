@@ -39,7 +39,6 @@ export const FORM_PAGE = {
 export const CONTENT = {
   DEPARTMENTS: "Departments",
   SOME_CONTENT: "Lorem Content",
-  RANDOM_CONTENT:""
 };
 
 export const GIT = {
