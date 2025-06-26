@@ -22,7 +22,12 @@ export const HERO_PAGE = {
   APPOINTMENT: "Book An Appointment",
   ONLINE: "Online Appointment",
 };
-
+export const MODAL_TEXT = {
+  TITLE: "Doctor Unavailable",
+  MESSAGE:
+    "The doctor is unavailable right now. You can schedule an appointment or contact support for help.",
+  CLOSE: "Close",
+};
 export const FORM_PAGE = {
   FORM_TITLE: "Find a doctor",
   NAME_PLACE: "Name of Doctor",
@@ -33,9 +38,9 @@ export const FORM_PAGE = {
 
 export const CONTENT = {
   DEPARTMENTS: "Departments",
-  SOME_CONTENT: "Lorem Content"
-}
-
+  SOME_CONTENT: "Lorem Content",
+  RANDOM_CONTENT:""
+};
 
 export const GIT = {
   GET_IN_TOUCH: "Get In Touch",
@@ -46,12 +51,12 @@ export const GIT = {
 
 export const NEWSANDEVENTS = {
   HEADING: "News & Events",
-  SUB_HEADING: "A template from Flowbase"
-}
+  SUB_HEADING: "A template from Flowbase",
+};
 
 export const ERROR_PAGE = {
   ERROR_CODE: "404",
   ERROR: "Error",
   PAGENOTFOUND: "Page Not Found",
   OOPS: "Oops! It seems like the page you're looking for doesn't exist or has been moved.",
-}
+};

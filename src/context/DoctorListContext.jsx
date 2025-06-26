@@ -549,6 +549,7 @@ export const DoctorListProvider = ({ children }) => {
     <DoctorListContext.Provider
       value={{
         doctors,
+        allDoctors: doctors,
         selectedDoctor,
         setSelectedDoctor,
       }}
