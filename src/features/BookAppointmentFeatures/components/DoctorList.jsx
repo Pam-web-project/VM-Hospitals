@@ -1,19 +1,62 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDoctorList } from "@src/context/DoctorListContext";
 import DoctorCard from "@src/features/BookAppointmentFeatures/components/Doctorcard";
 import DoctorProfile from "@src/features/BookAppointmentFeatures/components/DoctorProfile";
 
 const DoctorList = () => {
-  const {
-    doctors,
-    selectedDoctor,
-    setSelectedDoctor,
-    currentPage,
-    setCurrentPage,
-    totalPages,
-  } = useDoctorList();
+  const { doctors, selectedDoctor, setSelectedDoctor } = useDoctorList();
+
+  const doctorsPerPage = 12;
+  const scrollStep = 3;
+  const [startIndex, setStartIndex] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
 
   const profileRef = useRef(null);
+  const lastScrollTop = useRef(0);
+
+  const visibleDoctors = doctors.slice(
+    startIndex,
+    Math.min(startIndex + doctorsPerPage, doctors.length)
+  );
+
+  const handleScroll = async () => {
+    if (isLoading) return;
+
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const scrollDirectionDown = scrollTop > lastScrollTop.current;
+    const scrollDirectionUp = scrollTop < lastScrollTop.current;
+    const bottomReached =
+      window.innerHeight + scrollTop >=
+      document.documentElement.scrollHeight - 100;
+    const topReached = scrollTop <= 100;
+
+    if (
+      scrollDirectionDown &&
+      bottomReached &&
+      startIndex + doctorsPerPage < doctors.length
+    ) {
+      setIsLoading(true);
+      await new Promise((res) => setTimeout(res, 1200));
+      setStartIndex((prev) =>
+        Math.min(prev + scrollStep, doctors.length - doctorsPerPage)
+      );
+      setIsLoading(false);
+    }
+
+    if (scrollDirectionUp && topReached && startIndex > 0) {
+      setIsLoading(true);
+      await new Promise((res) => setTimeout(res, 700));
+      setStartIndex((prev) => Math.max(prev - scrollStep, 0));
+      setIsLoading(false);
+    }
+
+    lastScrollTop.current = scrollTop;
+  };
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [startIndex, isLoading]);
 
   useEffect(() => {
     if (selectedDoctor && profileRef.current) {
@@ -22,33 +65,22 @@ const DoctorList = () => {
         profileRef.current.getBoundingClientRect().top +
         window.scrollY -
         offset;
-
-      window.scrollTo({
-        top,
-        behavior: "smooth",
-      });
+      window.scrollTo({ top, behavior: "smooth" });
     }
   }, [selectedDoctor]);
-
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  }, [currentPage]);
 
   return (
     <div className="flex flex-col items-center px-4">
       {selectedDoctor && (
         <div ref={profileRef} className="mb-10 w-full max-w-4xl">
-          <DoctorProfile doctor={selectedDoctor} isSelected={true} />
+          <DoctorProfile doctor={selectedDoctor} isSelected />
         </div>
       )}
 
       <div className="w-full">
-        <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-1">
-          {doctors.map((doc) => (
-            <div key={doc.id} className="w-full">
+        <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-2">
+          {visibleDoctors.map((doc) => (
+            <div key={doc.id}>
               <DoctorCard
                 doctor={doc}
                 onClick={() => setSelectedDoctor(doc)}
@@ -58,47 +90,11 @@ const DoctorList = () => {
           ))}
         </div>
 
-        <div className="mt-6 flex justify-center items-center gap-2">
-          <button
-            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-            disabled={currentPage === 1}
-            className={`px-4 py-2 border rounded-md font-semibold ${
-              currentPage === 1
-                ? "bg-gray-200 text-gray-400"
-                : "bg-white text-black hover:bg-gray-100"
-            }`}
-          >
-            Prev
-          </button>
-
-          {[...Array(totalPages)].map((_, idx) => (
-            <button
-              key={idx + 1}
-              onClick={() => setCurrentPage(idx + 1)}
-              className={`px-3 py-2 rounded-md font-medium ${
-                currentPage === idx + 1
-                  ? "bg-secondary-purple text-white"
-                  : "bg-lightest-purple text-black hover:bg-purple-100"
-              }`}
-            >
-              {idx + 1}
-            </button>
-          ))}
-
-          <button
-            onClick={() =>
-              setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-            }
-            disabled={currentPage === totalPages}
-            className={`px-4 py-2 border rounded-md font-semibold ${
-              currentPage === totalPages
-                ? "bg-gray-200 text-gray-400"
-                : "bg-white text-black hover:bg-gray-100"
-            }`}
-          >
-            Next
-          </button>
-        </div>
+        {isLoading && (
+          <div className="mt-6 text-purple-600 font-semibold animate-pulse">
+            Loading more doctors...
+          </div>
+        )}
       </div>
     </div>
   );

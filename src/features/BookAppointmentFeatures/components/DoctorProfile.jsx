@@ -13,6 +13,9 @@ const DoctorProfile = () => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(null);
+
   if (!selectedDoctor) return null;
 
   const doctor = selectedDoctor;
@@ -47,8 +50,12 @@ const DoctorProfile = () => {
               {doctor.title}
             </p>
 
-            <div className="mt-4 flex justify-center items-center gap-4 text-white">
-              <BiCalendarCheck size={24} />
+            <div className="mt-4 flex justify-center items-center gap-4 text-white relative">
+              <BiCalendarCheck
+                size={24}
+                className="cursor-pointer hover:text-lightest-purple"
+                onClick={() => setShowCalendar((prev) => !prev)}
+              />
               <FaUser
                 size={18}
                 className="cursor-pointer hover:text-lightest-purple"
@@ -62,7 +69,43 @@ const DoctorProfile = () => {
                   setError("");
                 }}
               />
+
+              {showCalendar && (
+                <div className="absolute top-8 left-0 mt-2 bg-white text-black p-4 rounded shadow-md z-10 w-[240px]">
+                  <p className="text-sm font-semibold mb-2">Select a date</p>
+                  <div className="grid grid-cols-2 gap-2 max-h-[150px] overflow-y-auto">
+                    {Array.from({ length: 14 }, (_, i) => {
+                      const date = new Date();
+                      date.setDate(date.getDate() + i);
+                      const formatted = date.toLocaleDateString("en-GB", {
+                        weekday: "short",
+                        day: "2-digit",
+                        month: "short",
+                      });
+                      return (
+                        <button
+                          key={i}
+                          onClick={() => {
+                            setSelectedDate(formatted);
+                            setShowCalendar(false);
+                          }}
+                          className="text-sm text-left p-2 hover:bg-purple-100 rounded transition"
+                        >
+                          {formatted}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
+
+            {selectedDate && (
+              <p className="mt-2 text-sm text-white">
+                Selected Date:{" "}
+                <span className="font-semibold">{selectedDate}</span>
+              </p>
+            )}
 
             {showMessageBox && (
               <div className="mt-2 p-3 bg-white text-black rounded shadow-md w-[240px]">
