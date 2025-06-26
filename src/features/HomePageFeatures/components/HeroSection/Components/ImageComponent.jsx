@@ -9,7 +9,7 @@ function ImageComponent() {
       <img
         src={Image1}
         alt="Hospital"
-        className="w-full max-w-full h-auto object-contain zoom-in-out-element"
+        className="w-full max-w-full h-auto object-contain"
       />
       <Card />
       <Card2 />
