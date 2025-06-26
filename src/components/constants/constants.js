@@ -43,19 +43,19 @@ export const FOOTER_CONSTANTS = {
     ]
   };
 
-  export const CONSTANT_LOGIN={
-      SIGN_IN_TO_YOUR_ACCOUNT:"Sign in to your account",
-      YOUR_EMAIL:"Your email",
-      PASSWORD:"Password",
-      REMEMBER_ME:"Remember me",
-      FORGOT_PASSWORD:"Forgot password?",
-      SIGN_IN:"Sign in",
-      DONT_HAVE_AN_ACCOUNT_YET:"Don’t have an account yet?",
-      SIGNUP:"Sign up",
-      EMAIL_OR_USERNAME:"Your Email or Username"
-
-
-}
+export const CONSTANT_LOGIN = {
+  SIGN_IN_TO_YOUR_ACCOUNT: "Sign in to your account",
+  YOUR_EMAIL: "Your email",
+  PASSWORD: "Password",
+  REMEMBER_ME: "Remember me",
+  FORGOT_PASSWORD: "Forgot password?",
+  SIGN_IN: "Sign in",
+  DONT_HAVE_AN_ACCOUNT_YET: "Don’t have an account yet?",
+  SIGNUP: "Sign up",
+  EMAIL_OR_USERNAME: "Your Email or Username",
+  EMAIL_OR_PASSWORD_PLACEHOLDER:"Enter email or username",
+  PASSWORD_PLACEHOLDER:"Enter your password"
+};
 
 export const CONSTANT_SIGNUP = {
   ENGLISH: "English",
@@ -111,7 +111,7 @@ export const CONSTANT_SIGNUP = {
   ENGAGED: "Engaged",
   MARRIED: "Married",
   NOT_STATED: "Not stated",
-  SEPERATED: "Seperated",
+  SEPARATED: "Separated",
   UN_MARRIED: "Un married",
   WIDOWED: "Widowed",
 
@@ -133,3 +133,38 @@ export const CONSTANT_SIGNUP = {
   CONFIRMATION:
     " I hereby give my consent and authorize Vadamalayan Hospitals to process, store,use,disclose my personal or sensitive information/data collected as per Vadamalayan Privacy Policy",
 };
+
+export const ERROR_MESSAGES = {
+  ENTER_EMAIL_OR_USERNAME: "Enter your email id or username",
+  INVALID_EMAIL_OR_USERNAME: "Enter a valid email or username",
+  ENTER_PASSWORD:"Enter your password",
+  INVALID_PASSWORD:"Password must contain at least one uppercase letter and a number",
+
+  HOSPITAL_LOCATION_VALIDATION:"Please select the Hospital location",
+  GENDER_VALIDATION:"Please select the Gender",
+  FIRSTNAME_REGEX_VALIDATION:"Invalid First name",
+  FIRSTNAME_VALIDATION:"First name is required",
+  LASTNAME_REGEX_VALIDATION:"Invalid Last name",
+  LASTNAME_VALIDATION:"Last name is required",
+  PHONE_REGEX_VALIDATION:"Invalid Phone number",
+  PHONE_VALIADTION:"Phone number is required",
+  EMAIL_REGEX_VALIDATION:"Invalid Email ID",
+  EMAIL_VALIDATION:"Email ID is required",
+  DATE_OF_BIRTH_VALIDATION:"Date of birth is required",
+  ID_PROOF_VALIDATION:"Please select any ID proof",
+  ID_NUMBER_VALIDATION:"Id number is required",
+  PINCODE_REGEX_VALIDATION:"Invalid Pincode",
+  PINCODE_VALIDATION:"Pincode is required",
+  ENSURE_CONFIRMATION_VALIDATION:" Please confirm the terms and conditions",
+  CONFIRMATION_VALIDATION:" Confirmation required",
+  NO_RESULT:"No result"
+};
+
+export const CONSTANT_BOOKINGSUMMARY_ABOUT = {
+  PARAGRAPH:
+    "   Lorem ipsum dolor sit amet, consectetur adipiscing elit. In enim lorem sit rhoncus ullamcorper. Dui lorem duis amet vulputate. Nunc lobortis adipiscing faucibus diam amet sed. Scelerisque mattis tincidunt mattisa. Risus varius nunc sed ut amet in. Ut tristique vulputate acvolutpat purus scelerisque ac id. Quis quam tellus, adipiscing sitdiam. Nibh ipsum nibh vitae, lacus arcu metus mi at ultricies.Volutpat habitasse nunc aenean risus. At suscipit suscipit magna estneque aliquam facilisis eu.",
+  OFFICE: "Office",
+  PHOTOS: "15 Photos",
+  ABOUT: "About",
+};
+

@@ -8,21 +8,32 @@ const FormDateInput = ({
   error,
 }) => {
   return (
-    <div className="flex flex-col items-center w-full">
-      <p className="font-[Poppins] font-semibold text-[15px] mb-1">{label}</p>
-      <div className="w-full border px-4 py-2 rounded border-secondary-purple bg-lavender">
+    <div className="flex flex-col w-full relative font-Poppins">
+      {label && <label className="text-sm font-semibold mb-2">{label}</label>}
+
+      <div
+        className={`flex items-center h-10 rounded bg-input-bgColor overflow-hidden border ${
+          touched && error ? "border-danger" : "border-secondary-purple"
+        }`}
+      >
         <input
           type="date"
           name={name}
           value={value}
           onChange={onChange}
           onBlur={onBlur}
-          className="w-full text-medium-gray focus:outline-none font-[Poppins] bg-transparent text-center"
+          className={`w-full px-4 text-sm bg-transparent focus:outline-none 
+              ${!value ? "text-medium-gray" : "text-black"}`}
         />
       </div>
-      {touched && error && (
-        <div className="text-red-500 text-md mt-1">{error}</div>
-      )}
+
+      <div className="w-full min-h-[1.25rem] mt-1 text-sm">
+        {touched && error ? (
+          <span className="text-red-500">{error}</span>
+        ) : (
+          <span className="invisible">placeholder</span>
+        )}
+      </div>
     </div>
   );
 };

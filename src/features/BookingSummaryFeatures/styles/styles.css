@@ -1,10 +1,42 @@
-@media (max-width: 900px) {
-  .flex-col-at-900 {
-    flex-direction: column ;
-    align-items: center ;
-  }
-  .width-img-at-900{
-    width: 70%;
+@media (max-width: 1000px) {
+.text-at-1000{
+  font-size: 15px;
+}
+.heading-at-1000{
+font-size: 20px;
+}
+
+}
+@media (max-width: 1280px) {
+  .width-at-1280 {
+    width: 43%;
   }
 }
 
+@media (max-width: 800px) {
+  .width-at-800 {
+    width: 45%;
+  }
+}
+
+@media (max-width: 767px) {
+  .width-at-767 {
+    width: 45%;
+  }
+  .pl-at-767{
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .width-at-640 {
+    width: 82%;
+    flex-direction: column;
+    /* align-items: center; */
+    margin-left: 0px;
+    margin-right: 0px;
+  }
+  .content-width-640{
+    width: 84%;
+  }
+}
