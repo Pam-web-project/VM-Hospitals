@@ -13,14 +13,14 @@ function CompassionateApproach() {
               className="w-4 h-4 object-contain"
             />
           </div>
-         <div className="flex flex-col space-y-0.5 sm:space-y-1 px-2 ">
-  <h2 className="text-[15px] sm:text-base md:text-[14px] lg:text-[13px] xl:text-[15px] text-[var(--color-white)] font-medium tracking-widest">
-    {ABOUTUS.COMPONENT1_HEADING}
-  </h2>
-  <h4 className="text-[11px] sm:text-[10px] md:text-[11px] lg:text-[12px] xl:text-[12px] text-[var(--color-light-gray)] font-light">
-    {ABOUTUS.COMPONENT1_SUB_HEADING}
-  </h4>
-</div>
+          <div className="flex flex-col space-y-0.5 sm:space-y-1 px-2 ">
+            <h2 className="text-[15px] sm:text-base md:text-[14px] lg:text-[13px] xl:text-[15px] text-[var(--color-white)] font-medium tracking-widest">
+              {ABOUTUS.COMPONENT1_HEADING}
+            </h2>
+            <h4 className="text-[11px] sm:text-[10px] md:text-[11px] lg:text-[12px] xl:text-[12px] text-[var(--color-light-gray)] font-light">
+              {ABOUTUS.COMPONENT1_SUB_HEADING}
+            </h4>
+          </div>
         </div>
       </div>
     </>
