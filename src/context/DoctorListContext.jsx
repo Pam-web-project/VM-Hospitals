@@ -299,7 +299,7 @@ const doctors = [
     rating: 4.6,
     reviews: 138,
     gender: "Male",
-    bookingPrice: 600,
+    bookingPrice: "Rs. 1200 - Rs. 1700",
     qualification: "MBBS, DM (Nephrology)",
     experience: 9,
     behaviour: "Thorough and friendly",
@@ -320,7 +320,7 @@ const doctors = [
     rating: 4.8,
     reviews: 180,
     gender: "Female",
-    bookingPrice: 1000,
+    bookingPrice: "Rs. 1000 - Rs. 1400",
     qualification: "MBBS, MD (Oncology)",
     experience: 14,
     behaviour: "Empathetic and detail-oriented",
@@ -341,7 +341,7 @@ const doctors = [
     rating: 4.5,
     reviews: 110,
     gender: "Male",
-    bookingPrice: 850,
+    bookingPrice: "Rs. 190 - Rs. 500",
     qualification: "MBBS, MS (Urology)",
     experience: 10,
     behaviour: "Polite and accurate",
@@ -360,7 +360,7 @@ const doctors = [
     sub_title: "Expert in dental care and hygiene",
     image: kabita,
     rating: 4.9,
-    reviews: 210,
+    reviews: "Rs. 1200 - Rs. 1700",
     gender: "Female",
     bookingPrice: 720,
     qualification: "MBBS, MD (Pulmonology)",
@@ -383,7 +383,7 @@ const doctors = [
     rating: 5.0,
     reviews: 195,
     gender: "Male",
-    bookingPrice: 880,
+    bookingPrice: "Rs. 800 - Rs. 1000",
     qualification: "MBBS, MD (Internal Medicine), Fellowship in Diabetology",
     experience: 13,
     behaviour: "Supportive and expert in diabetes care",
@@ -404,7 +404,7 @@ const doctors = [
     rating: 4.4,
     reviews: 97,
     gender: "Female",
-    bookingPrice: 400,
+    bookingPrice: "Rs. 1200 - Rs. 1700",
     qualification: "MA Psychology, PhD",
     experience: 7,
     behaviour: "Empathetic listener",
@@ -425,7 +425,7 @@ const doctors = [
     rating: 4.7,
     reviews: 152,
     gender: "Female",
-    bookingPrice: 600,
+    bookingPrice: "Rs. 1300 - Rs. 1700",
     qualification: "MBBS, MD (Pediatrics)",
     experience: 9,
     behaviour: "Caring and approachable",
@@ -446,7 +446,7 @@ const doctors = [
     rating: 4.5,
     reviews: 98,
     gender: "Male",
-    bookingPrice: 550,
+    bookingPrice: "Rs. 500 - Rs. 1200",
     qualification: "MBBS, MS (ENT)",
     experience: 10,
     behaviour: "Detail-oriented and patient",
@@ -467,7 +467,7 @@ const doctors = [
     rating: 4.8,
     reviews: 185,
     gender: "Female",
-    bookingPrice: 700,
+    bookingPrice: "Rs. 1000 - Rs. 1700",
     qualification: "MBBS, MS (Obstetrics & Gynecology)",
     experience: 13,
     behaviour: "Empathetic and professional",
@@ -488,7 +488,7 @@ const doctors = [
     rating: 4.6,
     reviews: 127,
     gender: "Male",
-    bookingPrice: 900,
+    bookingPrice: "Rs. 900 - Rs. 1500",
     qualification: "MBBS, DM (Neurology)",
     experience: 15,
     behaviour: "Thorough and focused",
@@ -509,7 +509,7 @@ const doctors = [
     rating: 4.9,
     reviews: 142,
     gender: "Female",
-    bookingPrice: 1200,
+    bookingPrice: "Rs. 1200 - Rs. 1500",
     qualification: "MBBS, DM (Oncology)",
     experience: 11,
     behaviour: "Supportive and knowledgeable",
@@ -530,7 +530,7 @@ const doctors = [
     rating: 4.4,
     reviews: 110,
     gender: "Male",
-    bookingPrice: 650,
+    bookingPrice: "Rs. 1200 - Rs. 1700",
     qualification: "MBBS, MD (Pulmonology)",
     experience: 7,
     behaviour: "Calm and attentive",
@@ -543,25 +543,14 @@ const doctors = [
 ];
 
 export const DoctorListProvider = ({ children }) => {
-  const [selectedDoctor, setSelectedDoctor] = useState(doctors[0]);
-  const [currentPage, setCurrentPage] = useState(1);
-  const doctorsPerPage = 12;
-
-  const indexOfLastDoctor = currentPage * doctorsPerPage;
-  const indexOfFirstDoctor = indexOfLastDoctor - doctorsPerPage;
-  const currentDoctors = doctors.slice(indexOfFirstDoctor, indexOfLastDoctor);
-
-  const totalPages = Math.ceil(doctors.length / doctorsPerPage);
+  const [selectedDoctor, setSelectedDoctor] = useState(null);
 
   return (
     <DoctorListContext.Provider
       value={{
-        doctors: currentDoctors,
+        doctors,
         selectedDoctor,
         setSelectedDoctor,
-        currentPage,
-        setCurrentPage,
-        totalPages,
       }}
     >
       {children}
