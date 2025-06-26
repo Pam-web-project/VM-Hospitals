@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Hand+Pre:wght@400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import "tailwindcss";
+.zoom-in-out-element {
+  animation: zoom-in-zoom-out 3s ease-in-out infinite;
+  -webkit-animation: zoom-in-zoom-out 3s ease-in-out infinite;
+}
+@keyframes zoom-in-zoom-out {
+  0% {
+    scale: 80%;
+  }
+  50% {
+    scale: 100%;
+  }
+  100% {
+    scale: 80%;
+  }
+}
+body {
+  font-family: "Poppins", sans-serif;
+}
+.tw-select__placeholder {
+  @apply text-xs text-[#5b5b5be3];
+}
+
+.css-hlgwow {
+  border: none;
+}
+
+.css-13cymwt-control {
+  border: none !important;
+  background-color: #f3f3f3 !important;
+  border-radius: 0.75rem !important;
+  -webkit-border-radius: 0.75rem !important;
+  -moz-border-radius: 0.75rem !important;
+  -ms-border-radius: 0.75rem !important;
+  -o-border-radius: 0.75rem !important;
+}
+
+css-b62m3t-container {
+  background-color: #f3f3f3 !important;
+}
+.css-t3ipsp-control {
+  border-color: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.css-t3ipsp-control:hover {
+  border: none;
+}
+.tw-select__input {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
