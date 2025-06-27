@@ -57,7 +57,6 @@ const BookingSummaryDetails = () => {
                 </div>
               ))}
             </div>
-
             <div className="text-center">
               <h2 className="font-poppins font-semibold text-sm sm:text-[17px] md:text-[20px] lg:text-2xl xl:text-[30px] text-black ">
                 {selectedDoctor.bookingPrice}

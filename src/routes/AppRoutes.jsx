@@ -6,11 +6,11 @@ import AppointmentPage from "@src/pages/AppointmentPage/AppointmentPage";
 import HomePage from "@src/pages/HomePage/HomePage";
 import SignupForm from "@src/features/AuthFeatures/SignUp-Form/SignupForm";
 import Loginform from "@src/features/AuthFeatures/LoginForm/Loginform";
-import DepartmentSection from "../features/HomePageFeatures/components/Accordion/DepartmentSection";
-import DepartmentDetails from "../features/HomePageFeatures/components/Accordion/DepartmentDetails";
+import DepartmentSection from "@src/features/HomePageFeatures/components/Accordion/DepartmentSection";
+import DepartmentDetails from "@src/features/HomePageFeatures/components/Accordion/DepartmentDetails";
 import OurServices from "@src/features/HomePageFeatures/components/ourservices/OurServices";
 import Readmore_Ourservices from "@src/features/HomePageFeatures/components/ourservices/Readmore_Ourservices";
-import ContactUs from "../features/HomePageFeatures/components/GetInTouch/ContactUs";
+import ContactUs from "@src/features/HomePageFeatures/components/GetInTouch/ContactUs";
 
 const AppRoutes = createBrowserRouter([
   {

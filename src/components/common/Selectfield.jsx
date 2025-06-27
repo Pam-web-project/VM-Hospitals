@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { FaSearch } from "react-icons/fa";
 import { MdKeyboardArrowDown } from "react-icons/md";
-
 const FormSelect = ({
   label,
   name,
@@ -60,7 +59,7 @@ const FormSelect = ({
       {label && <label className="text-sm font-semibold  mb-2">{label}</label>}
 
       <div
-        className={`flex items-center h-10 rounded bg-input-bgColor overflow-hidden border ${
+        className={`flex items-center h-10 rounded bg-light-light-purple overflow-hidden border ${
           touched && error ? "border-danger" : "border-secondary-purple"
         }`}
       >
@@ -111,7 +110,6 @@ const FormSelect = ({
           )}
         </ul>
       )}
-
       <div className="w-full min-h-[1.25rem] mt-1 text-sm">
         {touched && error ? (
           <span className="text-red-500">{error}</span>
@@ -122,5 +120,4 @@ const FormSelect = ({
     </div>
   );
 };
-
 export default FormSelect;

@@ -5,7 +5,7 @@ import { useFormik } from "formik";
 import FormInput from "@src/features/AuthFeatures/SignUp-Form/Inputfield";
 import FormSelect from "@src/components/common/Selectfield";
 import FormDateInput from "@src/features/AuthFeatures/SignUp-Form/DateField";
-import PhoneInputWithCountryDropdown from "../../../components/common/PhoneInputWithCountryCode";
+import PhoneInputWithCountryDropdown from "@src/components/common/PhoneInputWithCountryCode";
 import { useNavigate } from "react-router";
 const SignupForm = () => {
   const navigate = useNavigate();

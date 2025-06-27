@@ -14,7 +14,7 @@ const FormInput = ({
       {label && <label className="text-sm font-semibold mb-2">{label}</label>}
 
       <div
-        className={`flex items-center h-10 rounded bg-input-bgColor overflow-hidden border ${
+        className={`flex items-center h-10 rounded bg-light-light-purple overflow-hidden border ${
           touched && error ? "border-danger" : "border-secondary-purple"
         }`}
       >
