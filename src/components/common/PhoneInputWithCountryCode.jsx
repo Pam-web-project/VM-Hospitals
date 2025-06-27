@@ -69,12 +69,7 @@ const PhoneInputWithCountryCode = ({
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className={`w-full h-11 px-2 pr-6 rounded bg-[var(--color-light-light-purple)] text-left text-sm
-              ${
-                touched[countryCodeName] && errors[countryCodeName]
-                  ? "border-[var(--color-error-red)]"
-                  : "border-[var(--color-secondary-purple)]"
-              } border focus:outline-none`}
+        
             className={`w-full h-11 px-2 pr-6 rounded bg-[var(--color-light-light-purple)] text-left text-sm
               ${
                 touched[countryCodeName] && errors[countryCodeName]
@@ -100,7 +95,6 @@ const PhoneInputWithCountryCode = ({
                   <div
                     key={c.value}
                     onClick={() => handleSelect(c.value)}
-                    className="px-3 py-2 hover:bg-[var(--color-secondary-purple)] hover:text-white cursor-pointer"
                     className="px-3 py-2 hover:bg-[var(--color-secondary-purple)] hover:text-white cursor-pointer"
                   >
                     {c.label}
