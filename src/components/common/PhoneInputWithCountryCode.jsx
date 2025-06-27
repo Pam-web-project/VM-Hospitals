@@ -44,7 +44,7 @@ const PhoneInputWithCountryCode = ({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
+ 
   const handleSelect = (dial) => {
     onChange({ target: { name: countryCodeName, value: dial } });
     setOpen(false);
@@ -54,7 +54,7 @@ const PhoneInputWithCountryCode = ({
   const hasError =
     (touched[countryCodeName] && errors[countryCodeName]) ||
     (touched[phoneName] && errors[phoneName]);
-
+ 
   return (
     <div className="flex flex-col w-full font-Poppins" ref={ref}>
       {label && (
@@ -64,10 +64,17 @@ const PhoneInputWithCountryCode = ({
       )}
 
       <div className="flex gap-2">
+      
         <div className="relative w-[90px]">
           <button
             type="button"
             onClick={() => setOpen(!open)}
+            className={`w-full h-11 px-2 pr-6 rounded bg-[var(--color-light-light-purple)] text-left text-sm
+              ${
+                touched[countryCodeName] && errors[countryCodeName]
+                  ? "border-[var(--color-error-red)]"
+                  : "border-[var(--color-secondary-purple)]"
+              } border focus:outline-none`}
             className={`w-full h-11 px-2 pr-6 rounded bg-[var(--color-light-light-purple)] text-left text-sm
               ${
                 touched[countryCodeName] && errors[countryCodeName]
@@ -94,6 +101,7 @@ const PhoneInputWithCountryCode = ({
                     key={c.value}
                     onClick={() => handleSelect(c.value)}
                     className="px-3 py-2 hover:bg-[var(--color-secondary-purple)] hover:text-white cursor-pointer"
+                    className="px-3 py-2 hover:bg-[var(--color-secondary-purple)] hover:text-white cursor-pointer"
                   >
                     {c.label}
                   </div>
@@ -106,7 +114,8 @@ const PhoneInputWithCountryCode = ({
             </div>
           )}
         </div>
-
+ 
+     
         <input
           type="tel"
           name={phoneName}
@@ -129,7 +138,7 @@ const PhoneInputWithCountryCode = ({
             } border focus:outline-none focus:ring-2 focus:ring-[var(--color-secondary-purple)]`}
         />
       </div>
-
+ 
       <div className="w-full min-h-[1.25rem] mt-1 text-sm">
         {hasError ? (
           <span className="text-[var(--color-error-red)]">

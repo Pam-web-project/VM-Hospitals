@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 import vivian from "@src/assets/jpg/Vivian.jpg";
 import richard from "@src/assets/jpg/Richard.jpg";
@@ -121,7 +121,7 @@ const doctors = [
     gender: "Male",
     bookingPrice: "Rs. 600 - Rs. 900",
     qualification: "BDS, MDS (Oral Surgery)",
-    experience: 8,
+    experience: 11,
     behaviour: "Efficient and polite",
     availability: "Mon-Sat, 9 AM - 12 PM",
     specialities: ["Root Canal", "Implants", "Cosmetic Fillings"],
@@ -266,7 +266,7 @@ const doctors = [
     gender: "Male",
     bookingPrice: "Rs. 900 - Rs. 1200",
     qualification: "BDS",
-    experience: 7,
+    experience: 12,
     behaviour: "Kind and efficient",
     availability: "Mon-Fri, 9 AM - 12 PM",
     specialities: ["Fracture Care", "Joint Pain", "Sports Injuries"],
@@ -290,7 +290,7 @@ const doctors = [
     gender: "Male",
     bookingPrice: "Rs. 1500 - Rs. 2000",
     qualification: "MBBS, MS (Cardiothoracic Surgery)",
-    experience: 20,
+    experience: 12,
     behaviour: "Highly disciplined and focused",
     availability: "Mon-Thu, 10 AM - 3 PM",
     specialities: [
@@ -339,7 +339,7 @@ const doctors = [
     image: michel,
     rating: 4.6,
     reviews: 138,
-    gender: "Male",
+    gender: "Female",
     bookingPrice: "Rs. 1200 - Rs. 1700",
     qualification: "MBBS, DM (Nephrology)",
     experience: 9,
@@ -582,7 +582,7 @@ const doctors = [
     gender: "Female",
     bookingPrice: "Rs. 1200 - Rs. 1500",
     qualification: "MBBS, DM (Oncology)",
-    experience: 11,
+    experience: 10,
     behaviour: "Supportive and knowledgeable",
     availability: "Mon-Fri, 10 AM - 2 PM",
     specialities: ["Chemotherapy", "Immunotherapy"],
@@ -620,7 +620,19 @@ const doctors = [
 ];
 
 export const DoctorListProvider = ({ children }) => {
-  const [selectedDoctor, setSelectedDoctor] = useState(null);
+  const [selectedDoctor, setSelectedDoctor] = useState(false);
+  const [allDoctor, setAllDoctors] = useState([]);
+  const [filteredDoctors, setFilteredDoctors] = useState([]);
+  const [hasSearched, setHasSearched] = useState(false);
+
+  useEffect(() => {
+    setAllDoctors(doctors);
+  }, []);
+
+  const resetDoctorSelection = () => {
+    setSelectedDoctor(null);
+    setHasSearched(false);
+  };
 
   return (
     <DoctorListContext.Provider
@@ -629,6 +641,13 @@ export const DoctorListProvider = ({ children }) => {
         allDoctors: doctors,
         selectedDoctor,
         setSelectedDoctor,
+        allDoctor,
+        setAllDoctors,
+        setFilteredDoctors,
+        filteredDoctors,
+        hasSearched,
+        setHasSearched,
+        resetDoctorSelection,
       }}
     >
       {children}

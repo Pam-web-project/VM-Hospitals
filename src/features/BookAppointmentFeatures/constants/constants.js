@@ -1,3 +1,5 @@
+import { countryList } from "@src/utils/countryOptions";
+
 export const INITIAL_FORM_VALUES = {
   TREATMENT_FOR: "",
   NAME: "",
@@ -15,14 +17,14 @@ export const APPOINTMENT_TEXT = {
   HEADING: "Search for Doctor, Make an Appointment",
   SUBHEADING:
     "Discover the best doctors, clinics, hospitals, nearest cities that suit your calendar.",
-  TREATMENT_LABEL: "Only for medical treatment",
+  TREATMENT_LABEL: "Only for Medical Treatment",
   TREATMENT_INQUIRY: "Treatment inquiry for",
   TREATMENT_OPTIONS: {
     MYSELF: "Myself",
     SOMEONE: "Someone",
   },
   NAME_LABEL: "Name",
-  NAME_PLACEHOLDER: "Enter patient's name",
+  NAME_PLACEHOLDER: "Enter patients name",
   PHONE_LABEL: "Phone",
   PHONE_PLACEHOLDER: "xxxxxxxxxx",
   SUBMIT_BUTTON: "Submit",
@@ -31,22 +33,19 @@ export const APPOINTMENT_TEXT = {
 export const SEARCH_DOCTOR_TEXT = {
   SEARCH_LABEL: "Search",
   SEARCH_PLACEHOLDER: "Search doctor",
-  FILTERS_LABEL: "Filter",
+  FILTERS_LABEL: "Filters",
   CANCEL_BUTTON: "Cancel",
   GENDER_LABEL: "Gender of doctor",
-  SPECIALITIES_LABEL: "Specialities",
-  EXPERIENCE_FIRST_LABEL: "Experience:",
-  EXPERIENCE_LABEL: (value) => `From ${value} years`,
+  SPECIALITIES_LABEL: "Speciality",
+  EXPERIENCE_FIRST_LABEL: "Experience : ",
+  EXPERIENCE_LABEL: (value) => `from ${value} years`,
   SHOW_DOCTORS_BUTTON: "Show Doctors",
   LOAD_MORE: "Load More",
-
-  HOSPITAL_LABEL: "Select Hospital",
-  COUNTRY_LABEL: "Select Country",
-  STATE_LABEL: "Select District or State",
+  NO_OPTION: "No options found",
+  PLACEHOLDER:"placeholder"
 };
 
 export const INITIAL_SEARCH_FORM_VALUES = {
-  SEARCH: "",
   HOSPITAL: "",
   COUNTRY: "",
   STATES: "",
@@ -66,25 +65,37 @@ export const SEARCH_DOCTOR_FIELDS = {
 };
 
 export const DROPDOWN_OPTIONS = {
-  HOSPITALS: ["Apollo", "Fortis", "AIIMS"],
-  COUNTRIES: ["India", "USA", "UK"],
-  STATES: ["Delhi", "Maharashtra", "California"],
+  HOSPITALS: [
+    {
+      label: "Vadamalayan Hospitals – Madurai",
+      value: "Vadamalayan Hospitals – Madurai",
+    },
+    {
+      label: "Vadamalayan Hospitals – Dindigul",
+      value: "Vadamalayan Hospitals – Dindigul",
+    },
+  ]
 };
 
-export const SPECIALITIES = [
-  "Neurologist",
-  "Surgeon",
-  "Orthopaedics",
-  "Internal Medicine",
-  "Family Medicine",
-  "Ophthalmologist",
-];
-
-export const INITIAL_FILTERS = [
-  "Neurologist",
-  "Accra",
-  "Komfo Anokye Hospital",
-  "Republican",
+export const FILTER_DROPDOWNS = [
+  {
+    placeholder: "Select hospital",
+    label: "Select hospital",
+    id: "HOSPITAL",
+    options: DROPDOWN_OPTIONS.HOSPITALS,
+  },
+  {
+    placeholder: "Select Country",
+    id: "COUNTRY",
+    label: "Country",
+    options: countryList,
+  },
+  {
+    placeholder: "Select district or state",
+    id: "STATES",
+    label: "District or State",
+    options: [],
+  },
 ];
 
 export const GENDERS = ["Male", "Female"];
@@ -114,7 +125,9 @@ export const ERROR_MESSAGES = {
   SPECIALITIES: "Select at least one specialities",
   EXPERIENCE: {
     MIN: "Minimum 0 years",
-    MAX: "Maximum 20 years",
+    MAX: "Maximum 40 years",
+    TYPE_ERROR: "Experience must be a number",
+    INTEGER: "Experience must be a whole number",
   },
   TREATMENT_FOR: {
     REQUIRED: "Required",
@@ -122,6 +135,8 @@ export const ERROR_MESSAGES = {
   },
   NAME: {
     MIN: "Must be at least 2 letters",
+    MAX: "Name must be less than 50 characters",
+    INVALID: "Only alphabets and single spaces allowed",
     REQUIRED: "Name is required",
   },
   COUNTRY_CODES: "Country code is required",
@@ -142,5 +157,19 @@ export const DOCTOR_PROFILE = {
   DEGDETAILS: " DDS, DMD",
   SPECIALITY: "Speciality",
   CHAMBER: " Chamber",
+  SELECT_DATE: "Select a date",
+  SELECTED: "Selected:",
   VADAMALAYAN_HOSPITAL: "Vadamalayan Hospital, Chennai",
+};
+
+
+
+export const DOCTOR_LIST = {
+  NO_OPTION_FOUND: "No doctors found for the selected filters.",
+  LOADING_MORE: "Loading more doctors...",
+};
+
+export const EMPTY_MESSAGE = {
+  EMPTY_MESSAGE_FOUND: "Message cannot be empty.",
+  MESSAGE_SENT: "Message sent",
 };
