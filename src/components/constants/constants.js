@@ -10,27 +10,23 @@ export const NAVBAR_ITEMS = [
 
 export const FOOTER_CONSTANTS = {
   TITLE1: "Vadamalayan",
-  TITLE2: 'Hospitals',
+  TITLE2: "Hospitals",
   COMPANY_HEADING: "COMPANY",
-  COMPANY_DETAILS: 'Lorem Content',
+  COMPANY_DETAILS: "Lorem Content",
   SERVICES_HEADING: "SERVICES",
   LOCATIONS: {
     MADURAI: {
       title: "Madurai",
-      address: [
-        "15/1, Jawahar Road,",
-        "Chokkikulam,",
-        "Madurai - 625 002"
-      ]
+      address: ["15/1, Jawahar Road,", "Chokkikulam,", "Madurai - 625 002"],
     },
     DINDIGUL: {
       title: "Dindigul",
       address: [
         "#649/A2, Angu Nagar,",
         "Chettinakkanpatti Village",
-        "Road, Dindigul – 624004"
-      ]
-    }
+        "Road, Dindigul – 624004",
+      ],
+    },
   },
 
   CONTACT_EMAIL: "info@vadamalayan.org",
@@ -39,8 +35,8 @@ export const FOOTER_CONSTANTS = {
     { code: "en", label: "English - En" },
     { code: "fr", label: "French - Fr" },
     { code: "hi", label: "Hindi - Hi" },
-    { code: "ta", label: "Tamil - Ta" }
-  ]
+    { code: "ta", label: "Tamil - Ta" },
+  ],
 };
 
 export const CONSTANT_LOGIN = {
@@ -54,7 +50,7 @@ export const CONSTANT_LOGIN = {
   SIGNUP: "Sign up",
   EMAIL_OR_USERNAME: "Your Email or Username",
   EMAIL_OR_PASSWORD_PLACEHOLDER: "Enter email or username",
-  PASSWORD_PLACEHOLDER: "Enter your password"
+  PASSWORD_PLACEHOLDER: "Enter your password",
 };
 
 export const CONSTANT_SIGNUP = {
@@ -134,20 +130,12 @@ export const CONSTANT_SIGNUP = {
     " I hereby give my consent and authorize Vadamalayan Hospitals to process, store,use,disclose my personal or sensitive information/data collected as per Vadamalayan Privacy Policy",
 };
 
-
-export const CONSTANT_BOOKINGSUMMARY_ABOUT = {
-  PARAGRAPH:
-    "   Lorem ipsum dolor sit amet, consectetur adipiscing elit. In enim lorem sit rhoncus ullamcorper. Dui lorem duis amet vulputate. Nunc lobortis adipiscing faucibus diam amet sed. Scelerisque mattis tincidunt mattisa. Risus varius nunc sed ut amet in. Ut tristique vulputate acvolutpat purus scelerisque ac id. Quis quam tellus, adipiscing sitdiam. Nibh ipsum nibh vitae, lacus arcu metus mi at ultricies.Volutpat habitasse nunc aenean risus. At suscipit suscipit magna estneque aliquam facilisis eu.",
-  OFFICE: "Office",
-  PHOTOS: "15 Photos",
-  ABOUT: "About",
-};
-
 export const ERROR_MESSAGES = {
   ENTER_EMAIL_OR_USERNAME: "Enter your email id or username",
   INVALID_EMAIL_OR_USERNAME: "Enter a valid email or username",
   ENTER_PASSWORD: "Enter your password",
-  INVALID_PASSWORD: "Password must contain at least one uppercase letter and a number",
+  INVALID_PASSWORD:
+    "Password must contain at least one uppercase letter and a number",
 
   HOSPITAL_LOCATION_VALIDATION: "Please select the Hospital location",
   GENDER_VALIDATION: "Please select the Gender",
@@ -166,6 +154,13 @@ export const ERROR_MESSAGES = {
   PINCODE_VALIDATION: "Pincode is required",
   ENSURE_CONFIRMATION_VALIDATION: " Please confirm the terms and conditions",
   CONFIRMATION_VALIDATION: " Confirmation required",
-  NO_RESULT: "No result"
+  NO_RESULT: "No result",
 };
 
+export const CONSTANT_BOOKINGSUMMARY_ABOUT = {
+  PARAGRAPH:
+    "   Lorem ipsum dolor sit amet, consectetur adipiscing elit. In enim lorem sit rhoncus ullamcorper. Dui lorem duis amet vulputate. Nunc lobortis adipiscing faucibus diam amet sed. Scelerisque mattis tincidunt mattisa. Risus varius nunc sed ut amet in. Ut tristique vulputate acvolutpat purus scelerisque ac id. Quis quam tellus, adipiscing sitdiam. Nibh ipsum nibh vitae, lacus arcu metus mi at ultricies.Volutpat habitasse nunc aenean risus. At suscipit suscipit magna estneque aliquam facilisis eu.",
+  OFFICE: "Office",
+  PHOTOS: "15 Photos",
+  ABOUT: "About",
+};

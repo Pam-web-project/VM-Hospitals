@@ -55,9 +55,9 @@ const ContactUs = () => {
     },
     validationSchema: Yup.object({
       name: Yup.string()
-      .trim()
-      .matches(/^[A-Za-z\s]+$/, "Only alphabets are allowed")
-      .required("Name is required"),
+        .trim()
+        .matches(/^[A-Za-z\s]+$/, "Only alphabets are allowed")
+        .required("Name is required"),
       email: Yup.string()
         .trim()
         .email("Invalid email")
@@ -94,7 +94,7 @@ const ContactUs = () => {
       </div>
 
       <div className="py-10 px-4 sm:px-6 md:px-8 lg:px-16 xl:px-24">
-        <div className="bg-[var(--color-pastel-purple)] rounded-xl p-4 sm:p-6 md:p-8 xl:p-12">
+        <div className="bg-[var(--color-error-purple)] rounded-xl p-4 sm:p-6 md:p-8 xl:p-12">
           <h2 className="text-center text-xl sm:text-2xl md:text-3xl xl:text-4xl font-semibold text-[var(--color-black)] mb-8 leading-snug whitespace-pre-line">
             {TEXT.HEADING}
           </h2>
@@ -136,7 +136,7 @@ const ContactUs = () => {
             </div>
 
             <div className="bg-[var(--color-white)] shadow-lg p-4 sm:p-6 md:p-8 rounded-2xl">
-              <h3 className="text-sm sm:text-base text-[var(--color-medium-gray)] font-medium mb-2">
+              <h3 className="text-sm sm:text-base text-[var(--color-departments-sub-text)] font-medium mb-2">
                 {TEXT.FORM.TITLE}
               </h3>
               <h2 className="text-xl sm:text-2xl font-semibold text-[var(--color-black)] mb-6">
@@ -213,7 +213,7 @@ const ContactUs = () => {
                       formik.handleBlur(e);
                     }}
                   />
-                  <div className="flex justify-between text-sm text-[var(--color-medium-gray)] min-h-[20px]">
+                  <div className="flex justify-between text-sm text-[var(--color-departments-sub-text)] min-h-[20px]">
                     {formik.touched.message && formik.errors.message ? (
                       <p className="text-[var(--color-error-red)] text-sm">
                         {formik.errors.message}

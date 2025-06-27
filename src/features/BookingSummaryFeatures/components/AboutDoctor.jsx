@@ -30,7 +30,7 @@ const AboutDoctor = () => {
           <span className="text-xl font-semibold font-Source_Sans_Pro text-black">
             {CONSTANT_BOOKINGSUMMARY_ABOUT.OFFICE}
           </span>
-          <span className="text-sm font-semibold font-Source_Sans_Pro text-medium-gray ">
+          <span className="text-sm font-semibold font-Source_Sans_Pro text-medium-gray1 ">
             {`${images.length} Photos`}
           </span>
         </div>

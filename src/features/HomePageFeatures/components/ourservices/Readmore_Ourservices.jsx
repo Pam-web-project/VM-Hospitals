@@ -92,7 +92,7 @@ const serviceData = {
       },
     ],
   },
-  "Emergency Care": {
+  "Emergency": {
     img: emergencyImg,
     title: "Emergency Care",
     doctors: [
@@ -124,7 +124,7 @@ const serviceData = {
       },
     ],
   },
-  "Home Healthcare": {
+  "Healthcare": {
     img: homeImg,
     title: "Home Healthcare",
     doctors: [
@@ -154,14 +154,14 @@ const Readmore_Ourservices = () => {
 
   if (!data || !procedure) {
     return (
-      <div className="p-10 text-center text-dark-red font-bold font-poppins">
+      <div className=" p-10 text-center text-dark-red font-bold font-poppins">
         Service Not Found!
       </div>
     );
   }
 
   return (
-    <div className="w-full flex justify-center bg-white pb-20 font-poppins">
+    <div className="section-offset md:pt-[20px] w-full flex justify-center bg-white pb-20 font-poppins">
       <div className="w-[90%] md:w-[85%] lg:w-[80%] flex flex-col gap-4">
         <h1 className="text-3xl sm:text-4xl font-bold text-primary-purple tracking-wide text-center p-2">
           {data.title}

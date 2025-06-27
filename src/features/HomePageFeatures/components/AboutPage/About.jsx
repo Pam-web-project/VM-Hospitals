@@ -8,7 +8,10 @@ import { ABOUTUS } from "@src/features/HomePageFeatures/constants/AboutConstant"
 
 function About() {
   return (
-    <div id="about" className="section-offset relative overflow-x-visible bg-white">
+    <div
+      id="about"
+      className="section-offset relative overflow-x-visible bg-white"
+    >
       <div className="max-w-[1440px]  mx-auto min-h-screen  flex flex-col  items-center lg:flex-row gap-10 px-4 sm:px-6 lg:px-10  ">
         <div className="w-full flex flex-col gap-5 z-10 ml-2  max-h-[620px]">
           <div className="flex flex-col  z-10 sm:flex-row lg:flex-row items-center justify-between gap-4 sm:gap-8 ">
@@ -23,7 +26,7 @@ function About() {
             <div className="hidden sm:flex flex-col gap-4  absolute -right-4  top-1/3  transform -translate-y-1/2 z-40">
               <MedicalCare />
             </div>
-            <div className="w-full sm:w-[90%] md:w-[80%] abolute z-0 rounded-[30px] overflow-hidden bg-[var(--color-pastel-purple)] mt-4 mx-auto ">
+            <div className="w-full sm:w-[90%] md:w-[80%] abolute z-0 rounded-[30px] overflow-hidden bg-[var(--color-error-purple)] mt-4 mx-auto ">
               <img
                 src={Image1}
                 alt="hospitals"

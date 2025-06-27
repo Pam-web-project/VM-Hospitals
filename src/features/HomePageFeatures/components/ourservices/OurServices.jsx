@@ -117,7 +117,7 @@ const OurServices = () => {
   };
 
   return (
-    <div id="services" className="section-offset">
+    <div id="services" className="section-offset md:pt-[10px]">
       <div className="section-offset flex justify-center items-center min-h-screen bg-white px-4 mb-12">
         <div className="w-full px-4 sm:px-6 md:px-10 xl:px-20 2xl:px-28 flex flex-col items-center relative">
           <div className="text-center w-[385px] h-[150px]">

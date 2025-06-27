@@ -47,7 +47,7 @@ const BookingSummaryDetails = () => {
               {[CalenderIcon, PhnIcon, ChatIcon].map((icon, i) => (
                 <div
                   key={i}
-                  className="bg-light-dark-purple flex justify-center items-center rounded-md w-12 h-12 sm:w-12 sm:h-10 xl:w-20 xl:h-16 md:w-16 md:h-11 hover:shadow-[0_2px_8px_#6C4AB6] transition duration-600 transform hover:scale-103 cursor-pointer"
+                  className="bg-error-purple flex justify-center items-center rounded-md w-12 h-12 sm:w-12 sm:h-10 xl:w-20 xl:h-16 md:w-16 md:h-11 hover:shadow-[0_2px_8px_#6C4AB6] transition duration-600 transform hover:scale-103 cursor-pointer"
                 >
                   <img
                     src={icon}

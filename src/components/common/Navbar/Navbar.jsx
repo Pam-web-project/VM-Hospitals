@@ -12,21 +12,21 @@ const Navbar = () => {
   const [activeItem, setActiveItem] = useState(null);
   const [highlightLeft, setHighlightLeft] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [isMobile, setIsMobile] = useState(false);
 
   const itemRefs = useRef({});
   const sectionRefs = useRef({});
   const pendingScrollTarget = useRef(null);
-  const resizeObserver = useRef(null);
 
   const navigate = useNavigate();
   const location = useLocation();
   const isHome = location.pathname === "/";
 
   useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    const update = () => setIsMobile(window.innerWidth < 768);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
   }, []);
 
   useEffect(() => {
@@ -45,14 +45,10 @@ const Navbar = () => {
     }
   }, [activeItem, isHome, isMobile]);
 
-  const [hasUserScrolled, setHasUserScrolled] = useState(false);
-
   useEffect(() => {
     if (!isHome) return;
 
     const handleScroll = () => {
-      setHasUserScrolled(true);
-
       for (const { label, id } of NAVBAR_ITEMS) {
         const el = document.getElementById(id);
         if (el) {
@@ -117,7 +113,7 @@ const Navbar = () => {
     <nav
       role="navigation"
       aria-label="Main Navigation"
-      className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm px-4 md:px-7 py-4 font-poppins font-medium"
+      className="fixed top-0 left-0 right-0 z-50 bg-white  px-4 md:px-7 py-7 md: font-poppins font-medium"
     >
       <div className="max-w-[1440px] mx-auto flex items-center justify-between">
         <img
@@ -139,7 +135,7 @@ const Navbar = () => {
         <div
           className={`${
             menuOpen ? "flex" : "hidden"
-          } absolute md:static top-full left-0 w-full md:w-auto bg-white md:bg-transparent px-4 md:px-0 pt-2 pb-4 md:pt-0 md:pb-0 shadow-md md:shadow-none transition-all duration-300 md:flex`}
+          } absolute md:static top-full right-0 w-fit md:w-auto bg-white md:bg-transparent p-2 md:px-0 md:pt-0 md:pb-0 shadow-md md:shadow-none transition-all duration-300 md:flex`}
         >
           <div
             className={`relative w-full md:max-w-[700px] flex flex-col md:flex-row items-end md:items-center ${
@@ -153,12 +149,12 @@ const Navbar = () => {
                 <img
                   src={FrameTop}
                   alt="Top Frame"
-                  className="absolute -top-[3.8px] -left-[3.4px] z-[10] w-[30px] h-[30px]"
+                  className="absolute -top-[3.8px] -left-[3.4px] z-10 w-[30px] h-[30px]"
                 />
                 <img
                   src={FrameBottom}
                   alt="Bottom Frame"
-                  className="absolute -bottom-[3.5px] -right-[3.5px] z-[10] w-[30px] h-[30px]"
+                  className="absolute -bottom-[3.5px] -right-[3.5px] z-10 w-[30px] h-[30px]"
                 />
               </>
             )}
@@ -176,44 +172,34 @@ const Navbar = () => {
               </>
             )}
 
-            <ul className="flex flex-col md:flex-row bg-tertiary-purple items-start md:items-center text-[14px] w-full z-20 pr-2 gap-2 md:gap-0">
-              <div className="flex flex-col md:flex-row w-full md:w-auto">
-                {NAVBAR_ITEMS.filter(({ label }) => label !== "Contact Us").map(
-                  ({ label, id }) => (
-                    <li
-                      key={label}
-                      ref={(el) => (itemRefs.current[label] = el)}
-                      className={`flex items-center ${
-                        isMobile ? "justify-start" : ""
-                      } w-full md:w-auto`}
-                      onClick={() => handleNavClick(id, label)}
-                      role="button"
-                      tabIndex={0}
-                      aria-current={activeItem === label ? "page" : undefined}
-                    >
-                      <span className="cursor-pointer text-black hover:text-secondary-purple hover:bg-gray-100 transition-all duration-200 px-3 py-1 w-full md:w-auto text-left rounded">
-                        {label}
-                      </span>
-                    </li>
-                  )
-                )}
-              </div>
+            <ul className="flex flex-col md:flex-row items-end md:items-center bg-tertiary-purple text-[14px] gap-2 md:gap-0  z-20">
+              {NAVBAR_ITEMS.filter(({ label }) => label !== "Contact Us").map(
+                ({ label, id }) => (
+                  <li
+                    key={label}
+                    ref={(el) => (itemRefs.current[label] = el)}
+                    className="w-fit"
+                    onClick={() => handleNavClick(id, label)}
+                    role="button"
+                    tabIndex={0}
+                    aria-current={activeItem === label ? "page" : undefined}
+                  >
+                    <span className="text-right px-3 py-1 cursor-pointer text-black hover:text-secondary-purple hover:bg-gray-100 transition-all duration-200 block">
+                      {label}
+                    </span>
+                  </li>
+                )
+              )}
 
               <li
                 ref={(el) => (itemRefs.current["Contact Us"] = el)}
-                className={`flex items-center ${
-                  isMobile ? "justify-start" : "ml-auto -mr-2"
-                } w-full md:w-auto`}
+                className="w-fit"
                 onClick={() => handleNavClick("contact", "Contact Us")}
               >
                 <Button
                   title="Contact Us"
-                  className={`z-20 bg-secondary-purple rounded-r-[4px] font-poppins h-full flex items-center whitespace-nowrap
-                     ${
-                       isMobile
-                         ? "text-sm px-3 py-[6px] rounded-md w-auto"
-                         : "w-auto"
-                     }`}
+                  aria-label="Contact Us"
+                  className="z-20 text-sm px-4 py-[6px] bg-secondary-purple rounded-md"
                 />
               </li>
             </ul>

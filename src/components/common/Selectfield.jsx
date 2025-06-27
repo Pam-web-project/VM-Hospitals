@@ -14,6 +14,7 @@ const FormSelect = ({
   touched,
   placeholder,
   showSearchIcon = false,
+  itemsAlign = "Left",
 }) => {
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
@@ -35,8 +36,9 @@ const FormSelect = ({
     setQuery("");
   };
 
- const selectedOption = options?.find((opt) => opt?.value === value);
-const selectedLabel = typeof selectedOption === "object" ? selectedOption?.label : value || "";
+  const selectedOption = options?.find((opt) => opt?.value === value);
+  const selectedLabel =
+    typeof selectedOption === "object" ? selectedOption?.label : value || "";
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -105,7 +107,9 @@ const selectedLabel = typeof selectedOption === "object" ? selectedOption?.label
               );
             })
           ) : (
-            <li className="px-4 py-2 text-gray-400">{SEARCH_DOCTOR_TEXT.NO_OPTION}</li>
+            <li className="px-4 py-2 text-gray-400">
+              {SEARCH_DOCTOR_TEXT.NO_OPTION}
+            </li>
           )}
         </ul>
       )}
