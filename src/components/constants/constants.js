@@ -9,39 +9,39 @@ export const NAVBAR_ITEMS = [
 ];
 
 export const FOOTER_CONSTANTS = {
-    TITLE1: "Vadamalayan",
-    TITLE2:'Hospitals',
-    COMPANY_HEADING: "COMPANY",
-    COMPANY_DETAILS:'Lorem Content',
-    SERVICES_HEADING: "SERVICES",
-    LOCATIONS: {
-      MADURAI: {
-        title: "Madurai",
-        address: [
-          "15/1, Jawahar Road,",
-          "Chokkikulam,",
-          "Madurai - 625 002"
-        ]
-      },
-      DINDIGUL: {
-        title: "Dindigul",
-        address: [
-          "#649/A2, Angu Nagar,",
-          "Chettinakkanpatti Village",
-          "Road, Dindigul – 624004"
-        ]
-      }
+  TITLE1: "Vadamalayan",
+  TITLE2: 'Hospitals',
+  COMPANY_HEADING: "COMPANY",
+  COMPANY_DETAILS: 'Lorem Content',
+  SERVICES_HEADING: "SERVICES",
+  LOCATIONS: {
+    MADURAI: {
+      title: "Madurai",
+      address: [
+        "15/1, Jawahar Road,",
+        "Chokkikulam,",
+        "Madurai - 625 002"
+      ]
     },
-  
-    CONTACT_EMAIL: "info@vadamalayan.org",
-  
-    LANGUAGES: [
-      { code: "en", label: "English - En" },
-      { code: "fr", label: "French - Fr" },
-      { code: "hi", label: "Hindi - Hi" },
-      { code: "ta", label: "Tamil - Ta" }
-    ]
-  };
+    DINDIGUL: {
+      title: "Dindigul",
+      address: [
+        "#649/A2, Angu Nagar,",
+        "Chettinakkanpatti Village",
+        "Road, Dindigul – 624004"
+      ]
+    }
+  },
+
+  CONTACT_EMAIL: "info@vadamalayan.org",
+
+  LANGUAGES: [
+    { code: "en", label: "English - En" },
+    { code: "fr", label: "French - Fr" },
+    { code: "hi", label: "Hindi - Hi" },
+    { code: "ta", label: "Tamil - Ta" }
+  ]
+};
 
 export const CONSTANT_LOGIN = {
   SIGN_IN_TO_YOUR_ACCOUNT: "Sign in to your account",
@@ -53,8 +53,8 @@ export const CONSTANT_LOGIN = {
   DONT_HAVE_AN_ACCOUNT_YET: "Don’t have an account yet?",
   SIGNUP: "Sign up",
   EMAIL_OR_USERNAME: "Your Email or Username",
-  EMAIL_OR_PASSWORD_PLACEHOLDER:"Enter email or username",
-  PASSWORD_PLACEHOLDER:"Enter your password"
+  EMAIL_OR_PASSWORD_PLACEHOLDER: "Enter email or username",
+  PASSWORD_PLACEHOLDER: "Enter your password"
 };
 
 export const CONSTANT_SIGNUP = {
@@ -134,31 +134,6 @@ export const CONSTANT_SIGNUP = {
     " I hereby give my consent and authorize Vadamalayan Hospitals to process, store,use,disclose my personal or sensitive information/data collected as per Vadamalayan Privacy Policy",
 };
 
-export const ERROR_MESSAGES = {
-  ENTER_EMAIL_OR_USERNAME: "Enter your email id or username",
-  INVALID_EMAIL_OR_USERNAME: "Enter a valid email or username",
-  ENTER_PASSWORD:"Enter your password",
-  INVALID_PASSWORD:"Password must contain at least one uppercase letter and a number",
-
-  HOSPITAL_LOCATION_VALIDATION:"Please select the Hospital location",
-  GENDER_VALIDATION:"Please select the Gender",
-  FIRSTNAME_REGEX_VALIDATION:"Invalid First name",
-  FIRSTNAME_VALIDATION:"First name is required",
-  LASTNAME_REGEX_VALIDATION:"Invalid Last name",
-  LASTNAME_VALIDATION:"Last name is required",
-  PHONE_REGEX_VALIDATION:"Invalid Phone number",
-  PHONE_VALIADTION:"Phone number is required",
-  EMAIL_REGEX_VALIDATION:"Invalid Email ID",
-  EMAIL_VALIDATION:"Email ID is required",
-  DATE_OF_BIRTH_VALIDATION:"Date of birth is required",
-  ID_PROOF_VALIDATION:"Please select any ID proof",
-  ID_NUMBER_VALIDATION:"Id number is required",
-  PINCODE_REGEX_VALIDATION:"Invalid Pincode",
-  PINCODE_VALIDATION:"Pincode is required",
-  ENSURE_CONFIRMATION_VALIDATION:" Please confirm the terms and conditions",
-  CONFIRMATION_VALIDATION:" Confirmation required",
-  NO_RESULT:"No result"
-};
 
 export const CONSTANT_BOOKINGSUMMARY_ABOUT = {
   PARAGRAPH:
@@ -166,5 +141,31 @@ export const CONSTANT_BOOKINGSUMMARY_ABOUT = {
   OFFICE: "Office",
   PHOTOS: "15 Photos",
   ABOUT: "About",
+};
+
+export const ERROR_MESSAGES = {
+  ENTER_EMAIL_OR_USERNAME: "Enter your email id or username",
+  INVALID_EMAIL_OR_USERNAME: "Enter a valid email or username",
+  ENTER_PASSWORD: "Enter your password",
+  INVALID_PASSWORD: "Password must contain at least one uppercase letter and a number",
+
+  HOSPITAL_LOCATION_VALIDATION: "Please select the Hospital location",
+  GENDER_VALIDATION: "Please select the Gender",
+  FIRSTNAME_REGEX_VALIDATION: "Invalid First name",
+  FIRSTNAME_VALIDATION: "First name is required",
+  LASTNAME_REGEX_VALIDATION: "Invalid Last name",
+  LASTNAME_VALIDATION: "Last name is required",
+  PHONE_REGEX_VALIDATION: "Invalid Phone number",
+  PHONE_VALIADTION: "Phone number is required",
+  EMAIL_REGEX_VALIDATION: "Invalid Email ID",
+  EMAIL_VALIDATION: "Email ID is required",
+  DATE_OF_BIRTH_VALIDATION: "Date of birth is required",
+  ID_PROOF_VALIDATION: "Please select any ID proof",
+  ID_NUMBER_VALIDATION: "Id number is required",
+  PINCODE_REGEX_VALIDATION: "Invalid Pincode",
+  PINCODE_VALIDATION: "Pincode is required",
+  ENSURE_CONFIRMATION_VALIDATION: " Please confirm the terms and conditions",
+  CONFIRMATION_VALIDATION: " Confirmation required",
+  NO_RESULT: "No result"
 };
 
