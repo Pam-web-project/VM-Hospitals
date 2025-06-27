@@ -112,7 +112,7 @@ export const CONSTANT_SIGNUP = {
   MARRIED: "Married",
   NOT_STATED: "Not stated",
   SEPARATED: "Separated",
-  UN_MARRIED: "Un married",
+  UN_MARRIED: "Unmarried",
   WIDOWED: "Widowed",
 
   ID_PROOF: "ID proof",

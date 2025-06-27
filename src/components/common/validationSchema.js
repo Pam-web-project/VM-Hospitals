@@ -48,5 +48,4 @@ const validationSchema = Yup.object({
     .oneOf([true], ERROR_MESSAGES.ENSURE_CONFIRMATION_VALIDATION)
     .required(ERROR_MESSAGES.CONFIRMATION_VALIDATION),
 });
-
 export default validationSchema;
