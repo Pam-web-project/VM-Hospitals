@@ -24,13 +24,12 @@ import rajeev from "@src/assets/jpg/rajeev.jpg";
 import rakesh from "@src/assets/jpg/rakesh.jpg";
 import sameer from "@src/assets/jpg/sameer.jpg";
 import vinay from "@src/assets/jpg/vinay.jpg";
-import Doctor from "@src/assets/jpg/Doctor.jpg"
+import Doctor from "@src/assets/jpg/Doctor.jpg";
 import clinicalpic4 from "@src/assets/jpg/clinicalpic4.jpg";
-import OfficeImage3 from  "@src/assets/jpg/OfficeImage3.jpg";
+import OfficeImage3 from "@src/assets/jpg/OfficeImage3.jpg";
 import DoctorOffice1 from "@src/assets/jpg/DoctorOffice1.jpg";
 
 export const DoctorListContext = createContext();
-
 
 const doctors = [
   {
@@ -53,12 +52,13 @@ const doctors = [
     issues: [
       "Appendicitis in children",
       "Congenital disorders",
-      "Pediatric trauma"
+      "Pediatric trauma",
     ],
     countryCode: "IN",
     stateCode: "KA",
-    about: "Dr. Vivian Monrooe is a Pediatric Surgeon with 12 years of experience in the Pediatrics department. Rated 5.0, she is known for her gentle and friendly care. She specializes in child surgeries, neonatal care, and developmental issues. Her expertise makes her highly trusted by parents seeking expert care for their children.",
-    images: [Doctor, clinicalpic4, OfficeImage3, DoctorOffice1]
+    about:
+      "Dr. Vivian Monrooe is a Pediatric Surgeon with 12 years of experience in the Pediatrics department. Rated 5.0, she is known for her gentle and friendly care. She specializes in child surgeries, neonatal care, and developmental issues. Her expertise makes her highly trusted by parents seeking expert care for their children.",
+    images: [Doctor, clinicalpic4, OfficeImage3, DoctorOffice1],
   },
   {
     id: 2,
@@ -81,7 +81,8 @@ const doctors = [
     countryCode: "IN",
     stateCode: "DL",
     images: [clinicalpic4, OfficeImage3, DoctorOffice1],
-    about: "Dr. Richard Brook is a seasoned Gastroenterologist with 15 years in the Gastroenterology department. With a 4.8 rating, he treats complex digestive issues like IBS, liver conditions, and acid reflux. Patients appreciate his professionalism and careful listening. He is a trusted name in gastrointestinal health."
+    about:
+      "Dr. Richard Brook is a seasoned Gastroenterologist with 15 years in the Gastroenterology department. With a 4.8 rating, he treats complex digestive issues like IBS, liver conditions, and acid reflux. Patients appreciate his professionalism and careful listening. He is a trusted name in gastrointestinal health.",
   },
   {
     id: 3,
@@ -104,7 +105,8 @@ const doctors = [
     countryCode: "IN",
     stateCode: "KA",
     images: [Doctor, clinicalpic4, OfficeImage3, DoctorOffice1],
-    about: "Dr. Ellen May is a Neurologist with 10 years of experience in treating complex brain and nervous system disorders. Rated 4.4, she is known for her calm and detailed approach. Her specialties include epilepsy, stroke care, and MS. Patients trust her for compassionate and comprehensive neurological care."
+    about:
+      "Dr. Ellen May is a Neurologist with 10 years of experience in treating complex brain and nervous system disorders. Rated 4.4, she is known for her calm and detailed approach. Her specialties include epilepsy, stroke care, and MS. Patients trust her for compassionate and comprehensive neurological care.",
   },
   {
     id: 4,
@@ -127,7 +129,8 @@ const doctors = [
     countryCode: "IN",
     stateCode: "DL",
     images: [DoctorOffice1],
-    about: "Dr. Steven Kute is a skilled Dentician in the Dentistry department with 8 years of experience. With a 4.6 rating, he is efficient and polite in delivering treatments like root canals, implants, and fillings. His precise techniques and patient care make him a trusted dental professional."
+    about:
+      "Dr. Steven Kute is a skilled Dentician in the Dentistry department with 8 years of experience. With a 4.6 rating, he is efficient and polite in delivering treatments like root canals, implants, and fillings. His precise techniques and patient care make him a trusted dental professional.",
   },
   {
     id: 5,
@@ -150,7 +153,8 @@ const doctors = [
     countryCode: "IN",
     stateCode: "MP",
     images: [Doctor, clinicalpic4, OfficeImage3, DoctorOffice1],
-    about: "Dr. Philimon Youn is a highly rated Diabetologist with 18 years of experience in Diabetology. Known for his confidence and expertise, he manages complex diabetes and thyroid conditions. Rated 5.0, he is a reliable name for endocrine disorders in Madhya Pradesh."
+    about:
+      "Dr. Philimon Youn is a highly rated Diabetologist with 18 years of experience in Diabetology. Known for his confidence and expertise, he manages complex diabetes and thyroid conditions. Rated 5.0, he is a reliable name for endocrine disorders in Madhya Pradesh.",
   },
   {
     id: 6,
@@ -173,7 +177,8 @@ const doctors = [
     countryCode: "IN",
     stateCode: "RJ",
     images: [Doctor, clinicalpic4, OfficeImage3, DoctorOffice1],
-    about: "Dr. Annah Ray is a Psychiatrist with 9 years of experience in the Psychiatry department. Rated 4.7, she is known for her gentle and clear approach in treating anxiety, depression, and sleep disorders. Her dedication to mental health has earned her the trust of many patients."
+    about:
+      "Dr. Annah Ray is a Psychiatrist with 9 years of experience in the Psychiatry department. Rated 4.7, she is known for her gentle and clear approach in treating anxiety, depression, and sleep disorders. Her dedication to mental health has earned her the trust of many patients.",
   },
   {
     id: 7,
@@ -196,9 +201,9 @@ const doctors = [
     countryCode: "IN",
     stateCode: "MP",
     images: [clinicalpic4, OfficeImage3, DoctorOffice1],
-    about: "Dr. Naomi Watson is a Dermatologist with 14 years of experience in treating skin, hair, and nail issues. Known for her courteous manner and medical expertise, she holds a 4.7 rating. She provides holistic care for acne, hair loss, and allergies in Madhya Pradesh."
+    about:
+      "Dr. Naomi Watson is a Dermatologist with 14 years of experience in treating skin, hair, and nail issues. Known for her courteous manner and medical expertise, she holds a 4.7 rating. She provides holistic care for acne, hair loss, and allergies in Madhya Pradesh.",
   },
-
 
   {
     id: 8,
@@ -220,8 +225,9 @@ const doctors = [
     issues: ["Irregular periods", "Fertility issues", "Menstrual pain"],
     countryCode: "IN",
     stateCode: "RJ",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about: "Dr. Sonia Youn With 16 years in Gynecology, Dr. Sonia Youn is a trusted expert in women's reproductive health.She holds a 5.0 rating and specializes in PCOS, menopause, and prenatal care. Her methodical and caring approach has earned deep patient trust. Dr. Youn is committed to informed, personalized women’s health care."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Sonia Youn With 16 years in Gynecology, Dr. Sonia Youn is a trusted expert in women's reproductive health.She holds a 5.0 rating and specializes in PCOS, menopause, and prenatal care. Her methodical and caring approach has earned deep patient trust. Dr. Youn is committed to informed, personalized women’s health care.",
   },
   {
     id: 9,
@@ -243,8 +249,9 @@ const doctors = [
     issues: ["Bleeding gums", "Bad breath", "Gum infections"],
     countryCode: "IN",
     stateCode: "RJ",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"Dr. Allina Reddy is a Dentician in Periodontics with 11 years of gum care expertise.She treats bleeding gums, bad breath, and infections with a patient-first attitude.Her 4.5 rating reflects skill and a gentle manner, especially for anxious patients.She strongly promotes preventive oral health habits."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Allina Reddy is a Dentician in Periodontics with 11 years of gum care expertise.She treats bleeding gums, bad breath, and infections with a patient-first attitude.Her 4.5 rating reflects skill and a gentle manner, especially for anxious patients.She strongly promotes preventive oral health habits.",
   },
   {
     id: 10,
@@ -266,8 +273,9 @@ const doctors = [
     issues: ["Knee pain", "Fractures", "Back pain"],
     countryCode: "IN",
     stateCode: "DL",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"Dr. John Smith is a skilled Orthopedic Surgeon with 7 years of experience.He specializes in fracture care, sports injuries, and joint pain management.Rated 4.0, his approach is kind, efficient, and detail-focused.Dr. Smith ensures smooth recovery and post-surgical care for his patients."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. John Smith is a skilled Orthopedic Surgeon with 7 years of experience.He specializes in fracture care, sports injuries, and joint pain management.Rated 4.0, his approach is kind, efficient, and detail-focused.Dr. Smith ensures smooth recovery and post-surgical care for his patients.",
   },
   {
     id: 11,
@@ -293,8 +301,9 @@ const doctors = [
     issues: ["Chest pain", "Heart disease", "Hypertension"],
     countryCode: "IN",
     stateCode: "UP",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"Dr. James Willson is a senior Cardiac Surgeon.He works in the Cardiothoracic Surgery department and holds a 4.3 rating.His areas of expertise include bypass surgery and heart valve repairs.Known for his discipline, he delivers high-risk heacarewith precision. "
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. James Willson is a senior Cardiac Surgeon.He works in the Cardiothoracic Surgery department and holds a 4.3 rating.His areas of expertise include bypass surgery and heart valve repairs.Known for his discipline, he delivers high-risk heacarewith precision. ",
   },
   {
     id: 12,
@@ -316,8 +325,9 @@ const doctors = [
     issues: ["Ear pain", "Blocked nose", "Sore throat"],
     countryCode: "IN",
     stateCode: "UP",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"Dr. Amelia White is an ENT specialist with 13 years in Otorhinolaryngology.Rated a perfect 5.0, she’s known for her calm nature and effective treatments for sinus and ear issues.She’s particularly good with children and nervous patients.Dr. Amelia offers clear diagnosis and gentle procedures."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Amelia White is an ENT specialist with 13 years in Otorhinolaryngology.Rated a perfect 5.0, she’s known for her calm nature and effective treatments for sinus and ear issues.She’s particularly good with children and nervous patients.Dr. Amelia offers clear diagnosis and gentle procedures.",
   },
   {
     id: 13,
@@ -339,8 +349,9 @@ const doctors = [
     issues: ["Kidney failure", "Heart blockages"],
     countryCode: "IN",
     stateCode: "MH",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"Dr. Michel Ross, a Cardiothoracic Surgeon, has 9 years of experience and a 4.6 rating.He is adept at managing both kidney and cardiac surgeries.His thorough and friendly demeanor comforts patients during criticaltreatments.Dr. Ross handles complex surgical procedures with care and accuracy."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Michel Ross, a Cardiothoracic Surgeon, has 9 years of experience and a 4.6 rating.He is adept at managing both kidney and cardiac surgeries.His thorough and friendly demeanor comforts patients during criticaltreatments.Dr. Ross handles complex surgical procedures with care and accuracy.",
   },
   {
     id: 14,
@@ -362,8 +373,9 @@ const doctors = [
     issues: ["Tumor diagnosis", "Cancer treatment"],
     countryCode: "IN",
     stateCode: "GJ",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"Dr. Priya Narayan is a reputed Oncologist with 14 years of experience in cancer treatment.With a 4.8 rating, she excels in managing chemotherapy and breast/lung cancer cases.Her empathetic nature and attention to detail make her highly trusted.She provides strong support through the emotional and medical aspects of care."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Priya Narayan is a reputed Oncologist with 14 years of experience in cancer treatment.With a 4.8 rating, she excels in managing chemotherapy and breast/lung cancer cases.Her empathetic nature and attention to detail make her highly trusted.She provides strong support through the emotional and medical aspects of care.",
   },
   {
     id: 15,
@@ -385,8 +397,9 @@ const doctors = [
     issues: ["Sinus problems", "Ear discharge"],
     countryCode: "IN",
     stateCode: "DL",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"An ENT Specialist with 10 years in Otorhinolaryngology, Dr. Rajeev Nair is rated 4.5.He treats sinus, ear discharg and nasal issues with accuracy.Patients appreciate his polite and clear communication.He combines experience with updated surgical techniques."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "An ENT Specialist with 10 years in Otorhinolaryngology, Dr. Rajeev Nair is rated 4.5.He treats sinus, ear discharg and nasal issues with accuracy.Patients appreciate his polite and clear communication.He combines experience with updated surgical techniques.",
   },
   {
     id: 16,
@@ -397,9 +410,9 @@ const doctors = [
     sub_title: "Expert in dental care and hygiene",
     image: kabita,
     rating: 4.9,
-    reviews: "Rs. 1200 - Rs. 1700",
+    reviews: 120,
     gender: "Female",
-    bookingPrice: 720,
+    bookingPrice: "Rs. 1200 - Rs. 1700",
     qualification: "MBBS, MD (Pulmonology)",
     experience: 11,
     behaviour: "Prompt and compassionate",
@@ -408,8 +421,9 @@ const doctors = [
     issues: ["Toothache", "Plaque removal"],
     countryCode: "IN",
     stateCode: "RJ",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"Dr. Kavita Das is a Dentician with 11 years of experience in dental hygiene and care.She is rated 4.9 and known for her prompt and compassionate treatment.She specializes in tooth extraction and implants.Her focus is on pain-free, efficient dental solutions."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Kavita Das is a Dentician with 11 years of experience in dental hygiene and care.She is rated 4.9 and known for her prompt and compassionate treatment.She specializes in tooth extraction and implants.Her focus is on pain-free, efficient dental solutions.",
   },
   {
     id: 17,
@@ -431,8 +445,9 @@ const doctors = [
     issues: ["Type 2 Diabetes", "Hyperglycemia"],
     countryCode: "IN",
     stateCode: "MP",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"A top-rated Diabetologist with a 5.0 score, Dr. Farhan Qureshi has 13 years in diabetic care.He focuses on insulin therapy and long-term diabetes control.Patients value his supportive nature and deep expertise.He provides personaliz treatment plans with lifestyle guidance."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "A top-rated Diabetologist with a 5.0 score, Dr. Farhan Qureshi has 13 years in diabetic care.He focuses on insulin therapy and long-term diabetes control.Patients value his supportive nature and deep expertise.He provides personaliz treatment plans with lifestyle guidance.",
   },
   {
     id: 18,
@@ -454,8 +469,9 @@ const doctors = [
     issues: ["Panic Attacks", "Mood Swings"],
     countryCode: "IN",
     stateCode: "DL",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"Dr. Neelam Singh is a Psychiatrist with 7 years of experience in mental wellness.She has a 4.4 rating and is known for her empathetic listening.Her expertise includes panic attacks, mood disorders, and cognitive therapy.Dr. Singh builds a trusting environment for psychological healing."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Neelam Singh is a Psychiatrist with 7 years of experience in mental wellness.She has a 4.4 rating and is known for her empathetic listening.Her expertise includes panic attacks, mood disorders, and cognitive therapy.Dr. Singh builds a trusting environment for psychological healing.",
   },
   {
     id: 19,
@@ -477,8 +493,9 @@ const doctors = [
     issues: ["Growth delay", "Cold & Cough"],
     countryCode: "IN",
     stateCode: "MH",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"Dr. Priya Nair is a Pediatrician with 9 years of experience in the Pediatrics department.Rated 4.7, she is caring and approachable with children and parents alike.She specializes in vaccinations and nutrition-related growth issues.Her focus is on holistic child development and preventive care."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Priya Nair is a Pediatrician with 9 years of experience in the Pediatrics department.Rated 4.7, she is caring and approachable with children and parents alike.She specializes in vaccinations and nutrition-related growth issues.Her focus is on holistic child development and preventive care.",
   },
   {
     id: 20,
@@ -500,8 +517,9 @@ const doctors = [
     issues: ["Ear block", "Throat infection"],
     countryCode: "IN",
     stateCode: "GJ",
-    images:[clinicalpic4,OfficeImage3,DoctorOffice1],
-    about:"With 10 years of experience, Dr. Rakesh Gupta is an ENT expert rated 4.5 by patients.He handles hearing loss, throat infections, and tonsillitis.His detailed approach and patience help ensure accurate diagnoses.Dr. Gupta delivers effective treatments using advanced tools."
+    images: [clinicalpic4, OfficeImage3, DoctorOffice1],
+    about:
+      "With 10 years of experience, Dr. Rakesh Gupta is an ENT expert rated 4.5 by patients.He handles hearing loss, throat infections, and tonsillitis.His detailed approach and patience help ensure accurate diagnoses.Dr. Gupta delivers effective treatments using advanced tools.",
   },
   {
     id: 21,
@@ -523,8 +541,9 @@ const doctors = [
     issues: ["Menstrual cramps", "Pregnancy care"],
     countryCode: "IN",
     stateCode: "KA",
-    images:[OfficeImage3,DoctorOffice1],
-    about:"Dr. Neha Kulkarni is a Gynecologist with 13 years of experience in reproductive health.She holds a 4.8 rating and is praised for being professional and empathetic.Her focus areas include pregnancy care, PCOD, and menstrual disorders.Sheoffers personalized care for each stage of a woman’s life."
+    images: [OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Neha Kulkarni is a Gynecologist with 13 years of experience in reproductive health.She holds a 4.8 rating and is praised for being professional and empathetic.Her focus areas include pregnancy care, PCOD, and menstrual disorders.Sheoffers personalized care for each stage of a woman’s life.",
   },
   {
     id: 22,
@@ -546,8 +565,9 @@ const doctors = [
     issues: ["Paralysis", "Migraine"],
     countryCode: "IN",
     stateCode: "RJ",
-    images:[OfficeImage3,DoctorOffice1],
-    about:"Dr. Sameer Malhotra is a Neurologist with 15 years of experience and a 4.6 rating.He treats seizure disorders, migraines, and paralysis with precision.Known for being thorough and focused, he tailors treatment plans carefully.Dr. Malhotra stays updated with evolving neurological research."
+    images: [OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Sameer Malhotra is a Neurologist with 15 years of experience and a 4.6 rating.He treats seizure disorders, migraines, and paralysis with precision.Known for being thorough and focused, he tailors treatment plans carefully.Dr. Malhotra stays updated with evolving neurological research.",
   },
   {
     id: 23,
@@ -569,8 +589,9 @@ const doctors = [
     issues: ["Breast Cancer", "Lung Cancer"],
     countryCode: "IN",
     stateCode: "MP",
-    images:[OfficeImage3,DoctorOffice1],
-    about:"With 11 years in Oncology, Dr. Ananya Singh is a cancer care expert rated 4.9.She specializes in chemotherapy and immunotherapy for breast and lung cancers.Her supportive nature and clarity in communication are highly appreciated.Dr. Singh offers patients hope and strength throughout treatment."
+    images: [OfficeImage3, DoctorOffice1],
+    about:
+      "With 11 years in Oncology, Dr. Ananya Singh is a cancer care expert rated 4.9.She specializes in chemotherapy and immunotherapy for breast and lung cancers.Her supportive nature and clarity in communication are highly appreciated.Dr. Singh offers patients hope and strength throughout treatment.",
   },
   {
     id: 24,
@@ -592,8 +613,9 @@ const doctors = [
     issues: ["Cough", "Breathing difficulty"],
     countryCode: "IN",
     stateCode: "KA",
-    images:[OfficeImage3,DoctorOffice1],
-    about:"Dr. Vinay Menon is a Pulmonologist with 7 years of experience treating lung-related conditions.He is rated 4.4 and is known for being calm and attentive.His expertise includes asthma care and lung function evaluation.He helps patients manage chronic respiratory issues confidently."
+    images: [OfficeImage3, DoctorOffice1],
+    about:
+      "Dr. Vinay Menon is a Pulmonologist with 7 years of experience treating lung-related conditions.He is rated 4.4 and is known for being calm and attentive.His expertise includes asthma care and lung function evaluation.He helps patients manage chronic respiratory issues confidently.",
   },
 ];
 

@@ -15,6 +15,7 @@ const DoctorProfile = () => {
 
   const [showCalendar, setShowCalendar] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedTime, setSelectedTime] = useState("");
 
   if (!selectedDoctor) return null;
 
@@ -30,6 +31,23 @@ const DoctorProfile = () => {
     setMessage("");
     setShowMessageBox(false);
     setError("");
+  };
+
+  const availableTimes = [
+    "09:00 AM",
+    "10:00 AM",
+    "11:00 AM",
+    "12:00 PM",
+    "02:00 PM",
+    "03:00 PM",
+    "04:00 PM",
+    "05:00 PM",
+  ];
+
+  const handleDateTimeSelect = (date, time) => {
+    setSelectedDate(date);
+    setSelectedTime(time);
+    setShowCalendar(false);
   };
 
   return (
@@ -71,39 +89,56 @@ const DoctorProfile = () => {
               />
 
               {showCalendar && (
-                <div className="absolute top-8 left-0 mt-2 bg-white text-black p-4 rounded shadow-md z-10 w-[240px]">
-                  <p className="text-sm font-semibold mb-2">Select a date</p>
-                  <div className="grid grid-cols-2 gap-2 max-h-[150px] overflow-y-auto">
-                    {Array.from({ length: 14 }, (_, i) => {
-                      const date = new Date();
-                      date.setDate(date.getDate() + i);
-                      const formatted = date.toLocaleDateString("en-GB", {
-                        weekday: "short",
-                        day: "2-digit",
-                        month: "short",
-                      });
-                      return (
+                <div className="absolute top-8 left-0 mt-2 bg-white text-black p-4 rounded shadow-md z-10 w-[320px]">
+                  <p className="text-sm font-semibold mb-2">
+                    Select a date and time
+                  </p>
+                  <div className="grid grid-cols-2 gap-4 max-h-[250px] overflow-y-auto">
+                    <div className="flex flex-col gap-1">
+                      {Array.from({ length: 14 }, (_, i) => {
+                        const date = new Date();
+                        date.setDate(date.getDate() + i);
+                        const formatted = date.toLocaleDateString("en-GB", {
+                          weekday: "short",
+                          day: "2-digit",
+                          month: "short",
+                        });
+                        return (
+                          <button
+                            key={i}
+                            onClick={() => setSelectedDate(formatted)}
+                            className="text-sm text-left p-1 rounded hover:bg-purple-100"
+                          >
+                            {formatted}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      {availableTimes.map((time, idx) => (
                         <button
-                          key={i}
+                          key={idx}
                           onClick={() => {
-                            setSelectedDate(formatted);
-                            setShowCalendar(false);
+                            if (selectedDate)
+                              handleDateTimeSelect(selectedDate, time);
                           }}
-                          className="text-sm text-left p-2 hover:bg-purple-100 rounded transition"
+                          className="text-sm text-left p-1 rounded hover:bg-purple-100"
                         >
-                          {formatted}
+                          {time}
                         </button>
-                      );
-                    })}
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
             </div>
 
-            {selectedDate && (
+            {selectedDate && selectedTime && (
               <p className="mt-2 text-sm text-white">
-                Selected Date:{" "}
-                <span className="font-semibold">{selectedDate}</span>
+                Selected:{" "}
+                <span className="font-semibold">
+                  {selectedDate}, {selectedTime}
+                </span>
               </p>
             )}
 
@@ -172,7 +207,6 @@ const DoctorProfile = () => {
                 {doctor.title}
               </p>
             </div>
-
             <div className="w-full flex flex-col gap-1">
               <p className="text-[13px] font-semibold text-lightest-purple font-poppins">
                 {DOCTOR_PROFILE.CHAMBER}
