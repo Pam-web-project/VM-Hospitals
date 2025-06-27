@@ -72,7 +72,7 @@ export const FORM_PAGE = {
 
 export const CONTENT = {
   DEPARTMENTS: "Departments",
-  SOME_CONTENT: "Lorem Content",
+  SOME_CONTENT: "Your Health, Our Priority",
 };
 
 export const GIT = {

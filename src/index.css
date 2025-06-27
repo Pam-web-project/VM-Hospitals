@@ -53,8 +53,11 @@
   --color-light-gray: #dedede;
   --color-dark-indigo: #252557;
   --color-dark-red:#dc2626;
+  --color-primary-purple-invert: #7ed25b;
+  --color-medium-light-purple-invert: #3c642c;
   --color-error-red: #ff0000;
   --color-mail-blue: #0000ff;
+
 }
 
 html {
@@ -67,4 +70,8 @@ html {
 
 .source-sans {
   font-family: "Source Sans Pro", sans-serif;
+}
+
+.change-my-color {
+  fill: white;
 }
