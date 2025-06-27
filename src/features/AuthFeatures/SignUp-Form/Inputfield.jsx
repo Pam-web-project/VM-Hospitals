@@ -25,7 +25,7 @@ const FormInput = ({
           value={value}
           onChange={onChange}
           onBlur={onBlur}
-          className="w-full px-4 text-sm placeholder-medium-gray text-black bg-transparent focus:outline-none"
+          className="w-full px-4 text-sm placeholder-medium-gray text-black  focus:outline-none"
         />
       </div>
 

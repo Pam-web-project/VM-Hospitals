@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { FaSearch } from "react-icons/fa";
 import { MdKeyboardArrowDown } from "react-icons/md";
+import { SEARCH_DOCTOR_TEXT } from "@src/features/BookAppointmentFeatures/constants/constants";
+
 const FormSelect = ({
   label,
   name,
@@ -34,10 +36,8 @@ const FormSelect = ({
     setQuery("");
   };
 
-  const selectedLabel =
-    (typeof options.find((opt) => opt.value === value) === "object"
-      ? options.find((opt) => opt.value === value)?.label
-      : value) || "";
+ const selectedOption = options?.find((opt) => opt?.value === value);
+const selectedLabel = typeof selectedOption === "object" ? selectedOption?.label : value || "";
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -60,7 +60,7 @@ const FormSelect = ({
 
       <div
         className={`flex items-center h-10 rounded bg-light-light-purple overflow-hidden border ${
-          touched && error ? "border-danger" : "border-secondary-purple"
+          touched && error ? "border-error-red" : "border-secondary-purple"
         }`}
       >
         <input
@@ -76,7 +76,7 @@ const FormSelect = ({
         {showSearchIcon ? (
           <button
             type="button"
-            className="bg-secondary-purple h-full px-3 flex items-center justify-center"
+            className="bg-secondary-purple h-full px-2 flex items-center justify-center"
           >
             <FaSearch className="text-white text-sm" />
           </button>
@@ -106,7 +106,7 @@ const FormSelect = ({
               );
             })
           ) : (
-            <li className="px-4 py-2 text-gray-400">No options found</li>
+            <li className="px-4 py-2 text-gray-400">{SEARCH_DOCTOR_TEXT.NO_OPTION}</li>
           )}
         </ul>
       )}
@@ -114,7 +114,7 @@ const FormSelect = ({
         {touched && error ? (
           <span className="text-red-500">{error}</span>
         ) : (
-          <span className="invisible">placeholder</span>
+          <span className="invisible">{SEARCH_DOCTOR_TEXT.PLACEHOLDER}</span>
         )}
       </div>
     </div>

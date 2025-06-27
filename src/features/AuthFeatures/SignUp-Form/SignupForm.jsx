@@ -14,10 +14,7 @@ const SignupForm = () => {
     label: country.name,
     value: country.name,
   }));
-  const countryPhoneOptions = countryList.map(([_, country]) => ({
-    label: `${country.name} (+${country.phone})`,
-    value: country.phone,
-  }));
+
   const formik = useFormik({
     initialValues: {
       hospitalLocation: "",

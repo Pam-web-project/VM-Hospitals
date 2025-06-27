@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { BiCalendarCheck } from "react-icons/bi";
 import { FaUser, FaFacebookMessenger } from "react-icons/fa";
-import { DOCTOR_PROFILE } from "@src/features/BookAppointmentFeatures/constants/constants";
+import { DOCTOR_PROFILE ,EMPTY_MESSAGE} from "@src/features/BookAppointmentFeatures/constants/constants";
 import { useNavigate } from "react-router-dom";
 import { useDoctorList } from "@src/context/DoctorListContext";
 
@@ -23,11 +23,10 @@ const DoctorProfile = () => {
 
   const handleSendMessage = () => {
     if (!message.trim()) {
-      setError("Message cannot be empty.");
+      setError(EMPTY_MESSAGE.EMPTY_MESSAGE_FOUND);
       return;
     }
-
-    alert("Message sent");
+    alert(EMPTY_MESSAGE.MESSAGE_SENT);
     setMessage("");
     setShowMessageBox(false);
     setError("");
@@ -51,7 +50,7 @@ const DoctorProfile = () => {
   };
 
   return (
-    <div className="bg-secondary-purple w-full flex justify-center items-center pt-6 px-4 pb-6 rounded-md">
+    <div className="bg-secondary-purple flex justify-center items-center pt-6 px-4 pb-6 rounded-md">
       <div className="w-full max-w-[950px] flex flex-wrap justify-between items-start gap-4">
         <div className="w-full sm:w-[32%] flex flex-col items-center text-white text-center gap-4">
           <img
@@ -59,7 +58,6 @@ const DoctorProfile = () => {
             alt={doctor.name}
             className="w-[40%] sm:w-[50%] aspect-square rounded-full object-cover object-top"
           />
-
           <div>
             <h2 className="text-[18px] font-semibold font-poppins leading-none">
               {doctor.name}
@@ -91,7 +89,7 @@ const DoctorProfile = () => {
               {showCalendar && (
                 <div className="absolute top-8 left-0 mt-2 bg-white text-black p-4 rounded shadow-md z-10 w-[320px]">
                   <p className="text-sm font-semibold mb-2">
-                    Select a date and time
+                    {DOCTOR_PROFILE.SELECT_DATE}
                   </p>
                   <div className="grid grid-cols-2 gap-4 max-h-[250px] overflow-y-auto">
                     <div className="flex flex-col gap-1">
@@ -135,7 +133,7 @@ const DoctorProfile = () => {
 
             {selectedDate && selectedTime && (
               <p className="mt-2 text-sm text-white">
-                Selected:{" "}
+                {DOCTOR_PROFILE.SELECTED}{" "}
                 <span className="font-semibold">
                   {selectedDate}, {selectedTime}
                 </span>
@@ -164,7 +162,6 @@ const DoctorProfile = () => {
                 </div>
               </div>
             )}
-
             <p className="mt-3 text-[15px] font-semibold font-poppins text-white">
               {doctor.reviews} {DOCTOR_PROFILE.REVIEW}
             </p>
@@ -173,7 +170,6 @@ const DoctorProfile = () => {
 
         <div className="flex gap-4 items-start w-full sm:w-[40%] relative">
           <div className="w-[1px] h-[260px] bg-white/40 hidden sm:block" />
-
           <div className="w-full flex flex-col gap-4 text-white relative">
             <button
               onClick={() => navigate(`/bookingsummary/${doctor.id}`)}
@@ -182,14 +178,11 @@ const DoctorProfile = () => {
                 sm:absolute sm:top-0 sm:right-0
                 mt-4 sm:mt-0
                 mx-auto sm:mx-0
-                hover:scale-103
-              "
+                hover:scale-103"
             >
               {DOCTOR_PROFILE.VIEWPROFILE}
             </button>
-
             <div className="h-[40px]" />
-
             <div className="w-full flex flex-col gap-1">
               <p className="text-[13px] font-semibold text-lightest-purple font-poppins">
                 {DOCTOR_PROFILE.DEGREE}
@@ -198,7 +191,6 @@ const DoctorProfile = () => {
                 {doctor.qualification}
               </p>
             </div>
-
             <div className="w-full flex flex-col gap-1">
               <p className="text-[13px] font-semibold text-lightest-purple font-poppins">
                 {DOCTOR_PROFILE.SPECIALITY}

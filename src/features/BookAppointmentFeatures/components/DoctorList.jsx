@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { useDoctorList } from "@src/context/DoctorListContext";
 import DoctorCard from "@src/features/BookAppointmentFeatures/components/Doctorcard";
 import DoctorProfile from "@src/features/BookAppointmentFeatures/components/DoctorProfile";
+import { DOCTOR_LIST } from "@src/features/BookAppointmentFeatures/constants/constants";
 
-const DoctorList = () => {
-  const { doctors, selectedDoctor } = useDoctorList();
+const DoctorList = ({ doctors }) => {
+  const { selectedDoctor } = useDoctorList();
 
   const doctorsPerPage = 12;
   const scrollStep = 3;
@@ -70,25 +71,35 @@ const DoctorList = () => {
   }, [selectedDoctor]);
 
   return (
-    <div className="flex flex-col items-center px-4">
+    <div className="flex flex-col items-center">
       {selectedDoctor && (
         <div ref={profileRef} className="mb-10 w-full max-w-4xl">
-          <DoctorProfile doctor={selectedDoctor} isSelected />
+          <DoctorProfile
+            doctor={selectedDoctor}
+            onClose={() => setSelectedDoctor(null)}
+            isSelected
+          />
         </div>
       )}
 
       <div className="w-full">
-        <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-2">
-          {visibleDoctors.map((doc) => (
-            <div key={doc.id}>
-              <DoctorCard doctor={doc} />
-            </div>
-          ))}
-        </div>
+        {doctors.length === 0 ? (
+          <p className="text-center text-gray-500 font-medium mt-10">
+            {DOCTOR_LIST.NO_OPTION_FOUND}
+          </p>
+        ) : (
+          <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-1">
+            {visibleDoctors.map((doc) => (
+              <div key={doc.id} className="w-full">
+                <DoctorCard doctor={doc} />
+              </div>
+            ))}
+          </div>
+        )}
 
         {isLoading && (
           <div className="mt-6 text-purple-600 font-semibold animate-pulse">
-            Loading more doctors...
+            {DOCTOR_LIST.LOADING_MORE}
           </div>
         )}
       </div>

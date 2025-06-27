@@ -12,13 +12,24 @@ export const appointmentSchema = Yup.object().shape({
       ERROR_MESSAGES.TREATMENT_FOR.ONE_OF
     )
     .required(ERROR_MESSAGES.TREATMENT_FOR.REQUIRED),
+
   [APPOINTMENT_FIELDS.NAME]: Yup.string()
+    .trim()
     .min(2, ERROR_MESSAGES.NAME.MIN)
+    .max(50, ERROR_MESSAGES.NAME.MAX)
+    .matches(
+      /^[A-Za-z]+(?: [A-Za-z]+)*$/,
+      ERROR_MESSAGES.NAME.INVALID
+    )
     .required(ERROR_MESSAGES.NAME.REQUIRED),
+
   [APPOINTMENT_FIELDS.COUNTRY_CODE]: Yup.string().required(
     ERROR_MESSAGES.COUNTRY_CODES
   ),
+
   [APPOINTMENT_FIELDS.PHONE]: Yup.string()
-    .matches(/^[0-9]{6,15}$/, ERROR_MESSAGES.PHONE.INVALID)
+    .trim()
+    .matches(/^[6-9]\d{9}$/, ERROR_MESSAGES.PHONE.INVALID)
+    .length(10, ERROR_MESSAGES.PHONE.INVALID)
     .required(ERROR_MESSAGES.PHONE.REQUIRED),
 });
