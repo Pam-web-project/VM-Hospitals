@@ -1,14 +1,14 @@
 import { DOCTOR_CARD } from "@src/features/BookAppointmentFeatures/constants/constants";
 import { useDoctorList } from "@src/context/DoctorListContext";
 
-const DoctorCard = ({ doctor, onClick }) => {
+const DoctorCard = ({ doctor }) => {
   const { selectedDoctor, setSelectedDoctor } = useDoctorList();
-
   const isSelected = selectedDoctor?.id === doctor.id;
 
   const handleClick = () => {
-    setSelectedDoctor(doctor);
-    if (onClick) onClick();
+    if (!isSelected) {
+      setSelectedDoctor(doctor);
+    }
   };
 
   return (

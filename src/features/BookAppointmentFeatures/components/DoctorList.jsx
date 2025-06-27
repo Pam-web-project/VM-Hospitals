@@ -4,7 +4,7 @@ import DoctorCard from "@src/features/BookAppointmentFeatures/components/Doctorc
 import DoctorProfile from "@src/features/BookAppointmentFeatures/components/DoctorProfile";
 
 const DoctorList = () => {
-  const { doctors, selectedDoctor, setSelectedDoctor } = useDoctorList();
+  const { doctors, selectedDoctor } = useDoctorList();
 
   const doctorsPerPage = 12;
   const scrollStep = 3;
@@ -23,15 +23,15 @@ const DoctorList = () => {
     if (isLoading) return;
 
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const scrollDirectionDown = scrollTop > lastScrollTop.current;
-    const scrollDirectionUp = scrollTop < lastScrollTop.current;
+    const scrollDown = scrollTop > lastScrollTop.current;
+    const scrollUp = scrollTop < lastScrollTop.current;
     const bottomReached =
       window.innerHeight + scrollTop >=
       document.documentElement.scrollHeight - 100;
     const topReached = scrollTop <= 100;
 
     if (
-      scrollDirectionDown &&
+      scrollDown &&
       bottomReached &&
       startIndex + doctorsPerPage < doctors.length
     ) {
@@ -43,7 +43,7 @@ const DoctorList = () => {
       setIsLoading(false);
     }
 
-    if (scrollDirectionUp && topReached && startIndex > 0) {
+    if (scrollUp && topReached && startIndex > 0) {
       setIsLoading(true);
       await new Promise((res) => setTimeout(res, 700));
       setStartIndex((prev) => Math.max(prev - scrollStep, 0));
@@ -81,11 +81,7 @@ const DoctorList = () => {
         <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-2">
           {visibleDoctors.map((doc) => (
             <div key={doc.id}>
-              <DoctorCard
-                doctor={doc}
-                onClick={() => setSelectedDoctor(doc)}
-                isSelected={selectedDoctor?.id === doc.id}
-              />
+              <DoctorCard doctor={doc} />
             </div>
           ))}
         </div>
