@@ -93,3 +93,38 @@ export const ERROR_PAGE = {
   PAGENOTFOUND: "Page Not Found",
   OOPS: "Oops! It seems like the page you're looking for doesn't exist or has been moved.",
 };
+
+export const CONTACT_PAGE_CONTENT = {
+  BANNER_ALT: "Doctor banner",
+  HEADING: "Visit one of our locations or\nContact us today",
+
+  FORM: {
+    TITLE: "Send Message",
+    SUBTITLE: "Your Enquiry",
+    NAME_PLACEHOLDER: "Enter your Name",
+    EMAIL_PLACEHOLDER: "Enter your Email",
+    MOBILE_PLACEHOLDER: "Enter your Mobile No.",
+    MESSAGE_PLACEHOLDER: "Message (max 250 characters)",
+    SUBMIT_BUTTON: "Submit",
+    SUBMITTING_BUTTON: "Submitting...",
+  },
+
+  MADURAI: {
+    TITLE: "Head Office",
+    LOCATION_TITLE: "Madurai",
+    ADDRESS: `15/1, Jawahar Road, Chokkikulam,\nMadurai - 625 002.`,
+    EMAIL: "enquiries@vadamalayan.org",
+    PHONE: "0452 - 3545400, 2545400",
+    CLAIM_INFO: "For Any Queries regarding Medi-claim:",
+    CLAIM_PHONE: "0452 - 3545424, 2545424",
+  },
+
+  DINDIGUL: {
+    TITLE: "Vadamalayan Hospital (P) Ltd., Dindigul",
+    LOCATION_TITLE: "Dindigul",
+    ADDRESS: `#649/A2, Angu Nagar,\nChettinaickanpatti Village Road,\nDindigul - 624004`,
+    EMAIL: "info@vadamalayan.org",
+    PHONE: "0451 - 3561000 | 0451 - 2461000",
+    EMERGENCY: "Emergency: 0451 - 2444444",
+  },
+};

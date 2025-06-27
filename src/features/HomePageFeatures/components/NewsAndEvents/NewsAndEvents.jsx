@@ -26,42 +26,42 @@ const newsData = [
 
 const NewsAndEvents = () => {
   return (
-    <section className="w-full max-w-[1440px] mx-auto bg-white py-12 px-4 md:px-8 lg:px-16 relative">
-      <div className="bg-[#FCF6FF] rounded-xl">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 p-6 md:p-10">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-semibold text-black mb-2">
+    <section className=" section-offset w-full max-w-[1440px] mx-auto bg-white py-12 px-4 sm:px-8 lg:px-16 xl:px-20 font-poppins">
+      <div className="bg-tertiary-purple rounded-xl overflow-hidden">
+        <div className="flex flex-row items-start sm:items-center gap-4 sm:gap-6 p-6 sm:p-8 md:p-10 xl:p-12">
+          <div className="flex-1">
+            <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold text-black mb-2 break-words">
               {NEWSANDEVENTS.HEADING}
             </h2>
-            <p className="text-gray-600 text-sm md:text-base">
+            <p className="text-light-gray text-sm sm:text-base leading-relaxed break-words">
               {NEWSANDEVENTS.SUB_HEADING}
             </p>
           </div>
-          <div className="p-3 border border-[#8938AA] rounded-full">
-            <ArrowUpRight className="text-[#8938AA]" size={24} />
+          <div className="p-3 border border-secondary-purple rounded-full ml-auto">
+            <ArrowUpRight className="text-secondary-purple" size={24} />
           </div>
         </div>
-        <div className="p-4 md:p-6 lg:p-10">
+        <div className="p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12">
           <div className="flex flex-col lg:flex-row justify-between items-start gap-10">
             <div className="w-full lg:w-1/2">
-              <div className="rounded-[20px] bg-[#8938AA] p-6 md:p-10 shadow-xl">
+              <div className="rounded-[20px] bg-secondary-purple p-6 sm:p-8 md:p-10 shadow-xl">
                 <img
                   src={newsImg}
                   alt="Medical Event"
-                  className="rounded-[12px] border border-white w-full"
+                  className="rounded-[12px] border border-white w-full object-cover"
                 />
               </div>
             </div>
             <div className="w-full lg:w-1/2 flex flex-col gap-6 mt-6 lg:mt-0">
               {newsData.map((item, index) => (
                 <div key={index}>
-                  <h4 className="text-[#8938AA] font-semibold text-sm md:text-base mb-1">
+                  <h4 className="text-secondary-purple font-semibold text-sm sm:text-base mb-1">
                     {item.date}
                   </h4>
-                  <p className="text-black text-sm md:text-base leading-relaxed mb-2">
+                  <p className="text-black text-sm sm:text-base leading-relaxed mb-2 break-words">
                     {item.title}
                   </p>
-                  <div className="border-b border-[#8938AA]" />
+                  <div className="border-b border-secondary-purple" />
                 </div>
               ))}
             </div>
