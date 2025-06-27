@@ -8,6 +8,8 @@ import SignupForm from "@src/features/AuthFeatures/SignUp-Form/SignupForm";
 import Loginform from "@src/features/AuthFeatures/LoginForm/Loginform";
 import DepartmentSection from "@src/features/HomePageFeatures/components/Accordion/DepartmentSection";
 import DepartmentDetails from "@src/features/HomePageFeatures/components/Accordion/DepartmentDetails";
+import OurServices from "@src/features/HomePageFeatures/components/ourservices/OurServices";
+import Readmore_Ourservices from "@src/features/HomePageFeatures/components/ourservices/Readmore_Ourservices";
 
 const AppRoutes = createBrowserRouter([
   {
@@ -21,6 +23,8 @@ const AppRoutes = createBrowserRouter([
       { path: "departments", element: <DepartmentSection /> },
       { path: "departments/:title", element: <DepartmentDetails /> },
       { path: "/doctor/:id", element: <AppointmentPage /> },
+      { path: "ourservices", element: <OurServices /> },
+      { path: "readmore/:serviceName", element: <Readmore_Ourservices /> },
     ],
   },
   {

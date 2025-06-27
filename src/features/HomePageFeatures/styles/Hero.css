@@ -47,8 +47,45 @@ css-b62m3t-container {
 .css-t3ipsp-control:hover {
   border: none;
 }
-.tw-select__input {
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
+.tw-select__input-container {
+  cursor: text !important;
+}
+@media (max-width: 639px) {
+  .card2-mobile {
+    top: 60%;
+    right: 5%;
+    padding: 0.5rem 0.75rem;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+  }
+  .card1-mobile {
+    top: 40%;
+    right: 1%;
+    padding: 0.5rem 0.75rem;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+  }
+  .card3-mobile {
+    top: 4%;
+    left: 0%;
+    z-index: -20;
+    padding: 0.5rem 0.75rem;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+  }
+}
+@media screen and (min-width: 1024px) and (max-width: 1170px) {
+  .card2-mobile {
+    top: 55%;
+  }
+}
+@media screen and (min-width: 660px) and (max-width: 1023px) {
+  .card3-mobile {
+    left: 10%;
+  }
+}
+@media (max-width: 450px) {
+  .card3-mobile {
+    top: -1%;
+  }
 }
