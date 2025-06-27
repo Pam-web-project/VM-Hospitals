@@ -28,15 +28,10 @@ const NewsAndEvents = () => {
   return (
     <section className=" section-offset w-full max-w-[1440px] mx-auto bg-white py-12 px-4 sm:px-8 lg:px-16 xl:px-20 font-poppins">
       <div className="bg-tertiary-purple rounded-xl overflow-hidden">
-        <div className="flex flex-row items-start sm:items-center gap-4 sm:gap-6 p-6 sm:p-8 md:p-10 xl:p-12">
-          <div className="flex-1">
-            <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold text-black mb-2 break-words">
-              {NEWSANDEVENTS.HEADING}
-            </h2>
-            <p className="text-light-gray text-sm sm:text-base leading-relaxed break-words">
-              {NEWSANDEVENTS.SUB_HEADING}
-            </p>
-          </div>
+        <div className="flex flex-row items-start sm:items-center gap-4 sm:gap-6 p-6 sm:p-8 md:p-10 xl:p-8">
+          <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold text-black  break-words">
+            {NEWSANDEVENTS.HEADING}
+          </h2>
           <div className="p-3 border border-secondary-purple rounded-full ml-auto">
             <ArrowUpRight className="text-secondary-purple" size={24} />
           </div>

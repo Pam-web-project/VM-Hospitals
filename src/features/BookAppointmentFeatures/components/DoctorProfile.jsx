@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { BiCalendarCheck } from "react-icons/bi";
 import { FaUser, FaFacebookMessenger } from "react-icons/fa";
-import { DOCTOR_PROFILE ,EMPTY_MESSAGE} from "@src/features/BookAppointmentFeatures/constants/constants";
+import {
+  DOCTOR_PROFILE,
+  EMPTY_MESSAGE,
+} from "@src/features/BookAppointmentFeatures/constants/constants";
 import { useNavigate } from "react-router-dom";
 import { useDoctorList } from "@src/context/DoctorListContext";
 

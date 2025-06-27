@@ -9,7 +9,7 @@ const MainLayout = () => {
       <nav>
         <Navbar />
       </nav>
-      <main className="pt-[64px] md:pt-[100px]">
+      <main className="min-h-screen pt-[80px]  md:pt-[90px]">
         <Outlet />
       </main>
       <footer>
