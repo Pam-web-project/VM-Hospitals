@@ -20,7 +20,7 @@ const BookingSummaryDetails = () => {
     <div>
       <div className="flex justify-center items-center min-h-[30vh] px-6 sm:px-6 md:px-10 lg:px-20 xl:px-24 ">
         <div className="text-center max-w-[1440px] mx-auto w-full">
-          <h2 className="font-poppins font-semibold text-[22px] sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[42px]">
+          <h2 className="font-poppins font-semibold text-[22px] sm:text-3xl md:text-4xl lg:text-[34px] xl:text-[37px]">
             {BOOKING_SUMMARY_CONSTANTS.HEADING_TITLE}
           </h2>
           <p className="text-gray-500 font-poppins text-sm sm:text-base md:text-lg mt-2">
@@ -31,7 +31,7 @@ const BookingSummaryDetails = () => {
 
       <div className=" flex flex-col sm:flex-row gap-10 md:flex-row justify-center w-[100%]  md:gap-12 lg:gap-16 xl:gap-18 px-4 sm:px-6  max-[640px]:items-center ">
         <div className="bg-light-light-purple shadow-[0_0_10px_rgba(142,68,173,0.45)] rounded-md w-[70%] sm:w-[45%] md:w-[40%]  lg:w-[35%] xl:w-[35%] flex justify-center p-3 sm:p-4 lg:p-4 xl:p-8 source-sans h-auto lg:h-auto xl:h-auto">
-          <div className="flex flex-col gap-8 h-auto w-[60%] sm:my-4 sm:w-[70%] md:w-[75%]  md:h-auto lg:w-[70%]">
+          <div className="flex flex-col gap-7 h-auto w-[60%] sm:my-4 sm:w-[70%] md:w-[75%]  md:h-auto lg:w-[70%]">
             <div className="flex flex-col items-center gap-3 md:gap-7 xl:gap-6 sm:gap-5">
               <img
                 src={selectedDoctor.image || Doc}
@@ -47,7 +47,7 @@ const BookingSummaryDetails = () => {
               {[CalenderIcon, PhnIcon, ChatIcon].map((icon, i) => (
                 <div
                   key={i}
-                  className="bg-light-dark-purple flex justify-center items-center rounded-md w-12 h-12 sm:w-12 sm:h-10 xl:w-20 xl:h-16 md:w-16 md:h-11"
+                  className="bg-light-dark-purple flex justify-center items-center rounded-md w-12 h-12 sm:w-12 sm:h-10 xl:w-20 xl:h-16 md:w-16 md:h-11 hover:shadow-[0_2px_8px_#6C4AB6] transition duration-600 transform hover:scale-103 cursor-pointer"
                 >
                   <img
                     src={icon}
@@ -59,7 +59,7 @@ const BookingSummaryDetails = () => {
             </div>
 
             <div className="text-center">
-              <h2 className="font-poppins font-semibold text-sm sm:text-[17px] md:text-[20px] lg:text-2xl xl:text-[32px] text-black ">
+              <h2 className="font-poppins font-semibold text-sm sm:text-[17px] md:text-[20px] lg:text-2xl xl:text-[30px] text-black ">
                 {selectedDoctor.bookingPrice}
               </h2>
               <p className="text-medium-gray font-semibold mt-2 text-sm sm:text-[12px] md:text-[12px] lg:text-[16px] xl:text-[20px] font-poppins">
@@ -67,7 +67,7 @@ const BookingSummaryDetails = () => {
               </p>
             </div>
 
-            <button className="bg-secondary-purple hover:shadow-[0_4px_12px_#6C4AB6] w-full h-9 sm:h-10  text-white text-xs sm:text-[14px] md:text-[13px] lg:text-[17px] xl:text-[18px] font-medium rounded-sm transition duration-300 transform hover:scale-105 cursor-pointer">
+            <button className="bg-secondary-purple hover:shadow-[0_0px_6px_#6C4AB6] w-full h-9 sm:h-10  text-white text-xs sm:text-[14px] md:text-[13px] lg:text-[17px] xl:text-[18px] font-medium rounded-sm transition duration-500 transform hover:scale-103 cursor-pointer">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_CARD.APPOINMENT}
             </button>
 
@@ -130,12 +130,12 @@ const BookingSummaryDetails = () => {
           </div>
         </div>
 
-        <div className="w-[70%] sm:w-[42%] md:w-[45%] xl:w-[50%] h-auto flex flex-col gap-4 source-sans md:gap-4 lg:gap-3 xl:gap-8">
+        <div className="w-[70%] sm:w-[42%] md:w-[45%] xl:w-[50%] h-auto flex flex-col gap-4 source-sans md:gap-4 lg:gap-5 xl:gap-8">
           <div>
-            <h2 className="font-semibold text-[24px] sm:text-[26px] md:text-[28px] lg:text-[36px] xl:text-[50px] text-black">
+            <h2 className="font-semibold text-[24px] sm:text-[26px] md:text-[28px] lg:text-[36px] xl:text-[40px] text-black">
               {selectedDoctor.name}
             </h2>
-            <p className="text-medium-gray text-base sm:text-[14px] md:text-[18px] lg:text-[20px] xl:text-[26px] font-semibold">
+            <p className="text-medium-gray text-base sm:text-[14px] md:text-[16px] lg:text-[18px] xl:text-[20px] font-semibold">
               {selectedDoctor.sub_title}
             </p>
           </div>
@@ -144,10 +144,10 @@ const BookingSummaryDetails = () => {
             <div className="flex justify-start gap-1">
               <img
                 src={LocationIcon}
-                className=" w-5 h-5 mt-2 sm:w-5 sm:mt-1 md:w-6 sm:h-5 md:h-6 lg:w-8 lg:h-7 lg:mt-1 xl:w-10 xl:h-9 xl:mt-1"
+                className=" w-5 h-5 mt-2 sm:w-5 sm:mt-1 md:w-6 sm:h-5 md:h-6 lg:w-8 lg:h-7 lg:mt-1 xl:w-7 xl:h-7 xl:mt-2"
                 alt="location"
               />
-              <span className="text-black text-lg sm:text-[16px] md:text-[18px] lg:text-[24px] xl:text-[30px] font-semibold">
+              <span className="text-black text-lg sm:text-[16px] md:text-[18px] lg:text-[22px] xl:text-[26px] font-semibold">
                 {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.HOSPITAL_NAME}
               </span>
             </div>
@@ -159,11 +159,11 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-lg sm:text-base md:text-lg lg:text-2xl xl:text-3xl text-black font-semibold md:pb-2 ">
+            <h3 className="text-lg sm:text-base md:text-lg lg:text-2xl xl:text-[26px] text-black font-semibold md:pb-2 ">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.SPECIALIST}
             </h3>
 
-            <div className="flex justify-between gap-2 md:mt-2 mt-2">
+            <div className="flex gap-4 md:mt-2 mt-2">
               {selectedDoctor.specialities?.map((item) => (
                 <div
                   key={item}
@@ -178,10 +178,10 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-lg sm:text-base md:text-lg lg:text-2xl xl:text-3xl text-black font-semibold md:pb-2">
+            <h3 className="text-lg sm:text-base md:text-lg lg:text-2xl xl:text-[26px] text-black font-semibold md:pb-2">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.ISSUES}
             </h3>
-            <div className="flex justify-between gap-2 md:mt-2 mt-2">
+            <div className="flex  gap-4 md:mt-2 mt-2">
               {selectedDoctor.issues?.map((item) => (
                 <div
                   key={item}
@@ -196,7 +196,7 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-lg sm:text-[17px] md:text-[18px] lg:text-[25px] xl:text-3xl text-black font-semibold pb-2">
+            <h3 className="text-lg sm:text-[17px] md:text-[18px] lg:text-2xl xl:text-[26px] text-black font-semibold pb-2">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.QUALIFICATION}
             </h3>
             <p className="text-sm sm:text-sm md:text-[14px] md:mt-0 lg:text-[17px] xl:text-[20px] text-medium-gray mt-2 font-semibold">
@@ -208,7 +208,7 @@ const BookingSummaryDetails = () => {
           </div>
 
           <div>
-            <h3 className="text-lg sm:text-[17px] md:text-[18px]  lg:text-[25px] xl:text-3xl text-black font-semibold pb-2">
+            <h3 className="text-lg sm:text-[17px] md:text-[18px]  lg:text-2xl xl:text-[26px] text-black font-semibold pb-2">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.EXPERIENCE}
             </h3>
             <p className="text-sm sm:text-sm md:text-[14px] md:mt-0 lg:text-[17px] xl:text-[20px] text-medium-gray mt-2 font-semibold">
