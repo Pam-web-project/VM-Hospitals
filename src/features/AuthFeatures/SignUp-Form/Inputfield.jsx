@@ -15,7 +15,7 @@ const FormInput = ({
 
       <div
         className={`flex items-center h-10 rounded bg-light-light-purple overflow-hidden border ${
-          touched && error ? "border-danger" : "border-secondary-purple"
+          touched && error ? "border-error-red" : "border-secondary-purple"
         }`}
       >
         <input
@@ -33,7 +33,7 @@ const FormInput = ({
         {touched && error ? (
           <span className="text-red-500">{error}</span>
         ) : (
-          <span className="invisible">placeholder</span>
+          <span className="invisible"></span>
         )}
       </div>
     </div>

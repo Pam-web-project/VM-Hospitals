@@ -54,7 +54,10 @@ const ContactUs = () => {
       message: "",
     },
     validationSchema: Yup.object({
-      name: Yup.string().trim().required("Name is required"),
+      name: Yup.string()
+      .trim()
+      .matches(/^[A-Za-z\s]+$/, "Only alphabets are allowed")
+      .required("Name is required"),
       email: Yup.string()
         .trim()
         .email("Invalid email")

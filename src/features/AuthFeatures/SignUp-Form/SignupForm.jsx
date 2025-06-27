@@ -14,7 +14,7 @@ const SignupForm = () => {
     label: country.name,
     value: country.name,
   }));
-
+  
   const formik = useFormik({
     initialValues: {
       hospitalLocation: "",
@@ -275,7 +275,7 @@ const SignupForm = () => {
           checked={formik.values.confirmation}
           onChange={formik.handleChange}
         />
-        <label htmlFor="checkBox">{CONSTANT_SIGNUP.CONFIRMATION}</label>
+        <label htmlFor="checkBox" className="text-sm">{CONSTANT_SIGNUP.CONFIRMATION}</label>
       </div>
       {formik.touched.confirmation && formik.errors.confirmation && (
         <div className="text-red-500 text-md mt-1 ml-4">

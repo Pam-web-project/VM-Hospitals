@@ -13,7 +13,6 @@ const FormSelect = ({
   error,
   touched,
   placeholder,
-  itemsAlign = "left",
   showSearchIcon = false,
 }) => {
   const [query, setQuery] = useState("");

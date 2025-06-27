@@ -34,7 +34,9 @@ const validationSchema = Yup.object({
 
   idProof: Yup.string().required(ERROR_MESSAGES.ID_PROOF_VALIDATION),
 
-  idNo: Yup.string().required(ERROR_MESSAGES.ID_NUMBER_VALIDATION),
+  idNo: Yup.string().required(ERROR_MESSAGES.ID_NUMBER_VALIDATION)
+  .max(20,'Minimum 20 Characters'),
+
 
   pincode: Yup.string()
     .matches(pincodeExp, ERROR_MESSAGES.PINCODE_REGEX_VALIDATION)
