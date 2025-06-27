@@ -1,10 +1,10 @@
 import personSyringeWhite from "@src/assets/svg/person-syringe-white.svg";
-import Anesthesiology from '@src/assets/png/Anesthesiology.png'
-import Diabetology from '@src/assets/png/Diabetology.png'
-import Cardiology from '@src/assets/png/Cardiology.png'
-import Dentistry from '@src/assets/png/Dentistry.png'
-import Orthopedics from '@src/assets/png/Orthopedics.png'
-import Neurology from '@src/assets/png/Neurology.png'
+import Anesthesiology from '@src/assets/svg/Anesthesiology.svg'
+import Diabetology from '@src/assets/svg/Diabetology.svg'
+import Cardiology from '@src/assets/svg/Cardiology.svg'
+import Dentistry from '@src/assets/svg/Dentistry.svg'
+import Orthopedics from '@src/assets/svg/Orthopedics.svg'
+import Neurology from '@src/assets/svg/Neurology.svg'
 
 const DEPARTMENTS = [
     {

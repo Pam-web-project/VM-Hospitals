@@ -11,11 +11,11 @@ function DepartmentSection() {
                 {DEPARTMENTS.map((dept) => {
                     return (
                         <div key={dept.id} className="card bg-base-100 w-full mx-auto border border-[var(--color-departments-card-hover)]">
-                            <figure className="px-6 pt-8">
+                            <figure className="px-6 pt-8 invert">
                                 <img
                                     src={dept.icons}
                                     alt="Department Icon"
-                                    className="w-full max-h-60 object-contain rounded-xl bg-gradient-to-br from-[var(--color-primary-purple)] to-[var(--color-medium-light-purple)] p-10"
+                                    className="w-full max-h-60 object-contain rounded-xl bg-gradient-to-br from-[var(--color-primary-purple-invert)] to-[var(--color-medium-light-purple-invert)] p-10"
                                 />
                             </figure>
                             <div className="card-body items-center text-center gap-5">
