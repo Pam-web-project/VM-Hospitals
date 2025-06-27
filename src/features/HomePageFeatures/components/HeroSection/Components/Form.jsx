@@ -75,7 +75,7 @@ const Form = () => {
 
       if (match) {
         setSelectedDoctor(match);
-        navigate('/bookingappointment', { state: { id: match.id } });
+        navigate("/bookingappointment", { state: { id: match.id } });
       } else {
         if (modalRef.current) {
           modalRef.current.showModal();
@@ -210,14 +210,14 @@ const Form = () => {
               checked={showAvailableOnly}
               onChange={(e) => setShowAvailableOnly(e.target.checked)}
             />
-            <div className="relative w-11 h-6 bg-gray-200 rounded-full peer-checked:bg-[#812DA4] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full" />
+            <div className="relative w-11 h-6 bg-gray-200 rounded-full peer-checked:bg-[#812DA4] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full cursor-pointer" />
           </label>
         </div>
 
         <div className="w-full md:w-auto md:ml-4">
           <button
             type="submit"
-            className="bg-[#812DA4] py-2 px-4 text-white rounded-2xl w-full inline-flex justify-center items-center gap-2 hover:scale-110 transition"
+            className="bg-[#812DA4] py-2 px-4 text-white rounded-2xl w-full inline-flex justify-center items-center gap-2 hover:scale-104 transition duration-600 ease-in-out cursor-pointer"
           >
             <img src={Search} className="w-4 h-4" alt="Search" />
             <span>{FORM_PAGE.SEARCH_TEXT}</span>

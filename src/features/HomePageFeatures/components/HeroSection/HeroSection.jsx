@@ -12,7 +12,7 @@ function HeroSection() {
   const [showVideo, setShowVideo] = useState(false);
 
   return (
-    <div id="home" className="section-offset">
+    <div id="home" className="section-offset md:pt-[20px] mt-4">
       <div className="flex justify-center">
         <div className="max-w-[1440px] w-[85vw] mb-25">
           <div className="flex flex-col gap-5 lg:flex-row w-full">
@@ -31,7 +31,7 @@ function HeroSection() {
 
                 <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6 mb-6">
                   <button
-                    className="text-white px-6 py-3 sm:px-4 sm:py-2 lg:px-6 lg:py-3 bg-[#812da4] shadow-xl/50 shadow-purple-500/50 rounded-2xl cursor-pointer flex items-center gap-3 text-sm sm:text-base hover:scale-110 transition duration-600 ease-in-out"
+                    className="text-white px-6 py-3 sm:px-4 sm:py-2 lg:px-6 lg:py-3 bg-[#812da4] shadow-xl/50 shadow-purple-500/50 rounded-2xl cursor-pointer flex items-center gap-3 text-sm sm:text-base hover:scale-104 transition duration-600 ease-in-out"
                     onClick={() => navigate("/bookingappointment")}
                   >
                     {HERO_PAGE.BOOKING_BUTTON}
@@ -44,7 +44,7 @@ function HeroSection() {
                     <img
                       src={Frame}
                       alt="Frame"
-                      className="h-12 w-12 sm:h-14 sm:w-14"
+                      className="h-12 w-12 sm:h-14 sm:w-14 hover:scale-104 transition duration-600 ease-in-out"
                     />
                     <p className="text-sm sm:text-md font-medium">
                       {HERO_PAGE.VIDEOS}
@@ -75,7 +75,7 @@ function HeroSection() {
               <Form />
             </div>
 
-            <div className="hidden lg:flex w-full lg:w-[40%] justify-center items-center hover:scale-110 transition duration-600 ease-in-out">
+            <div className="hidden lg:flex w-full lg:w-[40%] justify-center items-center hover:scale-107 transition duration-600 ease-in-out">
               <ImageComponent
                 alt="Hospital"
                 className="w-full max-w-full h-auto object-contain"
