@@ -47,7 +47,7 @@ const services = [
   {
     id: 6,
     img: slide2,
-    head: "Emergency Care",
+    head: "Emergency",
     desc: "Immediate life-saving care for trauma, cardiac arrest, poisoning, and other emergencies.",
   },
   {
@@ -59,7 +59,7 @@ const services = [
   {
     id: 8,
     img: slide4,
-    head: "Home Healthcare",
+    head: "Healthcare",
     desc: "Personalized nursing, therapy, and vitals monitoring for patients from the comfort of home.",
   },
 ];

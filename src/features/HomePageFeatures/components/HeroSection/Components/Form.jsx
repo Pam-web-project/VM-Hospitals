@@ -48,6 +48,10 @@ const Form = () => {
   const navigate = useNavigate();
   const [showAvailableOnly, setShowAvailableOnly] = useState(false);
   const { allDoctors, setSelectedDoctor } = useDoctorList();
+  const resetBothFields = () => {
+    formik.setFieldValue("doctor", "");
+    formik.setFieldValue("speciality", "");
+  };
   const formik = useFormik({
     initialValues: {
       doctor: "",
@@ -135,7 +139,10 @@ const Form = () => {
         onSubmit={formik.handleSubmit}
         className="flex flex-col gap-4 md:flex-row md:items-start md:justify-center"
       >
-        <div className="flex flex-col w-full md:w-1/4">
+        <div
+          onDoubleClick={resetBothFields}
+          className="flex flex-col w-full md:w-1/4"
+        >
           <AsyncSelect
             key={formik.values.speciality}
             classNamePrefix="tw-select"
@@ -164,7 +171,10 @@ const Form = () => {
           )}
         </div>
 
-        <div className="flex flex-col w-full md:w-1/4">
+        <div
+          onDoubleClick={resetBothFields}
+          className="flex flex-col w-full md:w-1/4"
+        >
           <AsyncSelect
             key={formik.values.doctor}
             classNamePrefix="tw-select"
