@@ -12,28 +12,16 @@ const DoctorProfile = () => {
   const navigate = useNavigate();
   const { selectedDoctor } = useDoctorList();
 
-  const [showMessageBox, setShowMessageBox] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-
-  const [showCalendar, setShowCalendar] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState("");
+  const [activePopup, setActivePopup] = useState(null);
 
   if (!selectedDoctor) return null;
 
   const doctor = selectedDoctor;
-
-  const handleSendMessage = () => {
-    if (!message.trim()) {
-      setError(EMPTY_MESSAGE.EMPTY_MESSAGE_FOUND);
-      return;
-    }
-    alert(EMPTY_MESSAGE.MESSAGE_SENT);
-    setMessage("");
-    setShowMessageBox(false);
-    setError("");
-  };
+  const MAX_MESSAGE_LENGTH = 250;
 
   const availableTimes = [
     "09:00 AM",
@@ -46,10 +34,26 @@ const DoctorProfile = () => {
     "05:00 PM",
   ];
 
+  const handleSendMessage = () => {
+    if (!message.trim()) {
+      setError(EMPTY_MESSAGE.EMPTY_MESSAGE_FOUND);
+      return;
+    }
+    if (message.length > MAX_MESSAGE_LENGTH) {
+      setError(`Message must be under ${MAX_MESSAGE_LENGTH} characters.`);
+      return;
+    }
+
+    alert(EMPTY_MESSAGE.MESSAGE_SENT);
+    setMessage("");
+    setActivePopup(null);
+    setError("");
+  };
+
   const handleDateTimeSelect = (date, time) => {
     setSelectedDate(date);
     setSelectedTime(time);
-    setShowCalendar(false);
+    setActivePopup(null);
   };
 
   return (
@@ -62,7 +66,7 @@ const DoctorProfile = () => {
             className="w-[40%] sm:w-[50%] aspect-square rounded-full object-cover object-top"
           />
           <div>
-            <h2 className="text-[18px] font-semibold font-poppins leading-none">
+            <h2 className="text-[18px] font-semibold font-poppins">
               {doctor.name}
             </h2>
             <p className="mt-1 text-[15px] font-normal font-poppins text-transparent-purple">
@@ -73,23 +77,31 @@ const DoctorProfile = () => {
               <BiCalendarCheck
                 size={24}
                 className="cursor-pointer hover:text-lightest-purple"
-                onClick={() => setShowCalendar((prev) => !prev)}
+                onClick={() =>
+                  setActivePopup((prev) =>
+                    prev === "calendar" ? null : "calendar"
+                  )
+                }
               />
+
               <FaUser
                 size={18}
                 className="cursor-pointer hover:text-lightest-purple"
                 onClick={() => navigate(`/bookingsummary/${doctor.id}`)}
               />
+
               <FaFacebookMessenger
                 size={18}
                 className="cursor-pointer hover:text-lightest-purple"
                 onClick={() => {
-                  setShowMessageBox((prev) => !prev);
+                  setActivePopup((prev) =>
+                    prev === "message" ? null : "message"
+                  );
                   setError("");
                 }}
               />
 
-              {showCalendar && (
+              {activePopup === "calendar" && (
                 <div className="absolute top-8 left-0 mt-2 bg-white text-black p-4 rounded shadow-md z-10 w-[320px]">
                   <p className="text-sm font-semibold mb-2">
                     {DOCTOR_PROFILE.SELECT_DATE}
@@ -115,6 +127,7 @@ const DoctorProfile = () => {
                         );
                       })}
                     </div>
+
                     <div className="flex flex-col gap-1">
                       {availableTimes.map((time, idx) => (
                         <button
@@ -143,17 +156,21 @@ const DoctorProfile = () => {
               </p>
             )}
 
-            {showMessageBox && (
+            {activePopup === "message" && (
               <div className="mt-2 p-3 bg-white text-black rounded shadow-md w-[240px]">
                 <textarea
                   className="w-full h-[60px] p-2 border rounded text-sm resize-none"
                   placeholder="Type your message..."
                   value={message}
+                  maxLength={MAX_MESSAGE_LENGTH}
                   onChange={(e) => {
                     setMessage(e.target.value);
                     if (e.target.value.trim()) setError("");
                   }}
                 />
+                <div className="text-right text-xs text-gray-500">
+                  {message.length}/{MAX_MESSAGE_LENGTH}
+                </div>
                 {error && <p className="text-red-600 text-xs mt-1">{error}</p>}
                 <div className="flex justify-end mt-2">
                   <button
@@ -165,6 +182,7 @@ const DoctorProfile = () => {
                 </div>
               </div>
             )}
+
             <p className="mt-3 text-[15px] font-semibold font-poppins text-white">
               {doctor.reviews} {DOCTOR_PROFILE.REVIEW}
             </p>
@@ -177,15 +195,13 @@ const DoctorProfile = () => {
             <button
               onClick={() => navigate(`/bookingsummary/${doctor.id}`)}
               className="w-[120px] h-[40px] rounded border border-white bg-secondary-purple text-white font-semibold text-[15px] font-poppins flex items-center justify-center gap-2 cursor-pointer 
-                transition-all duration-400
-                sm:absolute sm:top-0 sm:right-0
-                mt-4 sm:mt-0
-                mx-auto sm:mx-0
-                hover:scale-103"
+                transition-all duration-400 sm:absolute sm:top-0 sm:right-0 mt-4 sm:mt-0 mx-auto sm:mx-0 hover:scale-103"
             >
               {DOCTOR_PROFILE.VIEWPROFILE}
             </button>
+
             <div className="h-[40px]" />
+
             <div className="w-full flex flex-col gap-1">
               <p className="text-[13px] font-semibold text-lightest-purple font-poppins">
                 {DOCTOR_PROFILE.DEGREE}
@@ -194,6 +210,7 @@ const DoctorProfile = () => {
                 {doctor.qualification}
               </p>
             </div>
+
             <div className="w-full flex flex-col gap-1">
               <p className="text-[13px] font-semibold text-lightest-purple font-poppins">
                 {DOCTOR_PROFILE.SPECIALITY}
@@ -202,6 +219,7 @@ const DoctorProfile = () => {
                 {doctor.title}
               </p>
             </div>
+
             <div className="w-full flex flex-col gap-1">
               <p className="text-[13px] font-semibold text-lightest-purple font-poppins">
                 {DOCTOR_PROFILE.CHAMBER}
