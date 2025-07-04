@@ -1,6 +1,6 @@
 import React from "react";
 import "@src/pages/ErrorPage/ErrorPage.css";
-import { ERROR_PAGE } from "@src/features/HomePageFeatures/Constants/constants";
+import { ERROR_PAGE } from "@src/features/HomePageFeatures/constants/constants";
 
 const ErrorPage = () => {
   return (
