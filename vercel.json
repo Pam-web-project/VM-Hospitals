@@ -1,8 +1,14 @@
 {
-  "build": {
-    "env": {
-      "NODE_OPTIONS": "--max-old-space-size=2048"
+  "builds": [
+    {
+      "src": "vite.config.js",
+      "use": "@vercel/static-build"
     }
-  },
-  "output": "static"
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
 }
