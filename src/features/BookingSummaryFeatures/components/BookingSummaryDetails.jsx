@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect } from "react";
+import "@src/features/BookingSummaryFeatures/styles/styles.css";
 import Doc from "@src/assets/svg/Doc.svg";
 import CalenderIcon from "@src/assets/svg/calender.svg";
 import ChatIcon from "@src/assets/svg/chat.svg";
@@ -16,14 +17,18 @@ const BookingSummaryDetails = () => {
   const selectedDoctor = doctors.find((doc) => doc.id.toString() === id);
   const subtitle =
     "of " + selectedDoctor.sub_title.split(" ").slice(2).join(" ");
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
   return (
     <div>
       <div className="flex justify-center items-center min-h-[30vh] px-6 sm:px-6 md:px-10 lg:px-20 xl:px-24 ">
         <div className="text-center max-w-[1440px] mx-auto w-full">
-          <h2 className="font-poppins font-semibold text-[22px] sm:text-3xl md:text-4xl lg:text-[34px] xl:text-[37px]">
+          <h2 className="font-poppins font-semibold text-[22px] sm:text-3xl md:text-[34px] lg:text-[34px] xl:text-[37px]">
             {BOOKING_SUMMARY_CONSTANTS.HEADING_TITLE}
           </h2>
-          <p className="text-gray-500 font-poppins text-sm sm:text-base md:text-lg mt-2">
+          <p className="text-medium-gray font-poppins text-sm sm:text-base md:text-lg mt-2">
             {BOOKING_SUMMARY_CONSTANTS.HEADING_DETAILS}
           </p>
         </div>
@@ -71,10 +76,10 @@ const BookingSummaryDetails = () => {
             </button>
 
             <div className="flex flex-wrap justify-center gap-4 sm:gap-5 md:gap-5 lg:gap-5">
-              <div className="flex justify-around gap-1 sm:gap-3 md:gap-3 lg:gap-4 xl:gap-5">
+              <div className="flex justify-between gap-1 sm:gap-3 md:gap-3 lg:gap-4 xl:gap-5">
                 <div
-                  className="flex items-center gap-1 sm:gap-1 md:gap-1 border border-purple px-4 py-2 rounded-md 
-               text-[6px] sm:text-[9px] text-secondary-purple font-semibold 
+                  className="friendly flex items-center gap-1 sm:gap-1 md:gap-1 border border-purple px-4 py-2 rounded
+               text-[9px] sm:text-[9px] text-secondary-purple font-semibold 
                min-w-[30px]  sm:w-[37%] sm:px-2 md:w-[40%] md:text-sm
                lg:w-[40%] lg:gap-1.5 lg:text-sm
                xl:w-[43%]  xl:text-base xl:gap-2  justify-center"
@@ -88,8 +93,8 @@ const BookingSummaryDetails = () => {
                 </div>
 
                 <div
-                  className="flex items-center gap-1 sm:gap-1 md:gap-1 border border-purple px-4 py-2 rounded-md 
-                    text-[6px] sm:text-[9px] text-secondary-purple font-semibold 
+                  className="listener flex items-center gap-1 sm:gap-1 md:gap-1 border border-purple px-4 py-2 rounded
+                    text-[9px] sm:text-[9px] text-secondary-purple font-semibold 
                     min-w-[40px] 
                     sm:w-[53%] md:w-[60%] md:text-sm
                     lg:w-[60%] lg:gap-1.5 lg:text-sm
@@ -106,9 +111,9 @@ const BookingSummaryDetails = () => {
 
               <div className="flex justify-center">
                 <div
-                  className="flex items-center gap-1 md:gap-1 border border-purple 
-                 px-4 py-2 rounded-md 
-                 text-[6px] sm:text-[9px] 
+                  className="patient flex items-center gap-1 md:gap-1 border border-purple 
+                 px-4 py-2 rounded
+                 text-[9px] sm:text-[9px] 
                  sm:w-[80px] 
                  min-w-[50px] 
                  md:text-sm
@@ -162,11 +167,11 @@ const BookingSummaryDetails = () => {
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.SPECIALIST}
             </h3>
 
-            <div className="flex gap-4 md:mt-2 mt-2">
+            <div className="specialist flex gap-4 md:mt-2 sm:mt-2 lg:mt-2 xl:mt-2">
               {selectedDoctor.specialities?.map((item) => (
                 <div
                   key={item}
-                  className="bg-light-light-purple border border-secondary-purple px-4 py-2.5 md:px-2 lg:px-4 xl:px-10 rounded-md"
+                  className="bg-light-light-purple border border-secondary-purple px-4 py-2.5 md:px-2 lg:px-4 xl:px-10 rounded"
                 >
                   <p className="text-secondary-purple font-semibold text-sm sm:text-[10px] md:text-[11px] lg:text-sm xl:text-base">
                     {item}
@@ -180,11 +185,11 @@ const BookingSummaryDetails = () => {
             <h3 className="text-lg sm:text-base md:text-lg lg:text-2xl xl:text-[26px] text-black font-semibold md:pb-2">
               {BOOKING_SUMMARY_CONSTANTS.DOCTOR_DETAILS.ISSUES}
             </h3>
-            <div className="flex  gap-4 md:mt-2 mt-2">
+            <div className="issues flex gap-4 md:mt-2 sm:mt-2 lg:mt-2 xl:mt-2">
               {selectedDoctor.issues?.map((item) => (
                 <div
                   key={item}
-                  className="bg-light-light-purple border border-secondary-purple px-4 py-2.5 md:px-2 lg:px-4 xl:px-10 rounded-md"
+                  className="bg-light-light-purple border border-secondary-purple px-3 py-2.5 md:px-2 lg:px-4 xl:px-10 rounded"
                 >
                   <p className="text-secondary-purple font-semibold text-sm sm:text-[10px] md:text-[11px] lg:text-sm xl:text-base">
                     {item}

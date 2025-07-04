@@ -49,11 +49,7 @@ const doctors = [
     behaviour: "Very friendly and patient with children",
     availability: "Mon-Fri, 9 AM - 1 PM",
     specialities: ["Pediatric Surgery", "Child Development", "Neonatal Care"],
-    issues: [
-      "Appendicitis in children",
-      "Congenital disorders",
-      "Pediatric trauma",
-    ],
+    issues: ["Appendicitis", "Congenital", "Trauma"],
     countryCode: "IN",
     stateCode: "KA",
     about:
