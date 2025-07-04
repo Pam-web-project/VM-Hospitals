@@ -1,9 +1,12 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import DEPARTMENTS from '@src/features/HomePageFeatures/constants/departments'
 import { useParams } from 'react-router-dom'
 
 function DepartmentDetails() {
     const { title } = useParams()
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, []);
     const department = DEPARTMENTS.find(dept => dept.title === String(title));
 
     return (
