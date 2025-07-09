@@ -1,7 +1,7 @@
 import React from "react";
 import Hospital_video from "@src/assets/videos/0_Medical_Hospital_1920x1080.mp4";
 import Button from "@src/components/common/Button";
-import { GIT } from "@src/features/HomePageFeatures/Constants/constants.js";
+import { GIT } from "@src/features/HomePageFeatures/constants/constants.js";
 import { useNavigate } from "react-router-dom";
 
 const GetInTouch = () => {

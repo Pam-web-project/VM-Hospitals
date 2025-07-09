@@ -5,7 +5,7 @@ import AsyncSelect from "react-select/async";
 import * as Yup from "yup";
 
 import Search from "@src/assets/pngs/Search.png";
-import { FORM_PAGE } from "@src/features/HomePageFeatures/Constants/constants";
+import { FORM_PAGE } from "@src/features/HomePageFeatures/constants/constants";
 import { useDoctorList } from "@src/context/DoctorListContext";
 import DoctorUnavailableModal from "@src/features/HomePageFeatures/components/HeroSection/Components/DoctorUnavailableModal";
 import { useRef } from "react";
