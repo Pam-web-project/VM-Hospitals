@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
-import newsImg from "@src/assets/png/eventImage.png";
+import newsImg from "@src/assets/pngs/eventImage.png";
 import { NEWSANDEVENTS } from "@src/features/HomePageFeatures/Constants/constants.js";
 
 const newsData = [

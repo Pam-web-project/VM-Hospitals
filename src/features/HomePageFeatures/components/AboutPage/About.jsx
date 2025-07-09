@@ -1,4 +1,4 @@
-import Image1 from "@src/assets/png/Image1.png";
+import Image1 from "@src/assets/pngs/Image1.png";
 import CompassionateApproach from "@src/features/HomePageFeatures/components/AboutPage/CompassionateApproach.jsx";
 import Button from "@src/features/HomePageFeatures/components/AboutPage/Button.jsx";
 import MedicalCare from "@src/features/HomePageFeatures/components/AboutPage/MedicalCare.jsx";

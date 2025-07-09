@@ -1,5 +1,5 @@
 import Frame from "@src/assets/svg/Frame.svg";
-import Vector from "@src/assets/png/Vector.png";
+import Vector from "@src/assets/pngs/Vector.png";
 import { HERO_PAGE } from "@src/features/HomePageFeatures/Constants/constants";
 import Form from "@src/features/HomePageFeatures/components/HeroSection/Components/Form";
 import "@src/features/HomePageFeatures/Styles/Hero.css";
