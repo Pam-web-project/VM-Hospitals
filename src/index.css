@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
+@import "flowbite/src/themes/default";
+
+@theme {
+  --font-poppins: Poppins, sans-serif;
+  --color-primary-purple: #812da4;
+  --color-secondary-purple: #8e44ad;
+  --color-tertiary-purple: #fcf6ff;
+  --color-error-purple: #f2e8f7;
+  --color-light-purple: #f3d6ff;
+  --color-purple: #8e44ad7a;
+  --color-accordion-border: #d3d3d3;
+  --color-accordion-tab-border: #dcdcdc;
+  --color-accordion-tab-hover: #d56bff42;
+  --color-button-hover: #734686;
+  --color-light-light-purple: #fdf7ff;
+  --color-border-gray: #bbbbbb;
+  --color-gray: #404040;
+  --color-light-gray: #808080;
+  --color-error-red: #ff0000;
+  --color-medium-gray: #6b7280;
+  --color-lightest-grey: #9ca3af;
+  --color-light-border-gray: #d1d5db;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-departments-card-hover: #bbbbbba2;
+  --color-dark-gray: #222222;
+  --color-light-black: #333333;
+  --color-transparent-purple: #f0cbffc9;
+  --color-lightest-purple: #f0cbff73;
+  --color-primary-gray: #f3f4f6;
+  --color-secondary-gray: #e5e7eb;
+  --color-medium-gray1: #979797;
+  --color-dark-gary: #6b6b6b;
+  --color-light-lavender-purple: #d7bde2;
+  --color-dark-purple: #4a235a;
+  --color-medium-purple: #a569bd;
+  --color-medium-light-purple: #c39bd3;
+  --color-royal-purple: #732d91;
+  --color-departments-sub-text: #878787;
+  --color-top-line: #87878789;
+  --color-dark-gray: #403e3e;
+  --color-medium-dark-gray: #525252;
+  --color-cool-toned-lavender-gray: #f0f0f8;
+  --color-light-gray: #dedede;
+  --color-dark-indigo: #252557;
+  --color-dark-red: #dc2626;
+  --color-primary-purple-invert: #7ed25b;
+  --color-medium-light-purple-invert: #3c642c;
+  --color-mail-blue: #0000ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.section-offset {
+  scroll-margin-top: 90px;
+}
+
+.source-sans {
+  font-family: "Source Sans Pro", sans-serif;
+}

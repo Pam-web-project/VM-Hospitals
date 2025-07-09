@@ -1,0 +1,85 @@
+.orbit-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+@media (min-width: 640px) {
+  .orbit-container {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .orbit-container {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+.orbit-spin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation: orbit 10s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-dot {
+  background-color: var(--tw-bg-opacity, 1);
+  background-color: #8e44ad;
+  border-radius: 9999px;
+  position: absolute;
+  width: 8px;
+  height: 8px;
+}
+
+@media (min-width: 640px) {
+  .orbit-dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .orbit-dot {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.dot-top {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dot-right {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.dot-bottom {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dot-left {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
