@@ -2,7 +2,7 @@ import Frame from "@src/assets/svg/Frame.svg";
 import Vector from "@src/assets/pngs/Vector.png";
 import { HERO_PAGE } from "@src/features/HomePageFeatures/constants/constants";
 import Form from "@src/features/HomePageFeatures/components/HeroSection/Components/Form";
-import "@src/features/HomePageFeatures/Styles/Hero.css";
+import "@src/features/HomePageFeatures/styles/Hero.css";
 import ImageComponent from "@src/features/HomePageFeatures/components/HeroSection/Components/ImageComponent";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
