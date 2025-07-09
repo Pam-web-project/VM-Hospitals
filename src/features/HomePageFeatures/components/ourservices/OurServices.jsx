@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import slide1 from "@src/assets/png/slider1.png";
+import slide1 from "@src/assets/pngs/slider1.png";
 import slide2 from "@src/assets/jpg/slide2.jpg";
 import slide3 from "@src/assets/jpg/slide3.jpg";
 import slide4 from "@src/assets/jpg/slide4.jpg";

@@ -1,5 +1,5 @@
 import React from "react";
-import Image1 from "@src/assets/png/Doctor.png";
+import Image1 from "@src/assets/pngs/Doctor.png";
 import Card from "@src/features/HomePageFeatures/components/HeroSection/Components/Card";
 import Card2 from "@src/features/HomePageFeatures/components/HeroSection/Components/Card2";
 import Card3 from "@src/features/HomePageFeatures/components/HeroSection/Components/Card3";
