@@ -3,7 +3,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { Mail, Phone, MapPin, PhoneCall } from "lucide-react";
 import doctorImg from "@src/assets/jpg/doctorBanner.jpg";
-import { CONTACT_PAGE_CONTENT as TEXT } from "@src/features/HomePageFeatures/Constants/constants";
+import { CONTACT_PAGE_CONTENT as TEXT } from "@src/features/HomePageFeatures/constants/constants";
 import Button from "@src/components/common/Button";
 import PhoneInputWithCountryDropdown from "@src/components/common/PhoneInputWithCountryCode";
 
