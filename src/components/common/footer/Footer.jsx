@@ -50,7 +50,7 @@ function Footer() {
   };
 
   return (
-    <div id="career" className="section-offset">
+    <div>
       <div className="relative max-[w-1440px] w-full mx-auto overflow-hidden px-4 py-6 sm:px-8 lg:px-16 h-[800px] md:h-110 lg:h-110 xl:h-718.47px ">
         <div className="hidden sm:block absolute -left-[600px] -top-[120px] w-[1100px] h-[750px] xl:-left-[600px] xl:-top-[90px] xl:w-[1120px] xl:h-[690px] lg:-left-[400px] lg:-top-[100px] lg:w-[900px] lg:h-[700px] md:-left-[190px] md:-top-[80px] md:w-[640px] md:h-[660px] rounded-full border-[1.11px] border-primary-purple" />
 

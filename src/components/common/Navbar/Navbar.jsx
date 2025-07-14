@@ -10,9 +10,9 @@ import Button from "@src/components/common/Button";
 
 const Navbar = () => {
   const [activeItem, setActiveItem] = useState(null);
-  const [highlightLeft, setHighlightLeft] = useState(0);
+  const [highlightStyle, setHighlightStyle] = useState({ left: 0, width: 0 });
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
   const itemRefs = useRef({});
   const sectionRefs = useRef({});
@@ -35,15 +35,6 @@ const Navbar = () => {
       if (el) sectionRefs.current[id] = el;
     });
   }, [location.pathname]);
-
-  useEffect(() => {
-    if (!isHome || isMobile) return setHighlightLeft(0);
-    const el = itemRefs.current[activeItem];
-    if (el && activeItem !== "Contact Us") {
-      const { offsetLeft, offsetWidth } = el;
-      setHighlightLeft(offsetLeft + offsetWidth / 2 - 20);
-    }
-  }, [activeItem, isHome, isMobile]);
 
   useEffect(() => {
     if (!isHome) return;
@@ -80,11 +71,26 @@ const Navbar = () => {
     }
   }, [isHome]);
 
+  useEffect(() => {
+    if (!isHome || isMobile || !activeItem || activeItem === "Contact Us") {
+      setHighlightStyle({ left: 0, width: 0 });
+      return;
+    }
+
+    const el = itemRefs.current[activeItem];
+    if (el) {
+      const { offsetLeft, offsetWidth } = el;
+      setHighlightStyle({
+        left: offsetLeft,
+        width: offsetWidth,
+      });
+    }
+  }, [activeItem, isHome, isMobile]);
+
   const handleNavClick = useCallback(
     (id, label) => {
       setActiveItem(label);
       setMenuOpen(false);
-
       if (!isHome) {
         pendingScrollTarget.current = id;
         navigate("/");
@@ -104,18 +110,13 @@ const Navbar = () => {
     }
   };
 
-  const isHighlightVisible =
-    activeItem && activeItem !== "Contact Us" && isHome && !isMobile;
-
-  const showCornerFrames = !isMobile && (!activeItem || !isHome);
+  const showHighlight =
+    isHome && !isMobile && activeItem && activeItem !== "Contact Us";
+  const showCorners = !isMobile && (!activeItem || !isHome);
 
   return (
-    <nav
-      role="navigation"
-      aria-label="Main Navigation"
-      className="fixed top-0 left-0 right-0 z-50 bg-white  px-4 md:px-7 py-7 md: font-poppins font-medium"
-    >
-      <div className="max-w-[1440px] mx-auto flex items-center justify-between">
+    <nav className="fixed top-0 left-0 right-0 z-2 bg-white px-4 md:px-7 py-6 font-poppins font-medium">
+      <div className=" mx-auto flex items-center justify-between">
         <img
           src={Group}
           alt="Logo"
@@ -135,56 +136,63 @@ const Navbar = () => {
         <div
           className={`${
             menuOpen ? "flex" : "hidden"
-          } absolute md:static top-full right-0 w-fit md:w-auto bg-white md:bg-transparent p-2 md:px-0 md:pt-0 md:pb-0 shadow-md md:shadow-none transition-all duration-300 md:flex`}
+          } absolute md:static top-full right-0 w-fit md:w-auto bg-white md:bg-transparent p-2 md:p-0 shadow-md md:shadow-none md:flex`}
         >
           <div
-            className={`relative w-full md:max-w-[700px] flex flex-col md:flex-row items-end md:items-center ${
+            className={`relative w-full md:max-w-[800px] flex flex-col md:flex-row items-end md:items-center ${
               isMobile
                 ? "p-2"
-                : "border border-[#B3B3B3] rounded-[6px] px-2 py-2"
+                : "border border-[#B3B3B3] rounded-[8px] px-3 py-3"
             }`}
           >
-            {showCornerFrames && (
+            {showCorners && (
               <>
                 <img
                   src={FrameTop}
                   alt="Top Frame"
-                  className="absolute -top-[3.8px] -left-[3.4px] z-10 w-[30px] h-[30px]"
+                  className="absolute -top-[4px] -left-[4px] z-0 w-[30px] h-[30px]"
                 />
                 <img
                   src={FrameBottom}
                   alt="Bottom Frame"
-                  className="absolute -bottom-[3.5px] -right-[3.5px] z-10 w-[30px] h-[30px]"
+                  className="absolute -bottom-[4px] -right-[4px] z-0 w-[30px] h-[30px]"
                 />
               </>
             )}
 
-            {isHighlightVisible && (
+            {showHighlight && (
               <>
                 <span
-                  className="absolute h-[2.5px] w-10 rounded-full bg-secondary-purple transition-all duration-500 ease-in-out"
-                  style={{ left: `${highlightLeft}px`, top: "-1.8px" }}
+                  className="absolute h-[2.5px] rounded-full bg-secondary-purple transition-all duration-500 ease-in-out"
+                  style={{
+                    left: `${highlightStyle.left}px`,
+                    width: `${highlightStyle.width}px`,
+                    top: "-2px",
+                  }}
                 />
                 <span
-                  className="absolute h-[2.5px] w-10 rounded-full bg-secondary-purple transition-all duration-500 ease-in-out"
-                  style={{ left: `${highlightLeft}px`, bottom: "-1.5px" }}
+                  className="absolute h-[3px] rounded-full bg-secondary-purple transition-all duration-500 ease-in-out"
+                  style={{
+                    left: `${highlightStyle.left}px`,
+                    width: `${highlightStyle.width}px`,
+                    bottom: "-2px",
+                  }}
                 />
               </>
             )}
 
-            <ul className="flex flex-col md:flex-row items-end md:items-center bg-tertiary-purple text-[14px] gap-2 md:gap-0  z-20">
+            <ul className="flex flex-col md:flex-row items-end md:items-center bg-tertiary-purple text-[14px] gap-2 md:gap-0 z-1">
               {NAVBAR_ITEMS.filter(({ label }) => label !== "Contact Us").map(
                 ({ label, id }) => (
                   <li
                     key={label}
                     ref={(el) => (itemRefs.current[label] = el)}
-                    className="w-fit"
+                    className="px-4 py-1 cursor-pointer"
                     onClick={() => handleNavClick(id, label)}
                     role="button"
                     tabIndex={0}
-                    aria-current={activeItem === label ? "page" : undefined}
                   >
-                    <span className="text-right px-3 py-1 cursor-pointer text-black hover:text-secondary-purple hover:bg-gray-100 transition-all duration-200 block">
+                    <span className="text-black hover:text-secondary-purple transition-all duration-200 block">
                       {label}
                     </span>
                   </li>
@@ -193,13 +201,13 @@ const Navbar = () => {
 
               <li
                 ref={(el) => (itemRefs.current["Contact Us"] = el)}
-                className="w-fit"
+                className="ml-2"
                 onClick={() => handleNavClick("contact", "Contact Us")}
               >
                 <Button
                   title="Contact Us"
                   aria-label="Contact Us"
-                  className="z-20 text-sm px-4 py-[6px] bg-secondary-purple rounded-md"
+                  className="z-1 text-sm px-4 py-[6px] bg-secondary-purple rounded-r-sm"
                 />
               </li>
             </ul>

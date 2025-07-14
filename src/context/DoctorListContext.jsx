@@ -53,7 +53,7 @@ const doctors = [
     countryCode: "IN",
     stateCode: "KA",
     about:
-      "Dr. Vivian Monrooe is a Pediatric Surgeon with 12 years of experience in the Pediatrics department. Rated 5.0, she is known for her gentle and friendly care. She specializes in child surgeries, neonatal care, and developmental issues. Her expertise makes her highly trusted by parents seeking expert care for their children.",
+      "Dr. Vivian Monrooe  is a Pediatric Surgeon with 12 years of experience in the Pediatrics department. Rated 5.0, she is known for her gentle and friendly care. She specializes in child surgeries, neonatal care, and developmental issues. Her expertise makes her highly trusted by parents seeking expert care for their children.",
     images: [Doctor, clinicalpic4, OfficeImage3, DoctorOffice1],
   },
   {

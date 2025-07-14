@@ -4,6 +4,8 @@ import GetInTouch from "@src/features/HomePageFeatures/components/GetInTouch/Get
 import HeroSection from "@src/features/HomePageFeatures/components/HeroSection/HeroSection";
 import NewsAndEvents from "@src/features/HomePageFeatures/components/NewsAndEvents/NewsAndEvents";
 import OurServices from "@src/features/HomePageFeatures/components/ourservices/OurServices";
+import Branches from "@src/features/HomePageFeatures/Branches";
+import Career from "@src/features/HomePageFeatures/Career";
 
 function HomeFeatures() {
   return (
@@ -12,8 +14,12 @@ function HomeFeatures() {
       <About />
       <HorizontalAccordion />
       <OurServices />
+      <Branches />
+      <Career />
       <GetInTouch />
       <NewsAndEvents />
+
+      
     </>
   );
 }
