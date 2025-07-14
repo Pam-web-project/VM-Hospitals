@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom'
 function DepartmentDetails() {
     const { title } = useParams()
     useEffect(() => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'instant' });
     }, []);
     const department = DEPARTMENTS.find(dept => dept.title === String(title));
 
